@@ -8,6 +8,7 @@ To compile the OTGW firmware there are a couple of things to make sure you have 
 - Telnet Stream (https://github.com/jandrassy/TelnetStream)
 - ezTime (https://github.com/ropg/ezTime)
 - Arduino Json (https://arduinojson.org/)
+- Modified OTA Update Server (https://github.com/rvdbreemen/ModUpdateServer)
 
 3. Then make sure to setup your board, a NodeMCU, by adding ESP8266 to you development IDE.
 a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)
