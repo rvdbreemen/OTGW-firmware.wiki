@@ -1,7 +1,7 @@
 To flash the binary release Espressif had made a simple to use flash tool. 
 
 Just follow the steps below:
-1. Download the binary release files ([OTGW-firmware.ino.bin](https://github.com/rvdbreemen/OTGW-firmware/releases/download/v0.6.1/OTGW-firmware.ino.bin) and [OTGW-firmware.spiff.bin](https://github.com/rvdbreemen/OTGW-firmware/releases/download/v0.6.1/OTGW-firmware.spiffs.bin)) [from here](https://github.com/rvdbreemen/OTGW-firmware/releases/tag/v0.6.1)
+1. Download the binary release files **OTGW-firmware.ino.bin** and **OTGW-firmware.spiff.bin** [from here](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
 1. Download the Espressif Flash Tool v3.8.5 directly using [(this link)](https://www.espressif.com/sites/default/files/tools/flash_download_tool_v3.8.5.zip).
 1. Unpack the downloaded ZIP file and launch the flashtool (a executable called: flash_download_tool_3.8.5.exe)
 1. Click on the **Developer Mode** button.
