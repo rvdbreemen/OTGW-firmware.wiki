@@ -18,8 +18,8 @@ Make the following settings:
 * set the SPI mode to **DIO**
 * set flash size to **32Mbit**
 
-1. Select the write COM device (it depends on your machine)
-1. Finally click start to flash the NodeMCU ESP 8266 device.
+7. Select the write COM device (it depends on your machine)
+8. Finally click start to flash the NodeMCU ESP 8266 device.
 
 Then reset, and wait for the ESP to go into the config mode (blue led will turn on solid). Then open your wifi and select the OTGW-XX-XX-XX-XX-XX wifi and you should be greeted by the Wifi configuration setup.
 
