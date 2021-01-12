@@ -9,7 +9,7 @@ On the setting page seen below, you can setup the device hostname and the MQTT s
 
 If you now go [BACK] or goto the [http://otgw.local](http://otgw.local) you will see the OpenTherm webui to monitor your boiler and thermostat in realtime. Enjoy!
 
-#Can I turn off the MQTT integration?
+# Can I turn off the MQTT integration?
 Yes, you can do that. Simple remove the MQTT broker hostname, and it will no longer try to connect to an MQTT broker. It is as simple as that.
 
 
