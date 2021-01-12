@@ -38,4 +38,6 @@ In that case flashing is done like this:
 1. Then `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.spiffs.bin`
 1. After flashing hit the [RESET] button
 
+Or even simpler, if you have nothing installed. Then you can download the older esptool from https://github.com/igrr/esptool-ck/releases. Then the command is:
+* esptool -cd nodemcu -cb 921600 -cf OTGW-firmware.ino.bin -ca 0x200000 -cf OTGW-firmware.spiffs.bin
 
