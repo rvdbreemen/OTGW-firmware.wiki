@@ -18,10 +18,12 @@ Make the following settings:
 * set the SPI mode to **DIO**
 * set flash size to **32Mbit**
 
+6. If you do not know the COM port, click on the dropdown selector to see what COM ports are available
 7. Connect your NodeMCU ESP 8266 to your mini USB cable
-8. Select the write COM device (it depends on your machine)
-9. Hold the [FLASH] buttong, while pressing [RESET]. All leds should stay turned off, then you are in flashmode (waiting for download).
-10. Finally click start to flash process the NodeMCU ESP 8266 device.
+8. Select the correct COM device and flashspeed (it depends on your machine, but it should be the newly appeared COM port)
+9. Make sure you select the COM speed 115200.
+9. Now put your NodeMCU into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
+10. Now you can press [START] to flash the NodeMCU ESP 8266 device. Just wait and see.
 
 Cross your fingers, and wait for a while. When done, reset, and wait for the ESP to go into the config mode (blue led will turn on solid). Then open your wifi and select the OTGW-XX-XX-XX-XX-XX wifi and you should be greeted by the Wifi configuration setup.
 
