@@ -7,6 +7,9 @@ After first flash, or, when you change your password on your wifi, or, change yo
 1. Now simply configure your Wifi setup.
 1. After the device is connected to wifi, connect to the WebUI and goto [http://otgw.local](http://otgw.local)
 
-In the WebUI you can goto the Setting by hitting the rightmost icon, show below:
+In the WebUI you can goto the Setting by hitting the rightmost icon:
 ![settings icon](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-settings-icon.png)
+
+Read more on how to continue to setup the OTGW firmware on the ESP 8266.
+
 
