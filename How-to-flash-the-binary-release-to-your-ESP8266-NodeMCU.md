@@ -22,7 +22,7 @@ Make the following settings:
 6. If you do not know the COM port, click on the dropdown selector to see what COM ports are available
 7. Connect your NodeMCU ESP 8266 to your mini USB cable
 8. Select the correct COM device and flashspeed (it depends on your machine, but it should be the newly appeared COM port)
-9. Make sure you select the COM speed 115200.
+9. Make sure you select the COM speed **921600**.
 9. Now put your NodeMCU into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
 10. Now you can press [START] to flash the NodeMCU ESP 8266 device. Just wait for it to finish, if finished hit the [RESET] buttong again.
 
