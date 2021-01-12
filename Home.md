@@ -14,5 +14,5 @@ Or compile the code yourself like this:
 How do I use this:
 * [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
 * [[How to this firmware with the OTmonitor v4.x]]
-* [[How do I use the REST API myself]]
-* [[How do I use it with Home Assistant or Domoticz]]
+* [[How to  use the REST API myself]]
+* [[How to use it with Home Assistant or Domoticz or <your favorite flavor of Home Automation software>]]
