@@ -7,6 +7,7 @@ Just follow the steps below:
 1. Click on the **Developer Mode** button.
 1. Click on the **ESP8266 DownloadtTool** button.
 1. Then the flashtool opens up, and make the following settings (see picture below)
+
 ![flash tool settings](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-espresiff-flash-tool.png)
 
 Make the following settings:
@@ -26,6 +27,7 @@ Make the following settings:
 10. Now you can press [START] to flash the NodeMCU ESP 8266 device. Just wait for it to finish, if finished hit the [RESET] buttong again.
 
 Now continue to the initial WIFI configuration on first time flash... 
+Read more here: [[How to setup the OTGW firmware for the NodeMCU]]
 
 # Flashing using the CLI tool: esptool.py
 When you have the Arduino IDE installed, you also have the esptool.py installed, it's the commandline flash tool for ESP devices.
