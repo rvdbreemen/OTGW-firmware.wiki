@@ -11,6 +11,6 @@ Or compile the code yourself like this:
 * [[How to compile the OTGW firmware?|How-to-compile-OTGW-firmware-yourself]]
 * [[How to upload the data to the SPIFF?|Upload files to SPIFF (filesystem)]]
 
-Do the debug:
+Do the debug or with OTmonitor software:
 * [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
-
+* [[How to this firmware with the OTmonitor v4.x]]
