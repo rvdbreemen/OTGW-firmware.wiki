@@ -12,5 +12,5 @@ Or compile the code yourself like this:
 * [[How to upload the data to the SPIFF?|Upload files to SPIFF (filesystem)]]
 
 Do the debug:
-** [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]
+* [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
 
