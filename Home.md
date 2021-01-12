@@ -7,7 +7,10 @@ Get a quick start, and use the binary release:
 * [[Configure WIFI settings using the webui]]
 * [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
 
-or compile the code yourself like this:
+Or compile the code yourself like this:
 * [[How to compile the OTGW firmware?|How-to-compile-OTGW-firmware-yourself]]
 * [[How to upload the data to the SPIFF?|Upload files to SPIFF (filesystem)]]
+
+Do the debug:
+** [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]
 
