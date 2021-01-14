@@ -28,7 +28,7 @@ Make the following settings:
 10. Now you can press [START] to flash the NodeMCU ESP 8266 device. Just wait for it to finish, if finished hit the [RESET] buttong again.
 
 Now continue to the initial WIFI configuration on first time flash... 
-Read more here: [[Configure-WIFI-settings-using-the-webui]]
+Read more here: [[Configure WIFI settings using the webui]]
 
 # Flashing using the CLI tool: esptool.py
 When you have the Arduino IDE installed, you also have the esptool.py installed, it's the commandline flash tool for ESP devices.
