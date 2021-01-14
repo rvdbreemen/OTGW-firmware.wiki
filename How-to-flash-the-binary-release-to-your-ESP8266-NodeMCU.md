@@ -19,6 +19,7 @@ Make the following settings:
 * set the SPI mode to **DIO**
 * set flash size to **32Mbit**
 
+6. Make sure that the checkboxes are checked, otherwise they won't be flashed.
 6. If you do not know the COM port, click on the dropdown selector to see what COM ports are available
 7. Connect your NodeMCU ESP 8266 to your mini USB cable
 8. Select the correct COM device and flashspeed (it depends on your machine, but it should be the newly appeared COM port)
