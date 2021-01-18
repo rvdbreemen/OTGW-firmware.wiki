@@ -14,7 +14,7 @@ The topics and messages send over MQTT can be found in the file: mqttha.cfg
 The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
 
 List of configured MQTT topics:
-| Topic | |
+| Topic | Value |
 |-|-|
 |/fault| |
 |/centralheating | |
