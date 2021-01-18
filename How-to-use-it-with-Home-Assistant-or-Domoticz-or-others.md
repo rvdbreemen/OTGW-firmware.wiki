@@ -9,6 +9,12 @@ However, I build an MQTT interface for the purpose of integrating OTGW with your
 ## MQTT Discovery - for Home Assistant
 Just goto the settings page, and setup your MQTT broker (can be part of Home Assistant). Once you have setup the MQTT broker, and it connects. The OTGW-firmware will send the [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). That way Home Assistant can automagically configure the topics, you will the information as sensors in your device list.
 
+## MQTT Discovery - for Domoticz
+For Domoticz you need to install a plugin to make the automagical discovery to work.
+The plugin is found here: https://www.domoticz.com/forum/viewtopic.php?t=21918
+
+(*I have not tested this myself*)
+
 ## Definition of MQTT Topics
 The topics and messages send over MQTT can be found in the file: mqttha.cfg
 The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
