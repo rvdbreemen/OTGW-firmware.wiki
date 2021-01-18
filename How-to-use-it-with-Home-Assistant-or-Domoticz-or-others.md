@@ -21,7 +21,7 @@ The MQTT Discovery topic is (setting in the plugin): *homeassistant*
 On the ESP filesystem you can find this file: *mqttha.cfg*
 The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
 
-You can use the list of topics below to build your own MQTT integration based on these topics.
+You can use the list of topics below to build your own MQTT integration based on these topics. If you connect [a MQTT Explorer](http://mqtt-explorer.com/) to you broker, you can see ALL messages, there are more than you think.
 
 List of configured MQTT topics:
 | Topic | Value |
