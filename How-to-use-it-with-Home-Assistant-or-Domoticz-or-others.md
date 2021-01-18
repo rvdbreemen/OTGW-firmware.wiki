@@ -1,7 +1,8 @@
 Using the OTGW firmware can be done in two ways, through serial2network connection or through MQTT:
 
-# serial 2 network integration
-Port 1023 is the serial 2 network port. You can use any of the existing integrations that work with the serial setup.
+# Serial 2 network 
+This is the traditional integration you should able to use with any Home Automation that has a serial based integration for OTGW. In the setup of the OTGW in the documentation, you should enter **port 1023** to make the connection. Yes, this is the same as with _the OTmonitor application_
+
 
 # MQTT integration
 However, I build an MQTT interface for the purpose of integrating OTGW with your Home Assistant or any other home automation solution for that matter.
@@ -13,12 +14,12 @@ Just goto the settings page, and setup your MQTT broker (can be part of Home Ass
 For Domoticz you need to install a plugin to make the automagical discovery to work.
 The plugin is found here: https://www.domoticz.com/forum/viewtopic.php?t=21918
 
-The MQTT Discovery topic is (setting in the plugin): *homeassistant*
+The MQTT Discovery topic is (setting in the plugin): **homeassistant**
 
 (*Warning: I have not tested this myself, I use Home Assistant*)
 
 ## MQTT Discovery configuration file
-On the ESP filesystem you can find this file: *mqttha.cfg*
+On the ESP filesystem you can find this file: **mqttha.cfg**
 The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
 
 You can use the list of topics below to build your own MQTT integration based on these topics. If you connect [a MQTT Explorer](http://mqtt-explorer.com/) to you broker, you can see ALL messages, there are more than you think.
