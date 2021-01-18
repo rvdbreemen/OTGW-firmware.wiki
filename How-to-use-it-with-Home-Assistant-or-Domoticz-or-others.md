@@ -6,6 +6,78 @@ Port 1023 is the serial 2 network port. You can use any of the existing integrat
 # MQTT integration
 However, I build an MQTT interface for the purpose of integrating OTGW with your Home Assistant or any other home automation solution for that matter.
 
-Just goto the settings page, and setup your MQTT broker (can be part of Home Assistant). Once you have setup the MQTT broker, and it connects. The OTGW-firmware will send the Home Assistant Discovery messages. That way the Home Assistant software can automagically configure the topics, you will the information as sensors in your device list.
+## MQTT Discovery - for Home Assistant
+Just goto the settings page, and setup your MQTT broker (can be part of Home Assistant). Once you have setup the MQTT broker, and it connects. The OTGW-firmware will send the [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). That way Home Assistant can automagically configure the topics, you will the information as sensors in your device list.
 
-<add examples here>
+## Definition of MQTT Topics
+The topics and messages send over MQTT can be found in the file: mqttha.cfg
+The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
+
+List of configured MQTT topics:
+| Topic | Value |
+|-|-|
+|/fault| |
+|/centralheating | |
+|/domestichotwater | |
+|/flame | |
+|/cooling| |
+|/centralheating2| |
+|/diagnostic_indicator | |
+|/ch_enable | |
+|/dhw_enable | |
+|/cooling_enable | |
+|/otc_active | |
+|/ch2_enable | |
+|/service_request | |
+|/lockout_reset | |
+|/low_water_pressure | |
+|/gas_flame_fault | |
+|/air_pressure_fault | |
+|/water_over-temperature | |
+|/dhw_present | |
+|/control_type | |
+|/cooling_config | |
+|/dhw_config | |
+|/master_low_off_pomp_control_function | |
+|/ch2_present | |
+|/TSet | |
+|/TsetCH2 | |
+|/TrOverride | |
+|/TrSet | |
+|/Troom | |
+|/Tboiler | |
+|/Tdhw | |
+|/Toutside | |
+|/Tret | |
+|/Tstorage | |
+|/Tcollector | |
+|/TflowCH2 | |
+|/Tdhw2 | |
+|/Texhaust | |
+|/TdhwSet | |
+|/MaxTSet | |
+|/CoolingControl | |
+|/MaxRelModLevelSetting | |
+|/RelModLevel | |
+|/CHPressure | |
+|/DHWFlowRate | |
+|/Hcratio | |
+|/OpenThermVersionMaster | |
+|/OpenThermVersionSlave | |
+|//Statistics| |
+|/BurnerStarts | |
+|/CHPumpStarts | |
+|/DHWPumpValveStarts | |
+|/DHWBurnerStarts | |
+|/BurnerOperationHours | |
+|/CHPumpOperationHours | |
+|/DHWPumpValveOperationHours | |
+|/DHWBurnerOperationHours | |
+|/status_master | |
+|/status_slave | |
+|/ASF_flags | |
+|/ASF_oemfaultcode | |
+|/master_configuration | |
+|/master_memberid_code | |
+|/slave_configuration | |
+|/slave_memberid_code | |
