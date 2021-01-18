@@ -13,11 +13,15 @@ Just goto the settings page, and setup your MQTT broker (can be part of Home Ass
 For Domoticz you need to install a plugin to make the automagical discovery to work.
 The plugin is found here: https://www.domoticz.com/forum/viewtopic.php?t=21918
 
-(*I have not tested this myself*)
+The MQTT Discovery topic is (setting in the plugin): *homeassistant*
 
-## Definition of MQTT Topics
-The topics and messages send over MQTT can be found in the file: mqttha.cfg
+(*Warning: I have not tested this myself, I use Home Assistant*)
+
+## MQTT Discovery configuration file
+On the ESP filesystem you can find this file: *mqttha.cfg*
 The format is simple enough, the first is the topic of the homeassistant configuration topic. The second part is the "template" for home assistant that it will use to configurate.
+
+You can use the list of topics below to build your own MQTT integration based on these topics.
 
 List of configured MQTT topics:
 | Topic | Value |
