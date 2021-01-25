@@ -6,7 +6,7 @@ To use the OTmonitor software with this firmware make it connect to port 1023:
 3. Click on the Connection in the left navigation (--> Connection)
 ![configuration otmonitor](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-OTmonitor_configuration.png)
 4. Select the TCP connection, either enter **otgw.local** or the **IP number**
-5. Enter remote port **1023**
+5. Enter remote port **25238** (before 0.7.1 it was 1023)
 6. And click the [CONNECT] button
 
 And if all works well, you will now see the OTmonitor software at work.
