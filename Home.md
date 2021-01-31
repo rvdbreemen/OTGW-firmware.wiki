@@ -10,6 +10,7 @@ Get a quick start, and use the binary release:
 Or compile the code yourself like this:
 * [[How to compile the OTGW firmware?|How-to-compile-OTGW-firmware-yourself]]
 * [[How to upload the data to the SPIFF?|Upload files to SPIFF (filesystem)]]
+* [[How to upload the data to the LittleFS? (>version 0.8.0)|Upload files to LittleFS (filesystem)]]
 
 How do I use this:
 * [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
