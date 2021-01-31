@@ -2,7 +2,7 @@ So how do you get the LittleFS to work correctly?
 
 In the source root you will find a directory called: data
 
-Step 1: Install the SPIFF upload plugin for your Adruino IDE
+Step 1: Install the LittleFSupload plugin for your Adruino IDE
 
 Go here: https://github.com/earlephilhower/arduino-esp8266littlefs-plugin
 Step 2: Upload the data directory to the LittleFS
