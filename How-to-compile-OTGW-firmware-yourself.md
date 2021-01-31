@@ -9,12 +9,12 @@ To compile the OTGW firmware there are a couple of things to make sure you have 
 - ezTime version (0.8.3) - https://github.com/ropg/ezTime
 - Arduino Json (6.17.2) - https://arduinojson.org/
 
-3. Then make sure to setup your board, a NodeMCU, by adding ESP8266 to you development IDE.
-a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)
+3. Then make sure to setup your board, a NodeMCU, by adding ESP8266 to you development IDE.<br>
+a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)<br>
 b) configure the NodeMCU board in the IDE 
 
 4. You should be able to compile the project if you did these steps. 
 
-5. After complication and uploading this to your NodeMCU you need to upload the files from the data directory to the LittleFS filesystem. [[How to upload the files to the LittleFS filesystem|https://github.com/rvdbreemen/OTGW-firmware/wiki/Upload-files-to-LittleFS-(filesystem)]]
+5. After complication and uploading this to your NodeMCU you need to upload the files from the data directory to the LittleFS filesystem. [[How to upload the files to the LittleFS filesystem|Upload-files-to-LittleFS-(filesystem)]]
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
