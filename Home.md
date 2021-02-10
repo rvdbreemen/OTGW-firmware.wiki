@@ -9,7 +9,7 @@ Get started quickly by using the binary release:
 
 Or compile the code:
 * [[How to compile|How-to-compile-OTGW-firmware-yourself]]
-* [[How to upload the data to LittleFS? |Upload files to LittleFS (filesystem)]]
+* [[How to upload files to LittleFS|Upload files to LittleFS (filesystem)]]
 
 More information:
 * [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
