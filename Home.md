@@ -8,7 +8,7 @@ Get started quickly by using the binary release:
 * [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
 
 Or compile the code:
-* [[How to compile|How-to-compile-OTGW-firmware]]
+* [[How to compile the OTGW firmware|How-to-compile-OTGW-firmware]]
 * [[How to upload files to LittleFS|Upload files to LittleFS (filesystem)]]
 
 More information:
