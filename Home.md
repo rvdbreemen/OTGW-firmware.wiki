@@ -12,7 +12,7 @@ Or compile the code:
 * [[How to upload files to LittleFS|Upload files to LittleFS (filesystem)]]
 
 More information:
-* [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
+* [[How to debug the OTGW firmware]]
 * [[How to use with OTmonitor]]
 * [[How to use the REST API]]
 * [[How to use it with Home Assistant or Domoticz or others]]
