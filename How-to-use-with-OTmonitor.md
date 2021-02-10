@@ -1,6 +1,6 @@
 To use the firmware with the original OTmonitor software (found here: https://otgw.tclcode.com/otmonitor.html)
 
-To use the OTmonitor software with this firmware make it connect to port 1023:
+To use the OTmonitor software with this firmware:
 1. Download and install the OTmonitor app
 2. Launch the application, and hit F5 (menu: Options --> Settings)
 3. Click on the Connection in the left navigation (--> Connection)
