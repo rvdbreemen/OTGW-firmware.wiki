@@ -8,11 +8,11 @@ Get started quickly by using the binary release:
 * [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
 
 Or compile the code:
-* [[How to compile|How-to-compile-OTGW-firmware-yourself]]
+* [[How to compile|How-to-compile-OTGW-firmware]]
 * [[How to upload files to LittleFS|Upload files to LittleFS (filesystem)]]
 
 More information:
 * [[How do you debug the firmware?|How-to-debug-the-OTGW-firmware]]
-* [[How to use with OTmonitor v4.x]]
-* [[How to use the REST API]]
+* [[How to use with OTmonitor]]
+* [[How to use REST API]]
 * [[How to use with Home Assistant or Domoticz or others]]
