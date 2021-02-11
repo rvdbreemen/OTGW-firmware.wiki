@@ -4,12 +4,14 @@ To compile the OTGW firmware there are several things you will need.
 
 2. Fetch the source code from Github to a local folder on your computer.
 
-3. Next step is to download all necessary libraries for compilation:
-- MQTT pubsub client (version 2.8) - https://github.com/knolleary/pubsubclient
-- Manage Wifi (version 2.0.4-beta) - https://github.com/tzapu/WiFiManager
-- Telnet Stream (version 1.2.1) - https://github.com/jandrassy/TelnetStream
-- ezTime version (0.8.3) - https://github.com/ropg/ezTime
-- Arduino Json (6.17.2) - https://arduinojson.org/
+3. Next step is to download additional libraries for compilation:
+<table>
+<tr><th>MQTT</th><td>pubsub client https://github.com/knolleary/pubsubclient</td></tr>
+<tr><th>Manage Wifi</th><td>https://github.com/tzapu/WiFiManager</td></tr>
+<tr><th>Telnet Stream</th><td>https://github.com/jandrassy/TelnetStream</td></tr>
+<tr><th>ezTime</th><td>https://github.com/ropg/ezTime</td></tr>
+<tr><th>Arduino Json</th><td>https://arduinojson.org/</td></tr>
+</table>
 
 4. Set up NodeMCU by adding ESP8266 to your development IDE.<br>
 a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)<br>
