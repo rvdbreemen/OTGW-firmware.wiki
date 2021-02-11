@@ -8,11 +8,11 @@ To compile the OTGW firmware there are several things you will need.
 
 3. **Sketch -> Verify/Compile**. Arduino will identify missing libraries. 
 
-4. Use **Tools -> Manage Libraries** to obtain additional libraries as needed
+4. **Tools -> Manage Libraries** to obtain additional libraries as needed
 <table>
 <tr><th><a href=https://github.com/ropg/ezTime>ezTime</a></th></tr>
-<tr><th>Telnet Stream</th><td>https://github.com/jandrassy/TelnetStream</td></tr>
-<tr><th>Arduino Json</th><td>https://arduinojson.org/</td></tr>
+<tr><th><a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a></th</tr>
+<tr><th><a href=https://arduinojson.org/>Arduino Json</a></th></tr>
 
 <tr><th>MQTT pubsub client</th><td>https://github.com/knolleary/pubsubclient</td></tr>
 <tr><th>Manage Wifi</th><td>https://github.com/tzapu/WiFiManager</td></tr>
