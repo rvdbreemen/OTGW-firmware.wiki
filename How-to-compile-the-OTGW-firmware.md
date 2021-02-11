@@ -9,12 +9,13 @@ To compile the OTGW firmware there are several things you will need.
 3. **Sketch -> Verify/Compile**. Arduino will identify missing libraries. 
 
 4. **Tools -> Manage Libraries** to obtain additional libraries as needed e.g.<br>
-<a href=https://github.com/ropg/ezTime>ezTime</a>
-<a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a>
-<a href=https://arduinojson.org/>Arduino Json</a>
-<a href=https://github.com/tzapu/WiFiManager>WiFi Manager</a>
-<a href=https://github.com/knolleary/pubsubclient>MQTT pubsub client</a>
-</table>
+<ul>
+<li><a href=https://github.com/ropg/ezTime>ezTime</a>
+<li><a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a>
+<li><a href=https://arduinojson.org/>Arduino Json</a>
+<li><a href=https://github.com/tzapu/WiFiManager>WiFi Manager</a>
+<li><a href=https://github.com/knolleary/pubsubclient>MQTT pubsub client</a>
+</ul>
 
 4. Set up NodeMCU by adding ESP8266 to your development IDE.<br>
 a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)<br>
