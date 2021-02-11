@@ -1,12 +1,12 @@
 To compile the OTGW firmware there are several things you will need.
 
-1. Working installation of Arduino IDE (https://www.arduino.cc/) or Visual Code (https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino).  
+1. Install Arduino IDE (https://www.arduino.cc/) or Visual Code (https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino).  
 
-2. Fetch the source code from Github to a local folder on your computer.
+2. Fetch the source from Github to a local folder on your computer.
 
 3. Open **OTGW-firmware.ino** in Arduino IDE
 
-4. **Tools -> Manage Libraries** to obtain additional libraries 
+4. Use **Tools -> Manage Libraries** to obtain additional libraries:
 <ul>
 <li><a href=https://github.com/ropg/ezTime>ezTime</a>
 <li><a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a>
@@ -15,10 +15,7 @@ To compile the OTGW firmware there are several things you will need.
 <li><a href=https://github.com/knolleary/pubsubclient>MQTT pubsub client</a>
 </ul>
 
-
-5. Set up NodeMCU by adding ESP8266 to your development IDE.<br>
-a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)<br>
-b) configure the NodeMCU board in the IDE 
+5. Set up NodeMCU by adding ESP8266 to your IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
 6. You should now be able to compile the project with **Sketch -> Verify/Compile**. 
 
