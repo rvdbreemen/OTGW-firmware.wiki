@@ -4,7 +4,7 @@ To compile the OTGW firmware there are several things you will need.
 
 2. Fetch the source code from Github to a local folder on your computer.
 
-3. Next step is to download additional libraries for compilation:
+3. Use the library manager to obtain additional libraries for compilation:
 <table>
 <tr><th>MQTT</th><td>pubsub client https://github.com/knolleary/pubsubclient</td></tr>
 <tr><th>Manage Wifi</th><td>https://github.com/tzapu/WiFiManager</td></tr>
