@@ -1,15 +1,20 @@
 To compile the OTGW firmware there are several things you will need.
 
-1. Working installation of Arduino IDE (https://www.arduino.cc/) or a Visual Code environment (https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino).  
+1. Working installation of Arduino IDE (https://www.arduino.cc/) or Visual Code (https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino).  
 
 2. Fetch the source code from Github to a local folder on your computer.
 
-3. Use the library manager to obtain additional libraries for compilation:
+3. Open **OTGW-firmware.ino** in Arduino IDE
+
+3. **Sketch** menu, **Verify/Compile**. Arduino will identify missing libraries. 
+
+4. Use the library manager **Tools/Manage Libraries** to obtain additional libraries as required 
 <table>
+<tr><th>ezTime</th><td>https://github.com/ropg/ezTime</td></tr>
+
 <tr><th>MQTT</th><td>pubsub client https://github.com/knolleary/pubsubclient</td></tr>
 <tr><th>Manage Wifi</th><td>https://github.com/tzapu/WiFiManager</td></tr>
 <tr><th>Telnet Stream</th><td>https://github.com/jandrassy/TelnetStream</td></tr>
-<tr><th>ezTime</th><td>https://github.com/ropg/ezTime</td></tr>
 <tr><th>Arduino Json</th><td>https://arduinojson.org/</td></tr>
 </table>
 
