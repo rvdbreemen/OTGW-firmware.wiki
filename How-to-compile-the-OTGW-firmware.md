@@ -9,10 +9,10 @@ To compile the OTGW firmware there are several things you will need.
 4. Use **Tools -> Manage Libraries** to obtain additional libraries:
 <ul>
 <li><a href=https://github.com/ropg/ezTime>ezTime</a>
-<li><a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a>
-<li><a href=https://arduinojson.org/>Arduino Json</a>
-<li><a href=https://github.com/tzapu/WiFiManager>WiFi Manager</a>
-<li><a href=https://github.com/knolleary/pubsubclient>MQTT pubsub client</a>
+<li><a href=https://github.com/jandrassy/TelnetStream>TelnetStream</a>
+<li><a href=https://arduinojson.org/>ArduinoJson</a>
+<li><a href=https://github.com/tzapu/WiFiManager>WiFiManager</a>
+<li><a href=https://github.com/knolleary/pubsubclient>Pubsubclient</a>
 </ul>
 
 5. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
