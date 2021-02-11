@@ -4,7 +4,7 @@ To compile the OTGW firmware there are several things you will need.
 
 1. Fetch the source code from Github to a local folder on your computer.
 
-2. Copy the OTGWserial library to **Arduino\libraries\** in your home directory.
+2. Copy the OTGWserial library from the **libaries** folder to **Arduino\libraries** in your home directory.
 
 2. Next step is to download all necessary libraries for compilation:
 - MQTT pubsub client (version 2.8) - https://github.com/knolleary/pubsubclient
