@@ -1,13 +1,13 @@
 The REST API is build for interaction with the ESP 8266 firmware, and, the OpenTherm Gateway.
 
 # System API (v0)
-## GET /api/v1/devtime 
+## GET /api/v0/devtime 
 Returns JSON with the device time in epoch
 
-## GET /api/v1/devinfo 
+## GET /api/v0/devinfo 
 Returns JSON the device information 
 
-# OTGW API (v0)
+# OTGW API (v1)
 The first API has been kept simple to work with:
 ## GET /api/v1/otgw/{msgid}
 Returns the value of the {msgid} requested. The JSON contains: Msg description, Msg value, Msg Unit (if any).
