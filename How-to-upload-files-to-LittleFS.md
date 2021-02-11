@@ -1,6 +1,4 @@
-So how do you get the LittleFS to work correctly?
-
-In the source root you will find a directory called **data**
+In the source folder you will find a directory called **data**
 
 Step 1: Install the LittleFS upload plugin for your Arduino IDE
 
