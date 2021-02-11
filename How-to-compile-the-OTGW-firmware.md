@@ -19,6 +19,7 @@ To compile the OTGW firmware there are several things you will need.
 
 6. You should now be able to compile the project with **Sketch -> Verify/Compile**. 
 
-7. After complication and uploading this to your NodeMCU you need to upload the files from the data directory to the LittleFS filesystem. [[How to upload files to LittleFS]]
+7. After uploading this to your NodeMCU you also need to upload the files from the data directory to the LittleFS filesystem. 
+[[How to upload files to LittleFS]]
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
