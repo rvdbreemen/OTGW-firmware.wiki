@@ -19,12 +19,12 @@ The API v1 adds a little more than this:
 ## GET /api/v1/otgw/otmonitor/
 Returns a JSON key value pair array, with all relevant OTGW monitor values.
 
-## GET /ap1/v1/otgw/id/{msgid}
+## GET /api/v1/otgw/id/{msgid}
 Returns the value of the {msgid} requested. 
 The JSON contains: Msg description, Msg value, Msg Unit (if any).
 The msgid between 0 and 127 are used, 128+ are reserved according to the specification.
 
-## GET /ap1/v1/otgw/label/{msglabel}
+## GET /api/v1/otgw/label/{msglabel}
 Returns the value of the {msgid by label} that is requested. 
 The JSON contains: Msg description, Msg value, Msg Unit (if any).
 The msgid between 0 and 127 are used, 128+ are reserved according to the specification.
