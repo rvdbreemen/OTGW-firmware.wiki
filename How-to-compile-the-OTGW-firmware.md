@@ -15,12 +15,14 @@ To compile the OTGW firmware there are several things you will need.
 <li><a href=https://github.com/knolleary/pubsubclient>Pubsubclient</a>
 </ul>
 
-5. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
+5. Copy the folder libaries/OTGWSerial/* to <user documents>/Arduino/libraries/
 
-6. Power off the gateway, unplug the NodeMCU then plug it in to your computer.
+6. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
-7. You should now be able to compile and upload using **Sketch -> Upload**. 
+7. Power off the gateway, unplug the NodeMCU then plug it in to your computer.
 
-8. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
+8. You should now be able to compile and upload using **Sketch -> Upload**. 
+
+9. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
