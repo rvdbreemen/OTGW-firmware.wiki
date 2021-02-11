@@ -2,7 +2,7 @@ In the source folder you will find a directory called **data**
 
 Step 1: Install the LittleFS upload plugin for your Arduino IDE
 
-Go here: https://github.com/earlephilhower/arduino-esp8266littlefs-plugin
+https://github.com/earlephilhower/arduino-esp8266littlefs-plugin
 
 Step 2: Upload the data directory to the LittleFS
 
