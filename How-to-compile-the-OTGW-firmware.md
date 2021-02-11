@@ -17,7 +17,9 @@ To compile the OTGW firmware there are several things you will need.
 
 5. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
-6. You should now be able to compile the project with **Sketch -> Verify/Compile**. 
+6. Power off the gateway, unplug the NodeMCU then plug it in to your computer.
+
+6. You should now be able to compile and upload using **Sketch -> Upload**. 
 
 7. After uploading to your NodeMCU you also need to upload the files from the data directory to the LittleFS filesystem. 
 [[How to upload files to LittleFS]]
