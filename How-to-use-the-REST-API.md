@@ -7,9 +7,9 @@ Returns JSON with the device time in epoch
 ## GET /api/v0/devinfo 
 Returns JSON the device information 
 
-# OTGW API (v1)
+# OTGW API (v0)
 The first API has been kept simple to work with:
-## GET /api/v1/otgw/{msgid}
+## GET /api/v0/otgw/{msgid}
 Returns the value of the {msgid} requested. The JSON contains: Msg description, Msg value, Msg Unit (if any).
 The msgid between 0 and 127 are used, 128+ are reserved according to the specification.
 
