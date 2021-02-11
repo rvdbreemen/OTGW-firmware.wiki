@@ -6,7 +6,7 @@ To compile the OTGW firmware there are several things you will need.
 
 3. Open **OTGW-firmware.ino** in Arduino IDE
 
-4. **Tools -> Manage Libraries** to obtain additional libraries as needed e.g.<br>
+4. **Tools -> Manage Libraries** to obtain additional libraries 
 <ul>
 <li><a href=https://github.com/ropg/ezTime>ezTime</a>
 <li><a href=https://github.com/jandrassy/TelnetStream>Telnet Stream</a>
