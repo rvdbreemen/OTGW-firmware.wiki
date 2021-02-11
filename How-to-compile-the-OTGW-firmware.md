@@ -15,14 +15,13 @@ To compile the OTGW firmware there are several things you will need.
 <li><a href=https://github.com/knolleary/pubsubclient>MQTT pubsub client</a>
 </ul>
 
-5. **Sketch -> Verify/Compile**. Arduino will identify missing libraries. 
 
-6. Set up NodeMCU by adding ESP8266 to your development IDE.<br>
+5. Set up NodeMCU by adding ESP8266 to your development IDE.<br>
 a) instruction on adding ESP8266 (https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/)<br>
 b) configure the NodeMCU board in the IDE 
 
-7. You should be able to compile the project if you did these steps. 
+6. You should now be able to compile the project with **Sketch -> Verify/Compile**. 
 
-8. After complication and uploading this to your NodeMCU you need to upload the files from the data directory to the LittleFS filesystem. [[How to upload files to LittleFS]]
+7. After complication and uploading this to your NodeMCU you need to upload the files from the data directory to the LittleFS filesystem. [[How to upload files to LittleFS]]
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
