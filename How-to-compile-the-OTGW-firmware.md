@@ -19,7 +19,7 @@ To compile the OTGW firmware there are several things you will need.
 
 6. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
-7. Power off the gateway, unplug the NodeMCU then plug it in to your computer.
+7. Power off the gateway, unplug the NodeMCU then plug it in to your computer with a MicroUSB lead.
 
 8. You should now be able to compile and upload using **Sketch -> Upload**. 
 
