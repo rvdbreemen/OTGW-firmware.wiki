@@ -4,8 +4,6 @@ To compile the OTGW firmware there are several things you will need.
 
 2. Fetch the source from Github to a local folder on your computer.
 
-3. If **libraries** exists, copy the folders inside to your Arduino sketchbook libraries folder.
-
 3. Open **OTGW-firmware.ino** in Arduino IDE
 
 4. Use **Tools -> Manage Libraries** to obtain these additional libraries:
