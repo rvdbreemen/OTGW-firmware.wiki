@@ -1,6 +1,6 @@
 Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heeft. 
 
-1. Installeer Arduino IDE (https://www.arduino.cc/) of Visual Code (https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino). 
+1. Installeer [Arduino IDE](https://www.arduino.cc/) en/of [VS Code](https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino). 
 
 2. Haal de bron van Github op naar een lokale map op je computer. 
 
