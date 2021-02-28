@@ -1,6 +1,6 @@
 Op de instellingen pagina, kan je de instellingen doen van de firmware, zoals de hostnaam, de MQTT instellingen, NTP instellingen en blueled om te koppelen met de MQTT broker.
 
-![Settings page](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-settings-page.png)
+![Settings page](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/OTGW-settings.png)
 
 1. De standaard instellingen van de OTGW kunnen eenvoudig aangepast worden via het webinterface. 
 1. De MQTT instellingen kunnen hier aangepast worden, zoals: MTTQ broker adres (via een naam of een IP adres), de MQTT poort kan je aanpassen (standaard: 1883), gebruikernaam/wachtwoord en uiteraard ook het top topic voor de firmware. 
