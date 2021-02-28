@@ -7,17 +7,11 @@ Dit is de traditionele integratie die u zou moeten kunnen gebruiken met elke Hom
 # MQTT-integratie
 Ik bouw echter een MQTT-interface om OTGW te integreren met je Home Assistant of een andere domotica-oplossing.
 
+MQTT - voor Domoticz
+Met dank aan @prodiaki hebben we nu een werkende Domoticz integratie. De ontwikkeling is recent gestart, dus wie weet hoe dit verder gaat: https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
+
 ## MQTT Discovery - voor Home Assistant
-Ga gewoon naar de instellingenpagina en stel uw MQTT-makelaar in (kan onderdeel zijn van Home Assistant). Zodra u de MQTT-makelaar heeft ingesteld, maakt deze verbinding. De OTGW-firmware stuurt de [Home Assistant MQTT ontdekkingsberichten](https://www.home-assistant.io/docs/mqtt/discovery/). Op die manier kan Home Assistant de onderwerpen automatisch configureren, u krijgt de informatie als sensoren in uw apparaatlijst.
-
-## MQTT - voor Domoticz
-Op dit moment is er geen plug-in MQTT-plug-in voor Domoticz. Dit betekent dat u uw eigen integratie moet bouwen.
-
-** Als u dat doet, deel uw resultaten dan zodat anderen ervan kunnen genieten. **
-
-_Idea: bouw voort op het werk van de MQTT Discovery-plug-in voor Domoticz_
-Er is een plug-in die het MQTT Discovery-bericht oppikt, maar deze begrijpt geen sensoren:
-https://www.domoticz.com/forum/viewtopic.php?t=21918
+Ga gewoon naar de instellingenpagina en stel uw MQTT-broker in (kan onderdeel zijn van Home Assistant). Zodra de MQTT-broker is ingesteld wordt er verbinding gemaakt. De OTGW-firmware stuurt de [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). Op die manier kan de firmware Home Assistant automatisch configureren. De informatie worden als losse sensoren in uw apparaatlijst getoond.
 
 Het MQTT Discovery-onderwerp is (instelling in de plug-in): **homeassistant**
 
