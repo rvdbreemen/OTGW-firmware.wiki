@@ -21,7 +21,7 @@ Stel als volgt in:
 * stel de SPI mode in op **DIO**
 * stel de flash size in op **32Mbit**
 
-1. Zorg ervoor dat de vinkjes (vooraan) ook aangevinkt zijn, anders zal er niets geflasht worden. 
+9. Zorg ervoor dat de vinkjes (vooraan) ook aangevinkt zijn, anders zal er niets geflasht worden. 
 1. Als je niet weet welke COM port het is, klik dan op de dropdown selectie om te zien welke COM poorten beschikbaar zijn 
 1. Verbind je NodeMCU ESP 8266 middels de USB kabel 
 1. Selecteer de juiste COM poort en flash snelheid (afhankelijke van je machine, maar je zou een nieuwe COM poort moeten zien)
