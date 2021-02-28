@@ -1,7 +1,5 @@
 Welkom op de OTGW-firmware documentatie wiki!
 
-Welcome to the OTGW-firmware documentation wiki!
-
 Hoe flash, configureer en gebruik je de OTGW firmware met [de Nodoshop OpenTherm Gateway](https://www.nodo-shop.nl/nl/opentherm-gateway/188-opentherm-gateway.html).
 
 Get started by using the binary release:
