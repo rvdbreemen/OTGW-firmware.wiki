@@ -48,7 +48,7 @@ Retourneert de apparaatinformatie
   {"name": "lastreset", "value": "External System"},
   {"name": "bootcount", "value": 1}
 ]}
-
+``` 
 
 
 # OTGW API (v0)
@@ -112,13 +112,28 @@ Retourneert de waarde van de aangevraagde {msgid}.
 De JSON bevat: Msg-beschrijving, Msg-waarde, Msg-eenheid (indien aanwezig).
 Het msgid tussen 0 en 127 wordt gebruikt, 128+ zijn gereserveerd volgens de specificatie.
 
+```
+{
+  "label": "TSet",
+  "value": 0,
+  "unit": "°C"
+}
+```
 
-## GET /api/v1/otgw/label/{msglabel}
+## `GET /api/v1/otgw/label/{msglabel}` 
 Retourneert de waarde van de aangevraagde {msgid by label}.
 De JSON bevat: Msg-beschrijving, Msg-waarde, Msg-eenheid (indien aanwezig).
 Het msgid tussen 0 en 127 wordt gebruikt, 128+ zijn gereserveerd volgens de specificatie.
 
-## POST /api/v1/otgw/command/{command text}
+```
+{
+  "label": "Tr",
+  "value": 0,
+  "unit": "°C"
+}
+```
+
+## `POST /api/v1/otgw/command/{command text}`
 Post naar deze API en het zal de {command text} naar de OTGW sturen.
 Moet een simpele OK retourneren.
 Op dit moment controleert het niet of het commando correct is ontvangen door de OTGW.
