@@ -7,8 +7,6 @@ Aan de slag met de binary release:
 * [[Configueer de WiFi instellingen met de Web UI|NL:Configueer-de-WIFI-instellingen-met-de-Web-UI]]
 * [[Configureren van de OTGW firmware, zoals hostname en de MQTT instellingen|NL:Configureren van de OTGW firmware instellingen]]
 
-De rest van de documentatie in het Engels. Mocht er behoefte zijn aan meer informatie in het nederlands, laat me dit weten op de Discord community.
-
 Of stel zelf de code samen:
 * [[Hoe OTGW firmware te compileren|NL:Hoe OTGW firmware te compileren]]
 
