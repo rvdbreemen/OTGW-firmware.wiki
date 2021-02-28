@@ -5,7 +5,9 @@ Hoe flash, configureer en gebruik je de OTGW firmware met [de Nodoshop OpenTherm
 Aan de slag met de binary release:
 * [[Flashen van de binary release op de ESP8266 NodeMCU|NL:Flashen-van-de-binary-release-naar-de-ESP8266]]
 * [[Configueer de WiFi instellingen met de Web UI|NL:Configueer-de-WIFI-instellingen-met-de-Web-UI]]
-* [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
+* [[Configureren van de OTGW firmware, zoals hostname en de MQTT instellingen|NL:Configureren van de OTGW firmware instellingen]]
+
+De rest van de documentatie in het Engels. Mocht er behoefte zijn aan meer informatie in het nederlands, laat me dit weten op de Discord community.
 
 Or compile the code yourself:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
