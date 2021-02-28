@@ -14,4 +14,4 @@ Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heef
 
 8. U zou nu moeten kunnen compileren en uploaden met ** Sketch -> Upload **. 
 
-9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[Hoe bestanden uploaden naar LittleFS]] _Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
+9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[NL:Hoe bestanden uploaden naar LittleFS]] _Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
