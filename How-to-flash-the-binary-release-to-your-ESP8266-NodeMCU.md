@@ -37,7 +37,6 @@ When you have the Arduino IDE installed, you also have the esptool.py installed,
 
 In that case flashing is done like this:
 1. Put your NodeMCU into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
-1. Press [START] to flash the NodeMCU ESP 8266 device. Just wait and see.
 1. Enter `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.mklittlefs.bin`
 1. After flashing hit the [RST] button
 
