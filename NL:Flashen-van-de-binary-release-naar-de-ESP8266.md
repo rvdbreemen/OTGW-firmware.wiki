@@ -29,7 +29,7 @@ Stel als volgt in:
 1. Tijd om de de NodeMCU in flash mode te zetten. Dit doe je door de [FLASH] knop in te drukken en de [RST] knop 1x in te drukken, en vervolgens de [FLASH] knop los te laten. Als het goed gegaan is, blijft de blauwe led uitgeschakeld. In dat geval ben je in de flashmode (oftewel "wacht op download").
 1. Nu kan je op START klikken om de NodeMCU ESP 8266 device te flashen. Even geduld totdat het klaar is, en dan druk je de [RST] knop nogmaals in.
 
-Ga nu door met het instellen van de WIFI configuratie het flashen van de binary.  Ga hier verder: [[NL:Configureer WIFI instellingen middels de webui]]
+Ga nu door met het instellen van de WIFI configuratie het flashen van de binary.  Ga hier verder: [[NL:Configueer de WIFI instellingen met de Web UI]]
 
 # Flashen met behulp van de CLI tool: esptool.py
 In het geval dat je dat Adruino IDE geïnstalleerd hebt, dan is ook de esptool.py geïnstalleerd. Dit is de commandline tool om ESP devices te flashen.
