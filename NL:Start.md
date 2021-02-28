@@ -9,7 +9,7 @@ Aan de slag met de binary release:
 
 De rest van de documentatie in het Engels. Mocht er behoefte zijn aan meer informatie in het nederlands, laat me dit weten op de Discord community.
 
-Or compile the code yourself:
+Of stel zelf de code samen:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
 
 More information:
