@@ -1,4 +1,8 @@
-Het gebruik van de OTGW-firmware kan op twee manieren worden gedaan, via een seriële netwerkverbinding of via MQTT:
+# Integratie met de OTGT-firmware 
+De OTGW-firmware je op meerdere manieren aansturen:
+* Seriele verbinding over het netwerk
+* MQTT Integratie
+* [[Rest API integratie|NL:Hoe de REST API te gebruiken]]
 
 # Serie 2 netwerk
 Dit is de traditionele integratie die u zou moeten kunnen gebruiken met elke Home Automation die een seriële integratie voor OTGW heeft. Bij het instellen van de OTGW in de documentatie moet u **poort 25238** invoeren (vóór 0.7.1 was het poort 1023) om de verbinding tot stand te brengen. Ja, dit is hetzelfde als bij _de OTmonitor-applicatie_
