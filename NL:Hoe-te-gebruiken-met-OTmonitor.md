@@ -4,7 +4,7 @@ Om de OTmonitor-software met deze firmware te gebruiken:
 1. Download en installeer de OTmonitor-app
 2. Start de applicatie en druk op F5 (menu: Opties -> Instellingen)
 3. Klik op de Verbinding in de linkernavigatiebalk (-> Verbinding)
-! [configuratie otmonitor] (https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-OTmonitor_configuration.png)
+![configuration otmonitor](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-OTmonitor_configuration.png)
 4. Selecteer de TCP-verbinding, voer ** otgw.local ** of het ** IP-nummer ** in
 5. Voer de externe poort ** 25238 ** in (vóór 0.7.1 was het 1023)
 6. En klik op de knop [CONNECT]
