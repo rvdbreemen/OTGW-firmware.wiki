@@ -1,3 +1,3 @@
-Om de firmware te debuggen, maakt u gewoon verbinding met poort 23 met behulp van een Telnet-client zoals PuTTY.
+Om de firmware te debuggen, kan er verbonden worden met poort 23 met behulp van een Telnet-client, zoals PuTTY.
 
-Als je problemen tegenkomt, ga dan hierheen en meld je probleem aan. En maak een probleem met een logbestand.
+In geval van problemen, en je komt er niet uit, of je vermoed een bug. Meld dit dan via de "Issues" van github. Of kom naar de Discord community toe.
