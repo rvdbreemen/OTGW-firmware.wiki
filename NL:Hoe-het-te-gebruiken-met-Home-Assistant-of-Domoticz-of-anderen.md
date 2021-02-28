@@ -19,13 +19,13 @@ _Idea: bouw voort op het werk van de MQTT Discovery-plug-in voor Domoticz_
 Er is een plug-in die het MQTT Discovery-bericht oppikt, maar deze begrijpt geen sensoren:
 https://www.domoticz.com/forum/viewtopic.php?t=21918
 
-Het MQTT Discovery-onderwerp is (instelling in de plug-in): ** homeassistant **
+Het MQTT Discovery-onderwerp is (instelling in de plug-in): **homeassistant**
 
 ## MQTT Discovery-configuratiebestand
-Op het ESP-bestandssysteem kun je dit bestand vinden: ** mqttha.cfg **
+Op het ESP-bestandssysteem kun je dit bestand vinden: **mqttha.cfg**
 Het formaat is eenvoudig genoeg, het eerste is het onderwerp van het homeassistant configuratieonderwerp. Het tweede deel is de "sjabloon" voor de thuisassistent die het zal gebruiken om te configureren.
 
-U kunt de onderstaande lijst met onderwerpen gebruiken om uw eigen MQTT-integratie te bouwen op basis van deze onderwerpen. Als je [een MQTT Explorer] (http://mqtt-explorer.com/) met je broker verbindt, kun je ALLE berichten zien, er zijn er meer dan je denkt.
+U kunt de onderstaande lijst met onderwerpen gebruiken om uw eigen MQTT-integratie te bouwen op basis van deze onderwerpen. Als je [een MQTT Explorer](http://mqtt-explorer.com/)  met je broker verbindt, kun je ALLE berichten zien, er zijn er meer dan je denkt.
 
 Lijst met geconfigureerde MQTT-onderwerpen:
 | Topic | Value |
