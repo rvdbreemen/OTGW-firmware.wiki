@@ -13,8 +13,8 @@ Of stel zelf de code samen:
 * [[Hoe OTGW firmware te compileren|NL:Hoe OTGW firmware te compileren]]
 
 Meer informatie:
-* [[How to upload files to LittleFS]]
-* [[How to debug the OTGW firmware]]
-* [[How to use with OTmonitor]]
-* [[How to use the REST API]]
-* [[How to use it with Home Assistant or Domoticz or others]]
+* [[Hoe bestanden uploaden naar LittleFS|NL:Hoe bestanden uploaden naar LittleFS]]
+* [[Hoe de OTGW-firmware te debuggen|NL:Hoe de OTGW-firmware te debuggen]]
+* [[Hoe te gebruiken met OTmonitor|NL:Hoe te gebruiken met OTmonitor]]
+* [[Hoe de REST API te gebruiken|NL:Hoe de REST API te gebruiken]]
+* [[Hoe het te gebruiken met Home Assistant of Domoticz of anderen|NL:Hoe het te gebruiken met Home Assistant of Domoticz of anderen]]
