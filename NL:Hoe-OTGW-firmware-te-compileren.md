@@ -4,9 +4,9 @@ Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heef
 
 2. Haal de bron van Github op naar een lokale map op je computer. 
 
-3. Open ** OTGW-firmware.ino ** in Arduino IDE 
+3. Open **OTGW-firmware.ino** in Arduino IDE 
 
-4. Gebruik ** Extra -> Bibliotheken beheren ** om deze aanvullende bibliotheken te verkrijgen: <ul> <li> <a href=https://github.com/ropg/ezTime> ezTime </a> <li> <a href=https://github.com/jandrassy/TelnetStream> TelnetStream </a> <li> <a href=https://arduinojson.org/> ArduinoJson </a> <li> <a href=https://github.com/tzapu/WiFiManager> WiFiManager </a> <li> <a href=https://github.com/knolleary/pubsubclient> Pubsubclient </a> </ul> 
+4. Gebruik **Extra -> Bibliotheken beheren** om deze aanvullende bibliotheken te verkrijgen: <ul> <li> <a href=https://github.com/ropg/ezTime> ezTime </a> <li> <a href=https://github.com/jandrassy/TelnetStream> TelnetStream </a> <li> <a href=https://arduinojson.org/> ArduinoJson </a> <li> <a href=https://github.com/tzapu/WiFiManager> WiFiManager </a> <li> <a href=https://github.com/knolleary/pubsubclient> Pubsubclient </a> </ul> 
 
 6. Voeg NodeMCU toe aan IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/ 
 
