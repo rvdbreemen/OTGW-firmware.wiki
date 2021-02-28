@@ -12,7 +12,7 @@ De rest van de documentatie in het Engels. Mocht er behoefte zijn aan meer infor
 Of stel zelf de code samen:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
 
-More information:
+Meer informatie:
 * [[How to upload files to LittleFS]]
 * [[How to debug the OTGW firmware]]
 * [[How to use with OTmonitor]]
