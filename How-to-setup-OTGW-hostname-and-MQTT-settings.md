@@ -9,7 +9,7 @@ On the setting page seen below, you can setup the device hostname and the MQTT s
 1. To finish setting up the firmware, just hit the [SAVE] button. The settings are stored in the devices flash memory. 
 1. Just to make sure, hit the [RESET] button. 
 
-If you now go [BACK] or goto the [http://otgw.local](http://otgw.local) you will see the OpenTherm webui to monitor your boiler and thermostat in realtime. Enjoy!
+If you now go [BACK] you will see the OpenTherm webui to monitor your boiler and thermostat in realtime. Enjoy!
 
 # Can I turn off the MQTT integration?
 Yes, you can just uncheck the MQTT enable. All MQTT messages are stopped.
