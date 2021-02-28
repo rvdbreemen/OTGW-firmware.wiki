@@ -1,6 +1,6 @@
 On the setting page seen below, you can setup the device hostname and the MQTT settings to connect to an MQTT broker.
 
-![Settings page](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-settings-page.png)
+![Settings page](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/OTGW-settings.png)
 
 1. You can leave the default OTGW, but in case you want to have more than one OTGW based NodeMCU device setup or simply want another name for your device. Change it here. 
 2. The MQTT settings can be setup here, the following parameters: MTTQ broker address (by name or IP), the MQTT port can be changed (default: 1883), username/password and finally the top topic for this firmware. Important again if you implement multiple OTGW devices in one setup.
