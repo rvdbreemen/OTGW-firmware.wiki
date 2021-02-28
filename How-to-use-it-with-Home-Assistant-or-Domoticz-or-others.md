@@ -1,4 +1,8 @@
-Using the OTGW firmware can be done in two ways, through serial2network connection or through MQTT:
+# Integration with the OTGT-firmware 
+The OTGW-firmware can be integrated using the following interfaces:
+* Serial over the network connection
+* MQTT Integration
+* [[Rest API Integration|How to use the REST API]]
 
 # Serial 2 network 
 This is the traditional integration you should able to use with any Home Automation that has a serial based integration for OTGW. In the setup of the OTGW in the documentation, you should enter **port 25238** (before 0.7.1 it was port 1023) to make the connection. Yes, this is the same as with _the OTmonitor application_
