@@ -4,7 +4,7 @@ To compile the OTGW firmware there are several things you will need.
 
 2. Fetch the source from Github to a local folder on your computer.
 
-3. Open **OTGW-firmware.ino** in Arduino IDE
+3. Open Arduino IDE then use **File -> Open** to load **OTGW-firmware.ino**
 
 4. Use **Tools -> Manage Libraries** to obtain these additional libraries:
 <ul>
@@ -15,7 +15,7 @@ To compile the OTGW firmware there are several things you will need.
 <li><a href=https://github.com/knolleary/pubsubclient>Pubsubclient</a>
 </ul>
 
-6. Add NodeMCU to IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
+6. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
 7. Power off the gateway, unplug the NodeMCU then plug it in to your computer with a MicroUSB lead.
 
