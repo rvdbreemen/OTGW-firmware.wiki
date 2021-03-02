@@ -1,6 +1,6 @@
 To compile the OTGW firmware there are several things you will need.
 
-1. Install Arduino IDE (https://www.arduino.cc/)   
+1. Install <a href=https://www.arduino.cc/>Arduino IDE</a>
 
 2. Fetch the source from Github to a local folder on your computer.
 
