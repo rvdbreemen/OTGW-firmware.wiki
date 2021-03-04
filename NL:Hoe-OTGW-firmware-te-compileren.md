@@ -1,6 +1,6 @@
 Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heeft. 
 
-1. Installeer [Arduino IDE](https://www.arduino.cc/) en/of [VS Code](https://maker.pro/arduino/tutorial/how-to-use-visual-studio-code-for-arduino). 
+1. Installeer [Arduino IDE](https://www.arduino.cc/). 
 
 2. Haal de bron van Github op naar een lokale map op je computer. 
 
@@ -14,4 +14,8 @@ Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heef
 
 8. Complieer de firmware en uploaden het met **Sketch -> Upload**. 
 
-9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[NL:Hoe bestanden uploaden naar LittleFS]] _Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
+9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[NL:Hoe bestanden uploaden naar LittleFS]] 
+
+10. Zodra je Arduino aan het werk hebt, wil je misschien <a href-https://code.visualstudio.com/download>Visual Studio Code</a> en de <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino-extensie</a> installeren.
+
+_Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
