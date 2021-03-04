@@ -23,4 +23,10 @@ To compile the OTGW firmware there are several things you will need.
 
 9. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
 
+10. Once you have Arduino working you may wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a>.
+
+11. Install the <a href=vscode:extension/vsciot-vscode.vscode-arduino>Visual Studio Code Arduino extension</a>.
+
+12. You should now be able to open Visual Studio Code and compile the project.
+
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
