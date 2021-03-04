@@ -25,7 +25,7 @@ To compile the OTGW firmware there are several things you will need.
 
 10. Once you have Arduino working you may wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a>.
 
-11. YOu will also needthe <a href=https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino>Visual Studio Code Arduino extension</a>.
+11. You will also need the <a href=https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino>Visual Studio Code Arduino extension</a>.
 
 12. You should now be able to open Visual Studio Code and compile the project.
 
