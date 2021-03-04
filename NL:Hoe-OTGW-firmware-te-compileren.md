@@ -16,6 +16,6 @@ Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heef
 
 9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[NL:Hoe bestanden uploaden naar LittleFS]] 
 
-10. Zodra je Arduino aan het werk hebt, wil je misschien <a href-https://code.visualstudio.com/download>Visual Studio Code</a> en de <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino-extensie</a> installeren.
+10. Zodra je Arduino aan het werk hebt, wil je misschien <a href=https://code.visualstudio.com/download>Visual Studio Code</a> en de <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino-extensie</a> installeren.
 
 _Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
