@@ -20,7 +20,7 @@ To compile the OTGW firmware there are several things you will need.
 6. Compile the project using **Sketch -> Verify**
 
 7. If the NodeMCU isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
-   Subsequent software updates can be performed by entering FSexplorer and clicking **Update Firmware**.
+   Subsequent software updates can be performed by entering **FSexplorer** and selecting **Update Firmware**.
 
 8. After uploading the code you need to upload the files from the data directory. [[How to upload files to LittleFS]]
 
