@@ -15,18 +15,18 @@ To compile the OTGW firmware there are several things you will need.
 <li><a href=https://github.com/knolleary/pubsubclient>Pubsubclient</a>
 </ul>
 
-6. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
+5. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
-7. If the NodeMCU isn't already running, power off the gateway, unplug the NodeMCU then plug it in to your computer with a MicroUSB lead.
+6. If the NodeMCU isn't already running, power off the gateway, unplug the NodeMCU then plug it in to your computer with a MicroUSB lead.
 
-8. You should now be able to compile and upload to the gateway using **Sketch -> Upload** (first time) or just use OTA upgrade.
+7. You should now be able to compile and upload to the gateway using **Sketch -> Upload** (first time) or just use OTA upgrade.
 
-9. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
+8. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
 
-10. Once you have Arduino working you may wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a>.
+9. Once you have Arduino working you might wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a>.
 
-11. You will also need the <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Visual Studio Code Arduino extension</a>.
+10. You will also need the <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Visual Studio Code Arduino extension</a>.
 
-12. You should now be able to open Visual Studio Code and compile the project.
+11. You should now be able to open Visual Studio Code and compile the project.
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
