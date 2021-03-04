@@ -22,7 +22,7 @@ To compile the OTGW firmware there are several things you will need.
 7. If the NodeMCU isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
    Subsequent software updates can be performed by entering **FSexplorer** and selecting **Update Firmware**.
 
-8. After uploading the code you need to upload the files from the data directory. [[How to upload files to LittleFS]]
+8. After uploading the code you need to upload the files in the data directory. [[How to upload files to LittleFS]]
 
 9. Once you have Arduino working you might wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a> and the <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino extension</a>.
 
