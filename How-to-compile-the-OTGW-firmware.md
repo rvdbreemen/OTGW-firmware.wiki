@@ -17,14 +17,13 @@ To compile the OTGW firmware there are several things you will need.
 
 5. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
-6. If the NodeMCU isn't already running, power off the gateway, unplug the NodeMCU then plug it in to your computer with a MicroUSB lead.
+6. Compile the project using **Sketch -> Verify**
 
-7. You should now be able to compile and upload to the gateway using **Sketch -> Upload** (first time) or just use OTA upgrade.
+7. If the NodeMCU isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
+   Subsequent software updates can be performed by entering FSexplorer and clicking **Update Firmware**.
 
-8. After uploading the code you also need to upload the files from the data directory. [[How to upload files to LittleFS]]
+8. After uploading the code you need to upload the files from the data directory. [[How to upload files to LittleFS]]
 
 9. Once you have Arduino working you might wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a> and the <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino extension</a>.
-
-10. You should now be able to compile using Visual Studio Code.
 
 _If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
