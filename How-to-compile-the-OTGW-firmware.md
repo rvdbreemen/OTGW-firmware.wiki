@@ -7,13 +7,15 @@ To compile the OTGW firmware there are several things you will need.
 3. Open Arduino IDE then use **File -> Open** to load **OTGW-firmware.ino**
 
 4. Use **Tools -> Manage Libraries** to obtain these additional libraries:
-<ul>
-<li><a href=https://github.com/ropg/ezTime>ezTime</a>
-<li><a href=https://github.com/jandrassy/TelnetStream>TelnetStream</a>
-<li><a href=https://arduinojson.org/>ArduinoJson</a>
-<li><a href=https://github.com/tzapu/WiFiManager>WiFiManager</a>
-<li><a href=https://github.com/knolleary/pubsubclient>Pubsubclient</a>
-</ul>
+
+| TYPE| NAME| VERSION | REPO |COMMIT|
+|-|-|-|-|-|
+| package | ESP8266 board | v2.7.4 | | esp8266/Arduino@2843a5ac |
+| library | ArduinoJson | v6.17.2 | https://arduinojson.org/| bblanchon/ArduinoJson@1360b6a396e096365c917a5518cf29aeac6c9444 |
+| library | pubsubclient | v2.8 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
+| library | WiFiManager | v2.04-beta | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
+| library | TelnetStream | v1.2.1 | https://github.com/jandrassy/TelnetStream |jandrassy/TelnetStream@16c07e97ee83f2a094706044d1e24d7fdb1c6265 |
+| library | ezTime | v0.8.3 | https://github.com/ropg/ezTime | ropg/ezTime@4797a8f8e70dc62c2cd7e7f5838beb0ab68c32be |
 
 5. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
