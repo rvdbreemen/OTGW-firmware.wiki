@@ -1,4 +1,4 @@
-**De Nederlandse wiki kan je hier vinden: [[NL:Start]]**
+**De Nederlandse wiki kan je hier vinden: [[NL-Start]]**
 
 # Welcome to the OTGW-firmware documentation wiki!
 
