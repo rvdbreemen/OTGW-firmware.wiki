@@ -15,6 +15,8 @@ However, I build an MQTT interface for the purpose of integrating OTGW with your
 Thanks to the user @prodiaki we now have a working Domoticz integration going, it's a work in progress, but it works:
 https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
 
+When using with the classing OTGW Domoticz support the command "PS=1" (Print State) is used. This causes the RAW messages to stop flowing from OTGW, so parsing on the NodeMCU stops to. This causes the WebUI to stop updating. With release 0.8.4, this is detected and noted in the WebUI.
+
 ## MQTT Discovery - for Home Assistant
 Just go to the settings page, and setup your MQTT broker (can be part of Home Assistant). Once you have setup the MQTT broker, and it connects. The OTGW-firmware will send the [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). That way Home Assistant can automagically configure the topics, you will the information as sensors in your device list.
 
