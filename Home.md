@@ -15,6 +15,7 @@ Or compile the code yourself:
 More information:
 * [[How to upload files to LittleFS]]
 * [[How to debug the OTGW firmware]]
+* [[Blue blinking explained|The-meaning-of-the-blue-leds---debug-setup-phase-and-normal-operation]]
 * [[How to use with OTmonitor]]
 * [[How to use the REST API]]
 * [[How to use it with Home Assistant or Domoticz or others]]
