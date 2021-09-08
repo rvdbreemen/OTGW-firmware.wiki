@@ -9,8 +9,8 @@ During the setup phase, there is a distinct order and meaning to the behaviour o
 
 The normal setup phase is as follows:
 1. Both LEDs turn on during reboot/reset/power-on.
-2. Wi=fi starts up, if connected successfully then LED1 blinks 3 times, and then turns OFF. 
-3. Other setup processes then occur: Telnet (debug), NTP time sync, MQTT connection, Bonjour, OTGW reset, OTGW Stream and finally the Watchdog. 
+2. Wifi starts up, if connected successfully then LED1 blinks 3 times, and then turns OFF. 
+3. Other setup processes then occure: Telnet (debug), NTP time sync, MQTT connection, Bonjour, OTGW reset, OTGW Stream and finally the Watchdog. 
 4. When all setup is done, LED2 blinks 3 times and then turns OFF.
 
 This process takes 1-3 seconds. It is designed to be very fast, so if it needs to recover for any reason, then it only takes a few seconds.
