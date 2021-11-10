@@ -4,7 +4,7 @@ Just follow the steps below:
 1. Power down the gateway and unplug the NodeMCU from the gateway. 
 1. Connect the NodeMCU to your PC using a MicroUSB lead.
 1. Download the binary files **OTGW-firmware.ino.bin** and **OTGW-firmware.mklittlefs.bin** [from here](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
-1. Download the Espressif Flash Tool v3.8.5 directly using [(this link)](https://www.espressif.com/sites/default/files/tools/flash_download_tool_v3.8.5.zip).
+1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
 1. Unpack the downloaded ZIP file and launch **flash_download_tool_3.8.5.exe**. It can take a few seconds to start.
 1. Click on the **Developer Mode** button.
 1. Click on the **ESP8266 DownloadTool** button.
