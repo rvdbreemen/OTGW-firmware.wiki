@@ -5,7 +5,7 @@
 How to flash, configure and use your OTGW firmware with the Nodoshop OpenTherm Gateway.
 
 Get started by using the binary release:
-* [[How to flash the binary release to your ESP8266 NodeMCU]]
+* [[How to flash the binary release to your ESP8266]]
 * [[Configure WiFi settings using the Web UI]]
 * [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
 
