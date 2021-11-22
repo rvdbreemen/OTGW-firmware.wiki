@@ -1,8 +1,8 @@
 To flash the binary release use the Espressif flash tool. 
 
 Just follow the steps below:
-1. Power down the gateway and unplug the NodeMCU from the gateway. 
-1. Connect the NodeMCU to your PC using a MicroUSB lead.
+1. Power down the gateway and unplug the ESP board from the gateway. 
+1. Connect the ESP board to your PC using a MicroUSB lead.
 1. Download the binary files **OTGW-firmware.ino.bin** and **OTGW-firmware.mklittlefs.bin** [from here](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
 1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
 1. Unpack the downloaded ZIP file and launch **flash_download_tool_3.8.5.exe**. It can take a few seconds to start.
@@ -26,8 +26,8 @@ Set the following:
 1. Connect your NodeMCU ESP 8266 to your mini USB cable
 1. Select the correct COM device and flash speed (it depends on your machine, but it should be the newly appeared COM port)
 1. Make sure you select COM speed **921600**.
-1. Now put your NodeMCU into flash mode. You do this by pressing the [FLASH] button, then press the [RST] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
-1. Now you can press START to flash the NodeMCU ESP 8266 device. Just wait for it to finish, if finished then press the [RST] button again.
+1. Now put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RST] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
+1. Now you can press START to flash the ESP bpard. Just wait for it to finish, if finished then press the [RST] button again.
 
 Now continue to the initial WIFI configuration on first time flash... 
 Read more here: [[Configure WiFi settings using the Web UI]]
@@ -36,7 +36,7 @@ Read more here: [[Configure WiFi settings using the Web UI]]
 When you have the Arduino IDE installed, you also have the esptool.py installed, it's the commandline flash tool for ESP devices.
 
 In that case flashing is done like this:
-1. Put your NodeMCU into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
+1. Put your ESP board into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
 1. Enter `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.mklittlefs.bin`
 1. After flashing hit the [RST] button
 
