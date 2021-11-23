@@ -1,7 +1,7 @@
 Om de binary release te flashen dien je de de Espressif flash tool gebruiken. 
 
 Voer de volgende stappen uit:
-1. Haal de gateway van de voeding en haal de NodeMCU uit de de gateway. 
+1. Haal de gateway van de voeding en haal de ESP8266 uit de de gateway. 
 1. Koppel de NodeMCU aan je PC met een micro USB kabel.
 1. Haal de binary release files **OTGW-firmware.ino.bin** en **OTGW-firmware.mklittlefs.bin** [op vanaf hier](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
 1. Haal de Espressif Flash Tool v3.8.5 directly op [(met deze link)](https://www.espressif.com/sites/default/files/tools/flash_download_tool_v3.8.5.zip).
