@@ -21,24 +21,25 @@ Set the following:
 * set the SPI mode to **DIO**
 * set flash size to **32Mbit**
 
-9. Make sure the checkboxes are checked, otherwise they won't be flashed.
+9. Make sure the checkboxes are checked, otherwise, they won't be flashed.
 1. If you do not know the COM port, click on the dropdown selector to see what COM ports are available
-1. Connect your NodeMCU ESP 8266 to your mini USB cable
+1. Connect your ESP 8266 devkit to your (mini) USB cable
 1. Select the correct COM device and flash speed (it depends on your machine, but it should be the newly appeared COM port)
 1. Make sure you select COM speed **921600**.
-1. Now put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RST] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
-1. Now you can press START to flash the ESP bpard. Just wait for it to finish, if finished then press the [RST] button again.
+1. Now put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RST] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
+1. Now you can press START to flash the ESP board. Just wait for it to finish, if finished then press the [RST] button again.
 
-Now continue to the initial WIFI configuration on first time flash... 
+Now continue to the initial WIFI configuration on first-time flash... 
 Read more here: [[Configure WiFi settings using the Web UI]]
 
 # Flashing using the CLI tool: esptool.py
-When you have the Arduino IDE installed, you also have the esptool.py installed, it's the commandline flash tool for ESP devices.
+When you have the Arduino IDE installed, you also have the esptool.py installed, it's the command line flash tool for ESP devices.
 
 In that case flashing is done like this:
-1. Put your ESP board into flashmode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flashmode (aka "waiting for download").
+1. Put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
 1. Enter `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.mklittlefs.bin`
 1. After flashing hit the [RST] button
+
 
 Or even simpler, if you have nothing installed, download the older esptool from https://github.com/igrr/esptool-ck/releases. Then the command is:
 * esptool -cd nodemcu -cb 921600 -cf OTGW-firmware.ino.bin -ca 0x200000 -cf OTGW-firmware.mklittlefs.bin
