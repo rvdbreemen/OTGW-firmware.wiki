@@ -2,7 +2,7 @@
 
 # Welcome to the OTGW-firmware documentation wiki!
 
-How to flash, configure and use OTGW firmware with the OpenTherm Gateway and an ESP8266 board.
+How to flash, configure and use OTGW firmware with the OpenTherm Gateway and an ESP8266 devkit.
 
 Get started by using the binary release:
 * [[How to flash the binary release to your ESP8266]]
