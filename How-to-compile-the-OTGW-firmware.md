@@ -15,13 +15,15 @@ To compile the OTGW firmware there are several things you will need.
 | library | pubsubclient | v2.8 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
 | library | WiFiManager | v2.04-beta | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
 | library | TelnetStream | v1.2.1 | https://github.com/jandrassy/TelnetStream |jandrassy/TelnetStream@16c07e97ee83f2a094706044d1e24d7fdb1c6265 |
-| library | ezTime | v0.8.3 | https://github.com/ropg/ezTime | ropg/ezTime@4797a8f8e70dc62c2cd7e7f5838beb0ab68c32be |
+| library | Acetime | v1.8.2 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
+| library | Timelib | v1.6.1 | https://github.com/PaulStoffregen/Time | PaulStoffregen/Time@a18e50dcea4ee17285d732d39e7bc559482d1d3d |
 
-5. Add NodeMCU to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
+
+5. Add ESP8266 to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
 6. Compile the project using **Sketch -> Verify**
 
-7. If the NodeMCU isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
+7. If the ESP8266 isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
    Subsequent software updates can be performed by entering **FSexplorer** and selecting **Update Firmware**.
 
 8. After uploading the code you need to upload the files in the data directory. [[How to upload files to LittleFS]]
