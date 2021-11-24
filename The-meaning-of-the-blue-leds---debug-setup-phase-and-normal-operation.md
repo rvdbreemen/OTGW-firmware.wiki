@@ -4,6 +4,8 @@ The LEDs on the NodeMCU are named:
 - LED1 - Near the Antenna on the NodeMCU - GPIO2
 - LED2 - On the NodeMCU itself (Depending on the version of NodeMCU) - GPIO16
 
+Starting the hardware version 2.3 the Wemos D1 mini devkit is used. That has only one LED, so don't try to find the other LED, it's not there.
+
 # 1. Setup phase
 During the setup phase, there is a distinct order and meaning to the behaviour of the LEDs.
 
