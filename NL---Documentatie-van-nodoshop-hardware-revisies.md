@@ -8,7 +8,7 @@ https://www.nodo-shop.nl/nl/opentherm-gateway/188-opentherm-gateway.html
 In de loop van de tijd hebben we verschillende versies van de OTGW-printplaat gezien die door Nodoshop zijn gemaakt:
 | PCB-versie | Functies | Documentatie |
 |---|---|---|
-| 1.x | 24V-adapter | [Nederlands](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Montage_aansluiten_OTGWV7.pdf)<br>[Engels](https://github.com/rvdbreemen/OTGW-firmware/blob /main/hardware/Assembly_and_use_OTGWV7E.pdf) |
+| 1.x | 24V-adapter | [Nederlands](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Montage_aansluiten_OTGWV7.pdf)<br>[Engels](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV7E.pdf) |
 | 2.0 | 24V-adapter | [Engels](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV2.0.pdf) |
 | 2.3 | 5V-adapter | [Engels](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV2.3_2x2.pdf) |
 
