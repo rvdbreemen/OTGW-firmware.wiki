@@ -4,6 +4,9 @@
 
 Hoe flash, configureer en gebruik je de OTGW firmware met [de Nodoshop OpenTherm Gateway](https://www.nodo-shop.nl/nl/opentherm-gateway/188-opentherm-gateway.html).
 
+Beginnen met het maken van de hardware:
+* [[Documenatie van hardware revisies Nodoshop OTGW|NL---Documentatie-van-nodoshop-hardware-revisies]]
+
 Aan de slag met de binary release:
 * [[Flashen van de binary release op de ESP8266|NL-Flashen-van-de-binary-release-naar-de-ESP8266]]
 * [[Configueer de WiFi instellingen met de Web UI|NL-Configueer-de-WIFI-instellingen-met-de-Web-UI]]
