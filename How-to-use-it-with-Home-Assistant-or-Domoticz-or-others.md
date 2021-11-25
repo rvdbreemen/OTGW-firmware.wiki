@@ -7,6 +7,8 @@ The OTGW-firmware can be integrated using the following interfaces:
 # Serial 2 network 
 This is the traditional integration you should able to use with any Home Automation that has a serial-based integration for OTGW. In the setup of the OTGW in the documentation, you should enter **port 25238** (before 0.7.1 it was port 1023) to make the connection. Yes, this is the same as with _the OTmonitor application_
 
+Warning: Do not use the serial over network option with the native HA integration at the same time as the MQTT integration. The behavior will most likely become unpredictable.
+
 
 # MQTT integration
 However, I build an MQTT interface for the purpose of integrating OTGW with your Home Assistant or any other home automation solution for that matter.
