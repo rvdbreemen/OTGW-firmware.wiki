@@ -1,6 +1,7 @@
 Om de binary release te flashen dien je de de Espressif flash tool gebruiken. 
 
 Voer de volgende stappen uit:
+1. Zorg ervoor dat de com poort driver voor de ESP8266 geinstalleerd is. Voor de wemos d1 mini [download hier](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP). Voor oudere hardware kits met de NodeMCU, [download hier.](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
 1. Haal de gateway van de voeding en haal de ESP8266 uit de de gateway. 
 1. Koppel de ESP8266 aan je PC met een micro USB kabel.
 1. Haal de binary release files **OTGW-firmware.ino.bin** en **OTGW-firmware.mklittlefs.bin** [op vanaf hier](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
