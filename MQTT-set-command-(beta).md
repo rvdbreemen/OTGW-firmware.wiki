@@ -40,14 +40,14 @@ https://otgw.tclcode.com/firmware.html
 
 So from 0.9.1 you can simply send the right command, using a right set command.
 
-topic: `OTGWDEV/set/otgw-8CAAB55908D6/setpoint`
+topic: `OTGWDEV/set/otgw-8CAAB55908D6/setpoint`<br>
 value: `21.5`
 
 The firmware will receive the MQTT message from the set topic and forward it to the OTGW this: `TT=21.5`
 
 The generic command set topic is still available, to make sure it's backward compatible to all pre-0.9.1 releases.
 
-topic: `OTGWDEV/set/otgw-8CAAB55908D6/command `
+topic: `OTGWDEV/set/otgw-8CAAB55908D6/command`<br>
 value: `TT=21.5`
 
 The firmware will convert this to the same message for the OTGW: `TT=21.5`
