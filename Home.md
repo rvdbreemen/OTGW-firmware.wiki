@@ -10,7 +10,7 @@ Getting up and running the hardware:
 Get started by using the binary release:
 * [[How to flash the binary release to your ESP8266]]
 * [[Configure WiFi settings using the Web UI]]
-* [[How to configure the OTGW firmware hostname and MQTT settings|How to setup OTGW hostname and MQTT settings]]
+* [[How to setup other OTGW using the WebUI]]
 
 Or compile the code yourself:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
