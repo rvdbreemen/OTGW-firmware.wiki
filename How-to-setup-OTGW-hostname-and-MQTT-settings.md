@@ -31,12 +31,11 @@ On the setting page seen below, you can setup the device hostname and the MQTT s
 1. This enabled you to setup boot time commands. They are send after every reboot of your OTGW / ESP 8266. You can send multiple commands using the ";" as a seperator. So sending `AA=28;MM=100;GW=1`. Would send the following commands to OTGW: `AA=28`, `MM=100` and `GW=1`.
 
 
-#Saving your configuration changes
+# Saving your configuration changes
 1. To finish setting up the firmware, just hit the [SAVE] button. The settings are stored in the devices flash memory. 
 1. Just to make sure, hit the [RESET] button. 
 
 If you now go [BACK] you will see the OpenTherm WebUI to monitor your boiler and thermostat in real time. Enjoy!
 
-# Can I turn off the MQTT integration?
-Yes, you can just uncheck the MQTT enable. All MQTT messages are stopped.
+
 
