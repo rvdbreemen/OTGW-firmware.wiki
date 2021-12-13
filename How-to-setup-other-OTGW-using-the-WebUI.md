@@ -2,7 +2,7 @@ On the setting page seen below, you can setup the device hostname and the MQTT s
 
 ![Hostname of OTGW gateway](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/OTGWsettings-hostname.png)
 
-If you want to have more than one OTGW based NodeMCU device setup or simply want another name for your device. Change it here. 
+If you want another name for your device, change it here. 
 
 ![MQTT settings](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/OTGWsettings-mqtt.png)
 
