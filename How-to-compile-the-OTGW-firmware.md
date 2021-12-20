@@ -15,7 +15,7 @@ To compile the OTGW firmware there are several things you will need.
 | library | pubsubclient | v2.8 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
 | library | WiFiManager | v2.04-beta | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
 | library | TelnetStream | v1.2.1 | https://github.com/jandrassy/TelnetStream |jandrassy/TelnetStream@16c07e97ee83f2a094706044d1e24d7fdb1c6265 |
-| library | Acetime | v1.8.2 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
+| library | Acetime | v1.9.0 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
 | library | Timelib | v1.6.1 | https://github.com/PaulStoffregen/Time | PaulStoffregen/Time@a18e50dcea4ee17285d732d39e7bc559482d1d3d |
 
 
