@@ -13,4 +13,4 @@ En als alles goed werkt, zie je nu de OTmonitor-software aan het werk.
 
 
 **Waarschuwing: UPGRADE NOOIT DE PIC FIRMWARE VIA DE OTMONITOR SOFTWARE.**
-Hoewel het wel mogelijk is om via de OTmonitor de PIC firmware van de OTGW te upgraden, wordt dit ten zeerste afgeraden. De firmware heeft sinds versie 0.7.5 ingebouwde PIC firmware upgrade dankzij Bron Schelte.
+Hoewel het wel mogelijk is om via de OTmonitor de PIC firmware van de OTGW te upgraden, wordt dit ten zeerste afgeraden. De firmware heeft sinds versie 0.7.5 ingebouwde PIC firmware upgrade dankzij Schelte Bron.
