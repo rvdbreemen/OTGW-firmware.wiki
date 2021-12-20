@@ -1,7 +1,6 @@
-With version 9.1 (currently in beta) a list of set commands have been added to the MQTT set topic list. 
+With release 0.9.1 a list of set commands have been added to the MQTT set topic list. So from now on you can control your OTGW through MQTT using a list of logical names "set command" topics. 
 
-_This function is in beta for the 0.9.1 beta at this time._
-
+In the table below is the list of all the set commands available to you, and how they translate to the OTGW commands. 
 
 |settopic  | OTGW command send  | value   |
 |-----|---|---|
