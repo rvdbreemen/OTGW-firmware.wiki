@@ -23,3 +23,4 @@ More information:
 * [[How to use the REST API]]
 * [[How to use it with Home Assistant or Domoticz or others]]
 * [[How to send commands to the OTGW with MQTT or REST or Net2Ser]]
+* [[Using the MQTT set commands]]
