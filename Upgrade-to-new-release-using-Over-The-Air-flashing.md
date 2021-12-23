@@ -6,7 +6,7 @@ To upgrade the firmware once you are set up, you can perform an Over-The-Air (OT
 
 ![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
 
-4. Optional: To save your personal settings, download the "setting.ini" file. So you can upload it after you upgrade. 
+4. Optional: To save your personal settings, download _setting.ini_ so you can upload it after you upgrade. 
 
 5. In the file explorer you need to click on the [Update Firmware] button.
 
@@ -16,10 +16,10 @@ To upgrade the firmware once you are set up, you can perform an Over-The-Air (OT
 
 ![Firmware flash utility webpage](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otwg-firmware-flashing-utility.png)
 
-7. Choose your firmware, make sure to select the correct ino.bin, then click the flash firmware button. 
+7. Choose your firmware, make sure to select the correct _ino.bin_, then click the flash firmware button. 
 8. Be patient while flashing, this does take a little while. 
-9. Now repeat step 7 with mklittlefs.bin and click the flash littlefs button.
-10. If you saved the settings, upload the setting.ini using the file explorer UI. Or use the settings page and set up your OTGW.
+9. Now repeat step 7 with _mklittlefs.bin_ and click the flash littlefs button.
+10. If you saved the settings, upload _setting.ini_ using the file explorer, or use the settings page and set up your OTGW again.
 
 The wifi settings should not be overwritten by OTA flashing, if you need that, then it's best to flash your device as an initial setup and erase your ESP8266 before you flash the first time.
 
