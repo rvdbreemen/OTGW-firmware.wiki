@@ -6,7 +6,7 @@ To upgrade the firmware once you are set up, you can perform an Over-The-Air (OT
 
 ![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
 
-4. Optional: To save your personal settings, download _setting.ini_ so you can upload it after you upgrade. 
+4. To save your personal settings, download _setting.ini_ so you can upload it after you upgrade. 
 
 5. In the file explorer you need to click on the [Update Firmware] button.
 
