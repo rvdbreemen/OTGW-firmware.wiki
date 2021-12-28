@@ -1,4 +1,4 @@
-# Integration with the OTGT-firmware 
+# Integration with the OTGW-firmware 
 The OTGW-firmware can be integrated using the following interfaces:
 * Serial over the network connection
 * MQTT Integration
