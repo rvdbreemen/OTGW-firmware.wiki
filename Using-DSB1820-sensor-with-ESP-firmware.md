@@ -5,7 +5,7 @@ OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. Y
 
 On V2.0 OTGW there are the following pins are NOT in use by the OTGW design: D0, D3, D4, D6, D7, D8, SD0-3 and AD0.
 
-Any of these pins can be used for to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything.
+Any of these pins can be used to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything.
 
 
 
