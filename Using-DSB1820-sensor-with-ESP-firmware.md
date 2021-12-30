@@ -4,8 +4,8 @@ The ESP firmware directly supports one or more DS18B20 sensors you can read out 
 OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  The OTGW version 2.3 has additional pinholes next to all pins, so you can easily solder your wires. 
 
 On PCB there are the following pins are NOT in use by the OTGW design.
-| Pin  | GPIO  | NodeMCU (v2.0) | Wemos D1 mini (v2.3) |Remark |
-|---|---|---|
+| Pin  | GPIO  | NodeMCU (v2.0) | Wemos D1 mini (v2.3) | Remark |
+|---|---|---|---|---|
 | D3 | 0  | X | X| |
 | D6 | 12  |X | X| |
 | D7 | 13  |X | X| |
