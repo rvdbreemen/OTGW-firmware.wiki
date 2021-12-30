@@ -3,9 +3,18 @@ The ESP firmware directly supports one or more DS18B20 sensors you can read out 
 # Which pins are free to use on NodeMCU
 OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins". 
 
-On V2.0 OTGW there are the following pins are NOT in use by the OTGW design: D0, D3, D4, D6, D7, D8, SD0-3 and AD0.
+On V2.0 OTGW there are the following pins are NOT in use by the OTGW design.
+| Pin  | GPIO  | 
+|---|---|
+| D3 | 0  | 
+| D6 | 12  | 
+| D7 | 13  |  
+| D8 | 15  |  
+| SD3| 10 | 
 
-Any of these pins can be used to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything.
+Any of these pins can be used to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything. 
+
+![reference nodemcu pinout picture](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/nodemcu-pinout-ds18b20.png)
 
 
 
