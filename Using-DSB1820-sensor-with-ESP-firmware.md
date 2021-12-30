@@ -1,7 +1,7 @@
 The ESP firmware directly supports one or more DS18B20 sensors you can read out using the firmware. And you can control some of the pins based on the status bits of example CH on/off or flame on/off to control a relay for example.
 
 # Which pins are free to use
-OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  The OTGW version 2.3 has additional pinholes next to all pins, so you can easily solder your wires. 
+OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  The OTGW version 2.3 has additional holes next to all pins, so you can easily solder your wires. 
 
 On PCB there are the following pins are NOT in use by the OTGW design.
 | Pin  | GPIO  | NodeMCU (v2.0) | Wemos D1 mini (v2.3) | Remark |
