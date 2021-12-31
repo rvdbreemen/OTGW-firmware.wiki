@@ -18,12 +18,12 @@ On PCB the following pins are free for use in the OTGW design, all other pins ar
 Any of these pins can be used to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything. 
 
 # Pinout of NodeMCU 
-Red circles mark the free pins on NodeMCU.
+Red circles mark the free pins on NodeMCU. The design of v2.0 (and before) had no use for the free pins, so the pins are not connected to anything on the board itself. Probably it is best to solder a wire to the NodeMCU, the alternative would be to take out the NodeMCU and bend the pin so you have better access. Either way, it's up to you.
 ![pinout picture of nodemcu](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/nodemcu-pinout-ds18b20.png)
 
 
 # Pinout of Wemos D1 Mini
-Red circles mark the free pins on NodeMCU.
+Red circles mark the free pins on Wemos D1 Mini. With the PCB version 2.3 you have additional holes on the PCB you can use to solder your wires too, this was done to make it easier to access the free pins for just this purpose.
 ![pinout picture of wemos d1 mini](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/wemosd1mini-pinout-ds18b20.png)
 
 
