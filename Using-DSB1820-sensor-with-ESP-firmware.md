@@ -1,12 +1,12 @@
-The ESP firmware directly supports one or more DS18B20 sensors you can read out using the firmware. And you can control some of the pins based on the status bits of example CH on/off or flame on/off to control a relay for example. _Remark: Before you begin, this feature does require knowledge of soldering, and, the sensors reading are only sent to the MQTT hub for now._
+The ESP firmware directly supports one or more DS18B20 sensors you can read out using the firmware. And you can control some of the pins based on the status bits of example CH on/off or flame on/off to control a relay for example. _Remark: Before you begin, this feature does require knowledge of soldering, and the sensors reading are only sent to the MQTT hub for now._
 
 # Temperature sensor and Relay control
-So the firmware can use the free GPIO pins on the ESP 8266 to read a DS18B20 or control a relay for switching purposes. For this you have to use a free pin on the ESP, since not all pins are used you may any of those pins, it's been made configurable in the Webui settings page. 
+The firmware can use the free GPIO pins on the ESP 8266 to read a DS18B20 or control a relay for switching purposes. For this you have to use a free pin on the ESP, since not all pins are used you may use any free pins, configurable in the Webui settings page. 
 
 # Available pins of ESP
-OTGW version 2.0 was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  The OTGW version 2.3 has additional holes next to all pins, so you can easily solder your wires. 
+OTGW was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  OTGW version 2.3 has additional holes next to all pins, so you can easily solder your wires. 
 
-On PCB the following pins are free for use in the OTGW design, all other pins are used to control or communicate with the PIC of LEDs.
+On the OTGW PCB the following pins are free for use, all other pins are in use.
 | Pin  | GPIO  | NodeMCU (v2.0) | Wemos D1 mini (v2.3) | Remark |
 |---|:-:|:-:|:-:|---|
 | D3 | 0  | X | X| |
@@ -15,7 +15,7 @@ On PCB the following pins are free for use in the OTGW design, all other pins ar
 | D8 | 15  | X | X| |
 | SD3| 10 | X | | Not available on Wemos D1 Mini|
 
-Any of these pins can be used to connect your sensor. All the other pins on the NodeMCU are in use, and should not be used to connect anything. See the pinout of the different ESP devkits below. Red circles mark the free pins on each model that can be using with the OTGW PCB's.
+Any of these pins can be used to connect your sensor. All the other pins are in use, and should not be used to connect anything. See the pinout of the different ESP devkits below. Red circles mark the free pins on each model that can be using with the OTGW PCB's.
 
 # Wiring the DS218B20 sensor
 To measure temperature you can wire up one (1) or more DS18B20 temperature sensors, most likely you want to use the more industrial version with a "metal" temperature sensor that you can strap to your heating pipes. You read it correctly, you can wire up multiple sensors on one pin, so when you do this you can easily measure different temperatures using this solution.
