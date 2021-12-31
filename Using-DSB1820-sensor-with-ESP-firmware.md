@@ -46,7 +46,7 @@ Red circles mark the free pins on NodeMCU. The design of v2.0 (and before) had n
 
 
 # Pinout of Wemos D1 Mini
-Red circles mark the free pins on Wemos D1 Mini. OTGW version 2.3 has additional holes on the PCB you can use to solder your wires too, this was done to make it easier to access the free pins for this purpose.
+Red circles mark the free pins on Wemos D1 Mini. OTGW version 2.3 has additional holes on the PCB you can use to solder your wires.
 ![pinout picture of wemos d1 mini](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/wemosd1mini-pinout-ds18b20.png)
 
 
