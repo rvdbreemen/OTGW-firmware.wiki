@@ -6,7 +6,7 @@ The firmware can use the free GPIO pins on the ESP 8266 to read a DS18B20 or con
 # Available pins of ESP
 OTGW was not designed with this in mind, BUT you can do it anyway. You should not use any of the "in use pins".  OTGW version 2.3 has additional holes next to all pins, so you can easily solder your wires. 
 
-On the OTGW PCB the following pins are free for use, all other pins are in use.
+On the OTGW PCB the following pins are free for use.
 | Pin  | GPIO  | NodeMCU (v2.0) | Wemos D1 mini (v2.3) | Remark |
 |---|:-:|:-:|:-:|---|
 | D3 | 0  | X | X| |
