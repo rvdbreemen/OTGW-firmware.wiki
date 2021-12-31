@@ -50,5 +50,11 @@ Red circles mark the free pins on Wemos D1 Mini. With the PCB version 2.3 you ha
 ![pinout picture of wemos d1 mini](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/wemosd1mini-pinout-ds18b20.png)
 
 
+# Basics with the DS18B20 sensors
+In case you have issues getting it going, first validate your setup using your ESP and the sensor only. Follow this link and follow the instructions and test your sensors before you give up.
+
+Link to external site: https://www.best-microcontroller-projects.com/ds18b20.html
+
+
 
 
