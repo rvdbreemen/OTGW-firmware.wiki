@@ -42,11 +42,13 @@ Use one of the free pins from the table to do this. Go to the WebUI to configure
 
 # Pinout of NodeMCU 
 Red circles mark the free pins on NodeMCU. The design of v2.0 (and before) had no use for the free pins, so the pins are not connected to anything on the board itself. You could solder wires to the top of NodeMCU or to the bottom of the OTGW board as you wish.
+
 ![pinout picture of nodemcu](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/nodemcu-pinout-ds18b20.png)
 
 
 # Pinout of Wemos D1 Mini
 Red circles mark the free pins on Wemos D1 Mini. OTGW version 2.3 has additional holes on the PCB you can use to solder your wires.
+
 ![pinout picture of wemos d1 mini](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/wemosd1mini-pinout-ds18b20.png)
 
 
