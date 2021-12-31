@@ -1,4 +1,4 @@
-The ESP firmware directly supports one or more DS18B20 sensors you can read out using the firmware. And you can control some of the pins based on the status bits of example CH on/off or flame on/off to control a relay for example. _Remark: Before you begin, this feature does require knowledge of soldering, and the sensors reading are only sent to the MQTT hub for now._
+The ESP firmware directly supports one or more DS18B20 sensors you can read out using the firmware. And you can control some of the pins based on the status bits of example CH on/off or flame on/off to control a relay for example. _This does require knowledge of soldering, and the sensors reading are only sent to the MQTT hub for now._
 
 # Temperature sensor and Relay control
 The firmware can use the free GPIO pins on the ESP 8266 to read a DS18B20 or control a relay for switching purposes. For this you have to use a free pin on the ESP, since not all pins are used you may use any free pins, configurable in the Webui settings page. 
