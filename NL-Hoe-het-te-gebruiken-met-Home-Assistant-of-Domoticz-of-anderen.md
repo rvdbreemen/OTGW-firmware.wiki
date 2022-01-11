@@ -11,16 +11,36 @@ Dit is de traditionele integratie die u zou moeten kunnen gebruiken met elke Hom
 # MQTT-integratie
 Ik bouw echter een MQTT-interface om OTGW te integreren met je Home Assistant of een andere domotica-oplossing.
 
-MQTT - voor Domoticz
-Met dank aan @prodiaki hebben we nu een werkende Domoticz integratie. De ontwikkeling is recent gestart, dus wie weet hoe dit verder gaat: https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
-
-
-Als je de klassieke OTGW Domoticz plugin gebruikt, dan wordt het command "PS=1" (Print State) gebruikt. Dit stopt het doorgeven van RAW OpenTherm messages van de OTGW naar de NodeMCU. Dit heeft dan vervolgens het gevolg dat er geen WebUI updates meer zijn. Vanaf release 0.8.4 wordt dit gedetecteerd en als melding weergeven in het WebUI.
 
 ## MQTT Discovery - voor Home Assistant
 Ga gewoon naar de instellingenpagina en stel uw MQTT-broker in (kan onderdeel zijn van Home Assistant). Zodra de MQTT-broker is ingesteld wordt er verbinding gemaakt. De OTGW-firmware stuurt de [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). Op die manier kan de firmware Home Assistant automatisch configureren. De informatie worden als losse sensoren in uw apparaatlijst getoond.
 
 Het MQTT Discovery-onderwerp is (instelling in de plug-in): **homeassistant**
+
+MQTT - voor Domoticz
+Met dank aan @prodiaki hebben we nu een werkende Domoticz integratie. De ontwikkeling is recent gestart, dus wie weet hoe dit verder gaat: https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
+
+Installatie Python plugin voor OTGW via MQTT in Domoticz
+Communicatie tussen OTGW en Domoticz via MQTT client kan ook middels een Python plugin. Installatie kan middels de volgende stappen:
+
+* Download vanaf https://github.com/proditaki/OTGW-Domoticz-MQTT-Client op tabblad Code via de knop Code de Zip-file en pak deze uit.
+* Creëer in de directorystructuur van Domoticz in de map domoticz/plugins een nieuwe map met de naam OTGW
+* Plaats de uitgepakte bestanden (mqtt.py en plugin.py) in de map OTGW
+* Herstart Domoticz
+* Open Setup, Hardware en vraag via pulldownmenu een lijst van beschikbare hardwaretypes op. Selecteer OTGW MqttClient
+* Vul in de benodige velden passende gegevens: Name, MQTT Server address, port (1883), OTGW Server address, Discovery topic  homeassistant) en OTGW topic (OTGW) en enable de hardware. Let op dat topic-namen hoofdlettergevoelig zijn. Sluit af met Add
+( Kies Setup, Settings, System en klik bij Hardware/Devices op de knop Allow for 5 minutes.
+* Controleer via Setup, Devices of daar nieuwe apparaten verschijnen. Druk zo nodig bij filterinstellingen voor Not Used en geef desgewenst een Refresh.
+* Voeg alle gewenste nieuwe apparaten toe en geef ze een passende naam. 
+
+### Hints bij het oplossen van eventuele problemen met Domoticz en MQTT
+Probeer dan eens het volgende:
+* Verwijder ook de config topic onder home assistant (via bv. MQTT Explorer)
+* Mocht er nog geen nieuwe hardware verschijnen dan kan een reboot van de OTGW ook helpen.
+* Kijk eens in de logfile van Domoticz…
+
+### Probelemen met klassieke OTGW Domoticz integratie plugin
+Als je de klassieke OTGW Domoticz plugin gebruikt, dan wordt het command "PS=1" (Print State) gebruikt. Dit stopt het doorgeven van RAW OpenTherm messages van de OTGW naar de NodeMCU. Dit heeft dan vervolgens het gevolg dat er geen WebUI updates meer zijn. Vanaf release 0.8.4 wordt dit gedetecteerd en als melding weergeven in het WebUI.
 
 ## MQTT Discovery-configuratiebestand
 Op het ESP-bestandssysteem kun je dit bestand vinden: **mqttha.cfg**
