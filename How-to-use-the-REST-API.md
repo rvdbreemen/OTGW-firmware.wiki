@@ -18,6 +18,9 @@ The API v1 adds a little more than this:
 ## GET /api/v1/otgw/otmonitor/
 Returns a JSON key value pair array, with all relevant OTGW monitor values.
 
+## GET /api/v1/otgw/telegraf/
+Returns a JSON key value pair array, compatible with telegraf, with all relevant OTGW monitor values.
+
 ## GET /api/v1/otgw/id/{msgid}
 Returns the value of the {msgid} requested. 
 The JSON contains: Msg description, Msg value, Msg Unit (if any).
