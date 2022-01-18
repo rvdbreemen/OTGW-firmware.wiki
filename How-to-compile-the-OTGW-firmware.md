@@ -18,7 +18,7 @@ To compile the OTGW firmware there are several things you will need.
 | library | Acetime | v1.9.0 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
 | library | Timelib | v1.6.1 | https://github.com/PaulStoffregen/Time | PaulStoffregen/Time@a18e50dcea4ee17285d732d39e7bc559482d1d3d |
 | library | OneWire | v2.3.6 | https://github.com/PaulStoffregen/OneWire | PaulStoffregen/OneWire@c61ed2389f7b748cda056053da8accbbc580218a |
-
+| library | DallasTemperature | v3.9.0 | https://github.com/milesburton/Arduino-Temperature-Control-Library | milesburton/Arduino-Temperature-Control-Library@d66fec48c33f58af816abe5299863bc444078d6a |
 
 5. Add ESP8266 to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
 
