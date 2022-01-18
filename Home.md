@@ -8,7 +8,7 @@ OTGW hardware:
 * [[Versions of OTGW]]
 
 Install the binary:
-* [[How to flash the binary release to your ESP8266]]
+* [[How to program your ESP]]
 * [[Configure WiFi settings using the Web UI]]
 * [[How to setup other OTGW using the WebUI]]
 
