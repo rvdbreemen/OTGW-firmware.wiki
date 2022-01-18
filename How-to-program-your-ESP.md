@@ -4,7 +4,7 @@ To flash your ESP using `esptool.exe`:
 1. Connect the ESP to your PC using a Micro USB lead.
 1. If no driver is found, install the correct driver: [WeMos](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP) or [NodeMCU](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
 1. Use `mode|for /f "tokens=4" %a in ('findstr COM') do @echo %a` to identify your COM port, for example `COM3`
-1. Download both .bin files from [the release page](https://github.com/rvdbreemen/OTGW-firmware/releases/latest), then download [esptool.exe](https://github.com/igrr/esptool-ck/releases/download/0.4.13/esptool-0.4.13-win32.zip) and unzip it into the current directory.
+1. Download both .bin files from [the release page](https://github.com/rvdbreemen/OTGW-firmware/releases/latest), then [download](https://github.com/igrr/esptool-ck/releases/download/0.4.13/esptool-0.4.13-win32.zip) and unzip `esptool.exe` into the current directory.
 1. Rename the .bin files to `ino.bin` and `fs.bin`
 1. Run `esptool -cp COM3 -cb 921600 -cf ino.bin -ca 0x200000 -cf fs.bin` to program your ESP (takes a minute or two).
 1. You should see a series of lines ending with `[ 100% ]`. The blue light should be blinking slowly.
