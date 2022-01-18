@@ -1,6 +1,6 @@
 # Hardware OpenTherm Gateway
 
-The original hardware design was done by Schelte Bron back in 2009. More details on the original work is found here: https://otgw.tclcode.com/index.html#intro
+The original hardware design was by Schelte Bron back in 2009. More details: https://otgw.tclcode.com/index.html#intro
 
 The Nodoshop hardware can be found here: 
 https://www.nodo-shop.nl/nl/48-opentherm-
