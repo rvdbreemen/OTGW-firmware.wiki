@@ -1,10 +1,10 @@
 To flash the binary release use the Espressif flash tool. 
 
-Make sure before you flash to read the manual on hardware installation. 
+Make sure before you begin to read the Nodo Shop manual. 
 
 To flash your ESP devkit, follow the following steps:
-1. Make sure the comport driver for your ESP8266 is installed. For wemos d1 mini [download here](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP). For older kits with the NodeMCU [download here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
-1. Power down the gateway and unplug the ESP board from the gateway. 
+1. Make sure the serial port driver for your ESP8266 is installed. WeMos: [download here](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP). NodeMCU: [download here](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
+1. Power down the gateway and unplug the ESP board from the gateway, if applicable.
 1. Connect the ESP board to your PC using a MicroUSB lead.
 1. Download the binary files **OTGW-firmware.ino.bin** and **OTGW-firmware.mklittlefs.bin** [from here](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
 1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
