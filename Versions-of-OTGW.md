@@ -1,5 +1,3 @@
-# OpenTherm Gateway
-
 The original hardware design was by Schelte Bron back in 2009. More details: https://otgw.tclcode.com/index.html#intro
 
 This firmware runs on an ESP8266 attached to the OTGW serial port. We recommend the Nodo Shop kit which is designed to accept a WeMos D1 Mini.
