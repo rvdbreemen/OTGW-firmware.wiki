@@ -12,4 +12,4 @@ There have been several different versions of the OTGW made by Nodo Shop:
 | 2.0  | 24V | [English](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV2.0.pdf) |
 | 2.3  | 5V | [English/Dutch](https://www.nodo-shop.nl/en/index.php?controller=attachment&id_attachment=34) |
 
-With pre-v2.3 versions of the PCB, there are jumpers that need to be set up correctly. A hint that you have not set up your hardware correctly is the software unable to find the firmware version or the inability to flash your PIC.
+On versions older than 2.3 there are jumpers that need to be set correctly. If not, the firmware will be unable to communicate with the OTGW.
