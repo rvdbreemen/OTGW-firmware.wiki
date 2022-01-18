@@ -39,10 +39,7 @@ Set the following:
 Now continue to the initial WIFI configuration on first-time flash... 
 Read more here: [[Configure WiFi settings using the Web UI]]
 
-# Flashing using the CLI tool: esptool.py
-When you have the Arduino IDE installed, you also have the esptool.py installed, it's the command line flash tool for ESP devices.
-
-In that case flashing is done like this:
+if you prefer to use `esptool.py` which comes with Arduino IDE:
 1. Put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
 1. Enter `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.mklittlefs.bin`
 1. After flashing hit the [RST] button
