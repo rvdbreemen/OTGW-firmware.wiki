@@ -1,4 +1,4 @@
-To program your ESP using `esptool.exe`:
+To install firmware on your ESP using `esptool.exe`:
 
 1. Power down the gateway and unplug the ESP from the gateway.
 1. Connect the ESP to your PC using a Micro USB lead.
