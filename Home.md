@@ -10,7 +10,7 @@ OTGW hardware:
 Install the firmware for the first time:
 * [[How to install firmware on your ESP]]
 * [[Configure WiFi settings using the Web UI]]
-* [[How to setup other OTGW using the WebUI]]
+* [[How to setup another OTGW using the WebUI]]
 
 Compile the code:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
