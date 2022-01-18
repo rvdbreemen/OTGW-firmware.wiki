@@ -1,13 +1,13 @@
 To flash your ESP:
 
-1. Power down the gateway and unplug the ESP board from the gateway, if applicable.
-1. Connect the ESP board to your PC using a MicroUSB lead.
-1. If no driver is found, install the correct driver for your ESP: [WeMos](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP) or [NodeMCU](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
+1. Power down the gateway and unplug the ESP from the gateway.
+1. Connect the ESP to your PC using a Micro USB lead.
+1. If no driver is found, install the correct driver: [WeMos](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP) or [NodeMCU](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
 1. Use `mode|for /f "tokens=4" %a in ('findstr COM') do @echo %a` to identify your COM port, for example `COM3`
 1. Download [both .bin files](https://github.com/rvdbreemen/OTGW-firmware/releases/latest) and [esptool](https://github.com/igrr/esptool-ck/releases/download/0.4.13/esptool-0.4.13-win32.zip) (unpack the ZIP archive into the same folder as the .bin files).
 1. Rename the .bin files to `ino.bin` and `fs.bin`
 1. Run `esptool -cp COM3 -cb 921600 -cf ino.bin -ca 0x200000 -cf fs.bin` to program your ESP (takes a minute or two).
-1. You should see a series of lines ending with `[ 100% ]`
+1. You should see a series of lines ending with `[ 100% ]`. Unplug the ESP and install into your OTGW, then power on.
 
 If you prefer to use the GUI:
 1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
