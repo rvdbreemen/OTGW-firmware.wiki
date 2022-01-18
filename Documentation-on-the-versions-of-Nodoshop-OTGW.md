@@ -2,10 +2,10 @@
 
 The original hardware design was by Schelte Bron back in 2009. More details: https://otgw.tclcode.com/index.html#intro
 
-The Nodoshop hardware can be found here: 
+This firmware runs on an ESP8266 attached to the OTGW serial port. We recommend the Nodo Shop kit which is designed to accept a WeMos D1 Mini.
 https://www.nodo-shop.nl/nl/48-opentherm-
 
-Over time we have seen different versions of the OTGW PCB made by Nodoshop:
+There have been several different versions of the OTGW made by Nodo Shop:
 | PCB version  | Features | Documentation |
 |---|---|---|
 | <2.0 | 24V | [Dutch](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Montage_aansluiten_OTGWV7.pdf)<br>[English](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV7E.pdf)  |
