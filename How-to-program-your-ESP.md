@@ -6,7 +6,7 @@ To flash your ESP:
 1. Use Device Manager to find out which COM port your ESP is connected to, for example COM3
 1. Download [ino & fs](https://github.com/rvdbreemen/OTGW-firmware/releases/latest) and [esptool](https://github.com/igrr/esptool-ck/releases/download/0.4.13/esptool-0.4.13-win32.zip). Unpack the ZIP archive to the same folder as the .bin files.
 1. Rename the .bin files to `OTGW.ino` and `OTGW.fs`
-1. `esptool -cp COM3 -cd nodemcu -cb 921600 -cf OTGW.ino -ca 0x200000 -cf OTGW.fs` 
+1. `esptool -cp COM3 -cb 921600 -cd nodemcu -cb 921600 -cf OTGW.ino -ca 0x200000 -cf OTGW.fs` 
 
 If you prefer to use the GUI:
 1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
