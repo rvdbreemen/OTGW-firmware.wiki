@@ -7,7 +7,7 @@ Intended for use on a devkit based on ESP8266 such as WeMos D1 Mini (ESP) connec
 OTGW hardware:
 * [[Versions of OTGW]]
 
-Install the binary:
+Install the firmware for the first time:
 * [[How to install firmware on your ESP]]
 * [[Configure WiFi settings using the Web UI]]
 * [[How to setup other OTGW using the WebUI]]
