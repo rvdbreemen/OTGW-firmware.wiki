@@ -5,7 +5,7 @@ To install firmware on your ESP using `esptool.exe`:
 1. Use `mode|for /f "tokens=4" %a in ('findstr COM') do @echo %a` to identify your ESP port, for example `COM3`
 1. Download both .bin files from [the release page](https://github.com/rvdbreemen/OTGW-firmware/releases/latest), then [download](https://github.com/igrr/esptool-ck/releases/download/0.4.13/esptool-0.4.13-win32.zip) and unzip `esptool.exe`.
 1. Rename the .bin files to `ino.bin` and `fs.bin` and place them in the same directory as `esptool.exe`.
-1. Run `esptool -cp COM3 -cd nodemcu -cb 921600 -cf ino.bin -ca 0x200000 -cf fs.bin` to program your ESP (takes a minute or two).
+1. Run `esptool -cp COM3 -cd nodemcu -cb 921600 -cf ino.bin -ca 0x200000 -cf fs.bin` (takes a minute or two).
 1. You should see a series of lines ending with `[ 100% ]`. The blue light should blink fast during programming then slowly.
 1. Unplug the ESP and install into your OTGW (be sure it's the right way round!), then power on the OTGW.
 
