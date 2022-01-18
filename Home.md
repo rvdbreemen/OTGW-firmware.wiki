@@ -2,7 +2,7 @@
 
 # Welcome to the OTGW-firmware documentation wiki!
 
-How to flash, configure and use OTGW firmware on an ESP (devkit based on ESP8266 such as WeMos D1 Mini).
+This firmware is designed for a devkit based on ESP8266 such as WeMos D1 Mini (ESP) connected to an OpenTherm Gateway (OTGW).
 
 OTGW hardware:
 * [[Versions of OTGW]]
