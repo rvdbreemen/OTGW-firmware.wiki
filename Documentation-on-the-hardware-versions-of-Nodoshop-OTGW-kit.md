@@ -3,7 +3,7 @@
 The original hardware design was done by Schelte Bron back in 2009. More details on the original work is found here: https://otgw.tclcode.com/index.html#intro
 
 The Nodoshop hardware can be found here: 
-https://www.nodo-shop.nl/nl/opentherm-gateway/188-opentherm-gateway.html
+https://www.nodo-shop.nl/nl/opentherm-gateway/
 
 Over time we have seen different versions of the OTGW PCB made by Nodoshop:
 | PCB version  | Features | Documentation |
