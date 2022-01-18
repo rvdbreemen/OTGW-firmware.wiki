@@ -1,6 +1,6 @@
 To install firmware on your ESP using `esptool.exe`:
 
-1. Power down the gateway and unplug the ESP from the OTGW.
+1. If your ESP is already on the OTGW, power down the gateway and unplug the ESP from the OTGW.
 1. Connect the ESP to a Windows PC using a Micro USB lead.
 1. If no driver is found, install the correct driver: [WeMos](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP) or [NodeMCU](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
 1. Use `mode|for /f "tokens=4" %a in ('findstr COM') do @echo %a` to identify your COM port, for example `COM3`
