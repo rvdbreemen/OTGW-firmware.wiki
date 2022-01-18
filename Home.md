@@ -8,7 +8,7 @@ OTGW hardware:
 * [[Versions of OTGW]]
 
 Install the binary:
-* [[How to program your ESP]]
+* [[How to install firmware on your ESP]]
 * [[Configure WiFi settings using the Web UI]]
 * [[How to setup other OTGW using the WebUI]]
 
