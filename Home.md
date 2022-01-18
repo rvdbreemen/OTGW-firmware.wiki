@@ -12,7 +12,7 @@ Get started by using the binary release:
 * [[Configure WiFi settings using the Web UI]]
 * [[How to setup other OTGW using the WebUI]]
 
-Or compile the code yourself:
+Compile the code:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
 
 More information:
