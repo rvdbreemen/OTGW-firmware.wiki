@@ -40,9 +40,8 @@ Now continue to the initial WIFI configuration on first-time flash...
 Read more here: [[Configure WiFi settings using the Web UI]]
 
 if you prefer to use `esptool.py` which comes with Arduino IDE:
-1. Put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
-1. Enter `esptool.py --baud 921600 write_flash 0 OTGW-firmware.ino.bin 0x200000 OTGW-firmware.mklittlefs.bin`
-1. After flashing hit the [RST] button
+1. If you have a NodeMCU, put your ESP into flash mode by pressing the [FLASH] button, then press the [RESET] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
+1. Enter `esptool.py --baud 921600 write_flash 0 ino.bin 0x200000 fs.bin`
 
 
 
