@@ -10,13 +10,13 @@ OTGW hardware:
 Install the firmware for the first time:
 * [[How to install firmware on your ESP]]
 * [[Configure WiFi settings using the Web UI]]
-* [[How to setup another OTGW using the WebUI]]
 
 Compile the code:
 * [[How to compile the OTGW firmware|How-to-compile-the-OTGW-firmware]]
 
 More information:
 * [[Upgrade to new release using Over The Air flashing]]
+* [[How to setup another OTGW using the WebUI]]
 * [[How to upload files to LittleFS]]
 * [[How to debug the OTGW firmware]]
 * [[Blue blinking explained|The-meaning-of-the-blue-leds---debug-setup-phase-and-normal-operation]]
