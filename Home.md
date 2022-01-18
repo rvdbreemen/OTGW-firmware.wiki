@@ -5,7 +5,7 @@
 How to flash, configure and use OTGW firmware with the OpenTherm Gateway and an ESP8266 devkit.
 
 Getting up and running the hardware:
-* [[Documentation on the hardware versions of Nodoshop OTGW kit]]
+* [[Documentation on the versions of Nodoshop OTGW]]
 
 Get started by using the binary release:
 * [[How to flash the binary release to your ESP8266]]
