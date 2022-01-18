@@ -1,4 +1,4 @@
-# Hardware OpenTherm Gateway
+# OpenTherm Gateway
 
 The original hardware design was by Schelte Bron back in 2009. More details: https://otgw.tclcode.com/index.html#intro
 
