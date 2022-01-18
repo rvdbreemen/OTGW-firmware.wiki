@@ -1,7 +1,3 @@
-To flash the binary release use the Espressif flash tool. 
-
-Make sure before you begin to read the Nodo Shop manual. 
-
 To flash your ESP:
 
 1. Power down the gateway and unplug the ESP board from the gateway, if applicable.
