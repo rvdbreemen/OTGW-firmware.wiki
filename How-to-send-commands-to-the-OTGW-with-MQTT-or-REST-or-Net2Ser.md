@@ -20,7 +20,7 @@ The messages are put in a command queue. The command queue will try to deliver t
 To control the OTGW using REST calls you can send the commands to `/api/v1/otgw/command/{any command}`.
 
 To test this you can simply use cURL to PUT or POST a command:
-`curl -X put http://otgw.local/api/v1/otgw/command/OT=10`
+`curl -X PUT http://otgw.local/api/v1/otgw/command/OT=10`
 
 This will send sent the Toutside = 10C to your boiler.
 
