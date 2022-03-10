@@ -1,4 +1,4 @@
-**The English wiki you can find here: [[Home]]**
+**English wiki is here: [[Home]]**
 
 # Welkom op de OTGW-firmware documentatie wiki!
 
