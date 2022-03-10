@@ -17,7 +17,7 @@ On the OTGW PCB the following pins are free for use.
 
 Any of these pins can be used to connect your sensor. All the other pins are in use, and should not be used to connect anything. See the pinout of the different ESP devkits below. Red circles mark the free pins on each model that can be used with the OTGW.
 
-# Wiring the DS218B20 sensor
+# Wiring the DS18B20 sensor
 To measure temperature you can wire up one or more DS18B20 temperature sensors, most likely you want to use the more industrial version with a "metal" temperature sensor that you can strap to your heating pipes. You can wire up multiple sensors on one pin, so you can easily measure different temperatures using this solution.
 
 Make sure to use a pull-up resistor of 4k7 Ohm between Vcc (3.3V) and your ESP pin. If you wish to wire multiple sensors then you may just want to use a prototype breadboard for this. 
