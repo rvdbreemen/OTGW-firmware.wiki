@@ -12,7 +12,6 @@ On the OTGW PCB the following pins are free for use.
 | D3 | 0  | X | X| |
 | D6 | 12  |X | X| |
 | D7 | 13  |X | X| |
-| D8 | 15  | X | X| |
 | SD3| 10 | X | | Not available on Wemos D1 Mini|
 
 Any of these pins can be used to connect your sensor. All the other pins are in use, and should not be used to connect anything. See the pinout of the different ESP devkits below. Red circles mark the free pins on each model that can be used with the OTGW.
