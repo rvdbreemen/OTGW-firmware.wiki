@@ -8,6 +8,6 @@ There have been several different versions made by Nodo Shop:
 |---|---|---|
 | <2.0 | 24V | [Dutch](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Montage_aansluiten_OTGWV7.pdf)<br>[English](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV7E.pdf)  |
 | 2.0  | 24V | [English](https://github.com/rvdbreemen/OTGW-firmware/blob/main/hardware/Assembly_and_use_OTGWV2.0.pdf) |
-| 2.3  | 5V | [English/Dutch](https://www.nodo-shop.nl/en/index.php?controller=attachment&id_attachment=34) |
+| 2.4  | 5V | [English/Dutch](https://www.nodo-shop.nl/en/index.php?controller=attachment&id_attachment=34) |
 
 On versions before 2.3 there are jumpers that need to be set correctly. If not, the firmware will be unable to communicate with the OTGW.
