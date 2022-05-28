@@ -1,18 +1,17 @@
+- LED1 - Near the Antenna - GPIO2
+- LED2 - On NodeMCU board - GPIO16
+
+OTGW version 2.1 onwards uses WeMos D1 mini which only has LED1 (GPIO2).
+
 There are two distinct phases and behaviours of the blue LEDs. 
-
-The LEDs on the NodeMCU are named:
-- LED1 - Near the Antenna on the NodeMCU - GPIO2
-- LED2 - On the NodeMCU itself (Depending on the version of NodeMCU) - GPIO16
-
-Starting the hardware version 2.3 the Wemos D1 mini devkit is used. That has only one LED, so don't try to find the other LED, it's not there.
 
 # 1. Setup phase
 During the setup phase, there is a distinct order and meaning to the behaviour of the LEDs.
 
 The normal setup phase is as follows:
 1. Both LEDs turn on during reboot/reset/power-on.
-2. Wifi starts up, if connected successfully then LED1 blinks 3 times, and then turns OFF. 
-3. Other setup processes then occure: Telnet (debug), NTP time sync, MQTT connection, Bonjour, OTGW reset, OTGW Stream and finally the Watchdog. 
+2. Wifi starts up, if connected successfully LED1 blinks 3 times, and then turns OFF. 
+3. Other setup processes then occur: Telnet (debug), NTP time sync, MQTT connection, Bonjour, OTGW reset, OTGW Stream and finally the Watchdog. 
 4. When all setup is done, LED2 blinks 3 times and then turns OFF.
 
 This process takes 1-3 seconds. It is designed to be very fast, so if it needs to recover for any reason, then it only takes a few seconds.
