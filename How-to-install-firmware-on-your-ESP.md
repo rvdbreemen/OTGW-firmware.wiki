@@ -32,7 +32,6 @@ Set the following:
 1. Connect your ESP 8266 devkit to your (mini) USB cable
 1. Select the correct COM device and flash speed (it depends on your machine, but it should be the newly appeared COM port)
 1. Make sure you select COM speed **921600**.
-1. (Skip if you have a wemos) Now put your ESP board into flash mode. You do this by pressing the [FLASH] button, then press the [RST] button once, then release the [FLASH] button. Then the blue led should stay turned off. If that happens you are in flash mode (aka "waiting for download").
 1. Now you can press START to flash the ESP board. Just wait for it to finish, if finished then press the [RST] button again.
 
 Now continue to the initial WIFI configuration on first-time flash... 
