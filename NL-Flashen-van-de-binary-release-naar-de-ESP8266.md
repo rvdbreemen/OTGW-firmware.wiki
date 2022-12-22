@@ -5,7 +5,7 @@ Voer de volgende stappen uit:
 1. Haal de gateway van de voeding en haal de ESP8266 uit de de gateway. 
 1. Koppel de ESP8266 aan je PC met een micro USB kabel.
 1. Haal de binary release files **OTGW-firmware.ino.bin** en **OTGW-firmware.mklittlefs.bin** [op vanaf hier](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)
-1. Haal de Espressif Flash Tool direct [(met deze link)](https://www.espressif.com/en/support/download/all?keys=&field_type_tid%5B%5D=14).
+1. Haal de Espressif Flash Tool direct [(met deze link)](https://drive.google.com/file/d/1_M4EzolaJWpYXts_FwUIqH8pZWqy-fye/view?usp=sharing).
 1. Pak het ZIP bestand uit en start daarna de **flash_download_tool_3.8.5.exe**. Het kan een paar tellen duren voordat de flash tool opstart.
 1. Klik vervolgens op de **Developer Mode** knop.
 1. Klik vervolgens op de **ESP8266 DownloadTool** knop.
