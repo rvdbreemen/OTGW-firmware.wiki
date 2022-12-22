@@ -10,7 +10,7 @@ To install firmware on your ESP using `esptool.exe`:
 1. Unplug the ESP and install into your OTGW (be sure it's the right way round!), then power on the OTGW.
 
 If you prefer to use the GUI:
-1. Download the Espressif Flash Tool directly using [(this link)](https://www.espressif.com/en/support/download/other-tools).
+1. Download Espressif Flash Tool 2.8.5 [here](https://drive.google.com/file/d/1_M4EzolaJWpYXts_FwUIqH8pZWqy-fye/view?usp=sharing).
 1. Unpack the downloaded ZIP file and launch **flash_download_tool_3.8.5.exe**. It can take a few seconds to start.
 1. Click on the **Developer Mode** button.
 1. Click on the **ESP8266 DownloadTool** button.
