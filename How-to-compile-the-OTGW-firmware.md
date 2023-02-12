@@ -4,7 +4,8 @@ Thanks to @DaveDavenport and @hvxl for making it work on Linux.
 ## Windows
 1. At an administrator command prompt type `wsl --install -d ubuntu`
 2. Start Ubuntu App (press start, and just type ubuntu, and start it)
-3. Create a username and password
+3. Create a username and password when prompted to do so
+4. Get to a Unix command prompt by typing `wsl`
 
 Then follow the Linux instructions below.
 
