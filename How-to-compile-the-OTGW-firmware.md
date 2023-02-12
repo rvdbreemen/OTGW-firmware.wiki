@@ -1,7 +1,7 @@
-# Using the Arduino-CLI route with make
+# Using Arduino-CLI
 Thanks to @DaveDavenport and @hvxl for making it work on Linux based machine.
 
-# Linux
+## Linux
 In your home directory, execute this:
 ```sudo apt update
 sudo apt install build-essential make git
@@ -14,14 +14,14 @@ make filesystem
 
 When you do this, you will find the results in the `build` directory. You should find `littlefs.bin` and `OTGW-firmware.ino.bin`.
 
-# Windows
+## Windows
 1. Open the Microsoft Store then install Windows Subsystem for Linux followed by Unbuntu 
 2. Start Ubuntu App (press start, and just type ubuntu, and start it)
 3. Create a username and password
 
 Then follow the instructions above to build the binary files.
 
-# Manual compile / building the firmware and filesystem
+# Manual compiling the firmware and filesystem
 To compile the OTGW firmware there are several things you will need.
 
 1. Install <a href=https://www.arduino.cc/>Arduino IDE</a>
