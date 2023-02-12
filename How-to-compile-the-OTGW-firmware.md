@@ -13,7 +13,8 @@ Then follow the Linux instructions below.
 sudo apt update
 sudo apt install build-essential make git
 ```
-Install arduino-cli following instructions from https://arduino.github.io/arduino-cli/0.19/installation/
+Install arduino-cli following instructions at https://arduino.github.io/arduino-cli/0.19/installation/
+To add your bin directory to your path, you may need to log out and back in again.
 ```
 git clone https://github.com/rvdbreemen/OTGW-firmware
 cd OTGW-firmware
@@ -21,7 +22,7 @@ make
 make filesystem
 ```
 
-When you do this, you will find the results in the `build` directory. You should find `littlefs.bin` and `OTGW-firmware.ino.bin`.
+You should find `littlefs.bin` and `OTGW-firmware.ino.bin` in the `build` directory. 
 
 # Manual compiling the firmware and filesystem
 To compile the OTGW firmware there are several things you will need.
