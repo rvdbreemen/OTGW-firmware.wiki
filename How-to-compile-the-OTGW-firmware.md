@@ -15,7 +15,7 @@ make filesystem
 When you do this, you will find the results in the `build` directory. You should find `littlefs.bin` and `OTGW-firmware.ino.bin`.
 
 ## Windows
-1. Open the Microsoft Store then install Windows Subsystem for Linux followed by Unbuntu 
+1. At an administrator command prompt type `wsl --install -d ubuntu`
 2. Start Ubuntu App (press start, and just type ubuntu, and start it)
 3. Create a username and password
 
