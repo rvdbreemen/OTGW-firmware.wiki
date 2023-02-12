@@ -1,7 +1,7 @@
 # Using the Arduino-CLI route with make
 Thanks to @DaveDavenport and @hvxl for making it work on Linux based machine.
 
-So how do you compile this on a linux machine:
+# Linux
 In your home directory, execute this:
 ```sudo apt update
 sudo apt install build-essential make git
@@ -14,7 +14,7 @@ make filesystem
 
 When you do this, you will find the results in the `build` directory. You should find two articats, the littlefs.bin and the OTGW-firmware.ino.bin.
 
-When on Windows, you can still use the above. 
+# Windows
 1. Open the Microsoft Store then install Windows Subsystem for Linux followed by Unbuntu 
 2. Start Ubuntu App (press start, and just type ubuntu, and start it)
 3. Create a username and password
