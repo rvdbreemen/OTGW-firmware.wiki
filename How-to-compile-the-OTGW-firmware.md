@@ -14,6 +14,7 @@ sudo apt update
 sudo apt install build-essential make git
 ```
 Install arduino-cli following instructions at https://arduino.github.io/arduino-cli/0.19/installation/
+
 To add your bin directory to your path, you may need to log out and back in again.
 ```
 git clone https://github.com/rvdbreemen/OTGW-firmware
