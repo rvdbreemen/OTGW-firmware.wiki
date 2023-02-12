@@ -16,7 +16,7 @@ sudo apt update
 sudo apt install build-essential make git
 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
 ```
-If `arduino-cli` cannot be found you may need to add your local `bin` directory to your path, maybe by logging in again.
+If `arduino-cli` cannot be found you may need to add your local `bin` directory to your path, perhaps by logging in again.
 
 Fetch the source code: `git clone https://github.com/rvdbreemen/OTGW-firmware`
 
