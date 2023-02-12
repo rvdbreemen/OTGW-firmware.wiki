@@ -2,7 +2,8 @@
 Thanks to @DaveDavenport and @hvxl for making it work on Linux.
 
 ## Windows
-1. At an administrator command prompt type `wsl --install -d ubuntu`
+1. At an administrator command prompt type 
+`wsl --install -d ubuntu`
 2. Create a username and password when prompted to do so
 3. Type Win-R then `ubuntu` to open a shell window
 
