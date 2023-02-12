@@ -19,7 +19,10 @@ arduino-cli version
 ```
 If `arduino-cli` cannot be found try logging in again to add your local `bin` directory to your path.
 
-Fetch the source code: `git clone https://github.com/rvdbreemen/OTGW-firmware`
+Fetch the source code: 
+```
+git clone https://github.com/rvdbreemen/OTGW-firmware
+```
 
 Now compile it:
 ```
@@ -28,7 +31,7 @@ make
 make filesystem
 ```
 
-You should find `littlefs.bin` and `OTGW-firmware.ino.bin` in the `build` directory. 
+You should find `littlefs.bin` and `OTGW-firmware.ino.bin` under the `build` directory. 
 
 # Manual compiling the firmware and filesystem
 To compile the OTGW firmware there are several things you will need.
