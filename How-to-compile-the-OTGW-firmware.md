@@ -12,7 +12,7 @@ make
 make filesystem
 ```
 
-When you do this, you will find the results in the `build` directory. You should find two articats, the littlefs.bin and the OTGW-firmware.ino.bin.
+When you do this, you will find the results in the `build` directory. You should find `littlefs.bin` and `OTGW-firmware.ino.bin`.
 
 # Windows
 1. Open the Microsoft Store then install Windows Subsystem for Linux followed by Unbuntu 
