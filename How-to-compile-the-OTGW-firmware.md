@@ -3,7 +3,8 @@ Thanks to @DaveDavenport and @hvxl for making it work on Linux based machine.
 
 ## Linux
 In your home directory, execute this:
-```sudo apt update
+```
+sudo apt update
 sudo apt install build-essential make git
 install arduino-cli from https://arduino.github.io/arduino-cli/0.19/installation/
 git clone https://github.com/rvdbreemen/OTGW-firmware
