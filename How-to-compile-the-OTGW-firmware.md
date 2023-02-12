@@ -10,14 +10,18 @@ Thanks to @DaveDavenport and @hvxl for making it work on Linux.
 Then follow the Linux instructions below.
 
 ## Linux
+If this is the first time of building, set up the build tools:
 ```
 sudo apt update
 sudo apt install build-essential make git
 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
 ```
-To add your local bin directory to your path, you may need to reopen your terminal window.
+If `arduino-cli` does not work you may need to log out and in to add your local `bin` directory to your path.
+
+Fetch the source code: `git clone https://github.com/rvdbreemen/OTGW-firmware`
+
+Now compile it:
 ```
-git clone https://github.com/rvdbreemen/OTGW-firmware
 cd OTGW-firmware
 make
 make filesystem
