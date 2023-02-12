@@ -15,6 +15,7 @@ If this is the first time of building, set up the build tools:
 sudo apt update
 sudo apt install build-essential make git
 curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
+arduino-cli version
 ```
 If `arduino-cli` cannot be found try logging in again to add your local `bin` directory to your path.
 
