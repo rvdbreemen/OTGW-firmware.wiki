@@ -1,5 +1,12 @@
 # Using Arduino-CLI
-Thanks to @DaveDavenport and @hvxl for making it work on Linux based machine.
+Thanks to @DaveDavenport and @hvxl for making it work on Linux.
+
+## Windows
+1. At an administrator command prompt type `wsl --install -d ubuntu`
+2. Start Ubuntu App (press start, and just type ubuntu, and start it)
+3. Create a username and password
+
+Then follow the Linux instructions below.
 
 ## Linux
 ```
@@ -15,13 +22,6 @@ make filesystem
 ```
 
 When you do this, you will find the results in the `build` directory. You should find `littlefs.bin` and `OTGW-firmware.ino.bin`.
-
-## Windows
-1. At an administrator command prompt type `wsl --install -d ubuntu`
-2. Start Ubuntu App (press start, and just type ubuntu, and start it)
-3. Create a username and password
-
-Then follow the instructions above to build the binary files.
 
 # Manual compiling the firmware and filesystem
 To compile the OTGW firmware there are several things you will need.
