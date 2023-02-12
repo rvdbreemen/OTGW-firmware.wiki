@@ -34,7 +34,7 @@ To compile the OTGW firmware there are several things you will need.
 
 | TYPE| NAME| VERSION | REPO |COMMIT|
 |-|-|-|-|-|
-| package | ESP8266 board | v2.7.4 | | esp8266/Arduino@2843a5ac |
+| package | ESP8266 board | v3.0.2 | | esp8266/Arduino@2843a5ac |
 | library | ArduinoJson | v6.17.2 | https://arduinojson.org/| bblanchon/ArduinoJson@1360b6a396e096365c917a5518cf29aeac6c9444 |
 | library | pubsubclient | v2.8.0 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
 | library | WiFiManager | v2.0.5-beta | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
