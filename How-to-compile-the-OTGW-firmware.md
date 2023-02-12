@@ -33,7 +33,7 @@ make filesystem
 
 You should find `littlefs.bin` and `OTGW-firmware.ino.bin` under the `build` directory. 
 
-# Manual compiling the firmware and filesystem
+# Manually compiling the firmware and filesystem
 To compile the OTGW firmware there are several things you will need.
 
 1. Install <a href=https://www.arduino.cc/>Arduino IDE</a>
