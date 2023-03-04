@@ -1,7 +1,7 @@
 To upgrade the firmware once you are set up, you can perform an Over-The-Air (OTA) upgrade via the web interface.
 
 1. Download the latest release from the Github release page: https://github.com/rvdbreemen/OTGW-firmware/releases
-2. Now go to your OTGW WebUI, using: http://otgw.local OR https:_IP of OTGW_
+2. Now go to your OTGW WebUI, using: http://otgw.local OR http://<IP of the OTGW>
 3. In the webUI click on the file-explorer icon in the navigation bar.
 
 ![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
