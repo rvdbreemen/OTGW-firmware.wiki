@@ -17,6 +17,13 @@ Ga gewoon naar de instellingenpagina en stel uw MQTT-broker in (kan onderdeel zi
 
 Het MQTT Discovery-onderwerp is (instelling in de plug-in): **homeassistant**
 
+
+## Integratie met Homey 
+Er is voor Homey een Homey App die middels MQTT de integratie van de OTGW doet:
+https://homey.app/en-us/app/com.gruijter.otgw/OpenTherm-Gateway-MQTT/
+
+Deze app is gemaakt door @gruijter. Lees deze blogpost op het Homey Forum: https://community.homey.app/t/77190
+
 MQTT - voor Domoticz
 Met dank aan @prodiaki hebben we nu een werkende Domoticz integratie. De ontwikkeling is recent gestart, dus wie weet hoe dit verder gaat: https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
 
