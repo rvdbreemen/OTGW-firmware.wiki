@@ -20,4 +20,4 @@ Meer informatie:
 * [[Hoe de OTGW-firmware te debuggen|NL-Hoe de OTGW-firmware te debuggen]]
 * [[Hoe te gebruiken met OTmonitor|NL-Hoe te gebruiken met OTmonitor]]
 * [[Hoe de REST API te gebruiken|NL-Hoe de REST API te gebruiken]]
-* [[Hoe het te gebruiken met Home Assistant of Domoticz of anderen|NL-Hoe het te gebruiken met Home Assistant of Domoticz of anderen]]
+* [[Hoe het te gebruiken met Home Assistant, Homey of Domoticz of anderen|NL Hoe het te gebruiken met Home Assistant, Homey of Domoticz of anderen]]
