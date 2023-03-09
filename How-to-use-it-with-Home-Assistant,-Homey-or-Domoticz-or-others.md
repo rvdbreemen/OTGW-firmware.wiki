@@ -22,7 +22,7 @@ The MQTT Discovery topic is (setting in the plugin): **homeassistant**
 For Homey there is a Homey App for integration using the MQTT interface of OTGW of this firmware available:
 https://homey.app/en-us/app/com.gruijter.otgw/OpenTherm-Gateway-MQTT/
 
-This app was created by the user @gruijter. Read his post on the Homey Forum on hit motivation: https://community.homey.app/t/77190
+This app was created by the user @gruijter. Read his post on the Homey Forum on his motivation: https://community.homey.app/t/77190
 
 ## MQTT - for Domoticz
 Thanks to the user @prodiaki we now have a working Domoticz integration going, it's a work in progress, but it works:
