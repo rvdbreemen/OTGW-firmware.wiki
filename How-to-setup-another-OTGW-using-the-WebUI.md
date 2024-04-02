@@ -29,7 +29,7 @@ This enables you to control free pins on your ESP devkit that are unused, based 
 
 ![MQTT settings](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/OTGWsettings-bootcmd.png)
 
-This enables you to setup boot time commands. They are send after every reboot of your OTGW / ESP 8266. You can send multiple commands using the ";" as a seperator. So sending `AA=28;MM=100;GW=1`. Would send the following commands to OTGW: `AA=28`, `MM=100` and `GW=1`. _(Feature found in 0.9.1+, before that it was limited to 1 command)_
+This enables you to setup boot time commands. They are send after every reboot of your OTGW / ESP 8266. You can send multiple commands using the ";" as a seperator. So sending `GW=1`. Would send the following commands to OTGW: `GW=1`. _(Feature found in 0.9.1+, before that it was limited to 1 command)_
 
 
 # Saving your configuration changes
