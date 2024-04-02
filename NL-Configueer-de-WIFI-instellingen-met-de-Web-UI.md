@@ -12,4 +12,4 @@ Notitie: Indien dat niet werkt via **http://otgw.local**, dan komt dat doordat M
 In het web UI kan je naar de instellingen gaan om de overige instellingen te doen voor de firmware:
 ![settings icon](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-settings-icon.png)
 
-Lees meer over hoe verder te gaan met het configureren van de OTGW firmware van de ESP8266.
+[Lees meer over hoe verder te gaan met het configureren van de OTGW firmware van de ESP8266.](https://github.com/rvdbreemen/OTGW-firmware/wiki/NL-Configureren-van-de-OTGW-firmware-instellingen)
