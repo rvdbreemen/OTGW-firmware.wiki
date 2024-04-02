@@ -12,6 +12,6 @@ Note: **otgw.local** requires mDNS which is not supported on Android. You can fi
 In the Web UI you can go to Settings by clicking: 
 ![settings icon](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-settings-icon.png)
 
-Read more on how to continue to setup the OTGW firmware on the ESP 8266.
+[Read more on how to continue to setup the OTGW firmware on the ESP 8266.](https://github.com/rvdbreemen/OTGW-firmware/wiki/How-to-setup-another-OTGW-using-the-WebUI)
 
 
