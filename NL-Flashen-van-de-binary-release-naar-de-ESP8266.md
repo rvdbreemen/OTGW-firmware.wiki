@@ -8,4 +8,4 @@ Om firmware op je ESP te installeren
 6. Er zullen verschillende regels informatie verschijnen terwijl de ESP wordt geschreven. Het blauwe licht moet snel knipperen en dan langzaam.
 7. Ontkoppel de ESP en installeer deze in je OTGW (zorg dat deze correct is geplaatst!), en zet vervolgens de OTGW aan.
 
-Ga nu verder met [het configureren van de wifi](https://github.com/rvdbreemen/OTGW-firmware/wiki/Configure-WiFi-settings-using-the-Web-UI).
+Ga nu verder met [het configureren van de wifi](https://github.com/rvdbreemen/OTGW-firmware/wiki/NL-Configueer-de-WIFI-instellingen-met-de-Web-UI).
