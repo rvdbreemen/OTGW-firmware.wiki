@@ -7,3 +7,6 @@ To install firmware on your ESP
 1. Type `esptool write_flash 0x0 ino.bin 0x200000 fs.bin` 
 1. Several lines of information will appear as the ESP is written. The blue light should blink fast then slowly.
 1. Unplug the ESP and install into your OTGW (be sure it's the right way round!), then power on the OTGW.
+
+Now move on to configure the wifi:
+https://github.com/rvdbreemen/OTGW-firmware/wiki/Configure-WiFi-settings-using-the-Web-UI
