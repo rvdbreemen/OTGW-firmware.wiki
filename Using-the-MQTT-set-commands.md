@@ -8,7 +8,7 @@ In the table below is the list of all the set commands available to you, and how
 |setpoint|TT|temp = [number e.g. 20.5]|
 |constant|TC|temp = [number e.g. 20.5]|
 |outside|OT|temp = [number e.g. 20.5]|
-|hotwater|HW|temp = [number e.g. 20.5]|
+|hotwater|HW|0 = off, 1 = on, P = Push, A or other = Auto|
 |gatewaymode|GW| on = 1 or off = R or 0|
 |setback|SB|temp = [number e.g. 20.5]|
 |maxchsetpt|SH|temp = [number e.g. 20.5]|
