@@ -1,25 +1,68 @@
-To debug the firmware the best thing is to not just report you have an issue, but to supply some logging from the firmware. In most cases you will need to capture between 10-30minute of logging. 
+# How to debug the OTGW firmware
 
-There are at least two types of logs you would need to catch:
-1. Logging direct from firmware (telnet to: otgw.local:23)
-2. Browser based logging from the OpenTherm Monitor webpage (just click download)
+When reporting an issue, always include logs. A description alone rarely provides enough information to diagnose a problem. In most cases, capture **10 to 30 minutes** of logging while the issue is occurring or reproducible.
 
-Capture both, and share them thru Discord or the Github Issue system.
+There are two complementary log sources:
 
-# Logging the firmware
-To debug the firmware, just connect to port 23 using a Telnet client. On windows you can use PuTTY (https://www.putty.org/), on Mac and Linux there is Ghosthy (https://ghostty.org/).
+1. **Telnet log** — real-time firmware output, the most useful for diagnosing issues
+2. **OpenTherm Monitor download** — browser-captured log of OpenTherm traffic from the web UI
 
-To share a debug log, just store the logfile. Then add the logfile to a github issue or put it in the discord channel to enable help with debugging your issue remotely.
+Capture both if possible, and share them via [Discord](https://discord.gg/t7UjUGFEdP) or a [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues).
 
-If you cannot solve problems by yourself, or, found a bug, or can't get it to work. Just post an "issue" right here in github. Or come and join my Discord community.
+---
 
-# Logging from >1.0.0
-From 1.0.0 the web-application from the firmware, when used on a laptop computer, in the main page has a windows called OpenTherm Monitor. In that you have three tabs, but the first tab has a live realtime logging screen. When you run the logging for a while and see the line come in, capture logs by clicking on the DOWNLOAD button. 
+## Telnet log (firmware log)
 
-That will trigger the download of logfile to your browser download folder.
+The firmware outputs continuous debug information on **TCP port 23**. Connect with any Telnet client.
 
-# Checking MQTT using MQTT explorer
-To make sure your MQTT is working correctly after you can use the MQTT Explorer client tool (http://mqtt-explorer.com/). After setting up MQTT explorer on your PC, you can logon to your MQTT hub. When you have MQTT configured using the WebUI, you should see data go through your MQTT broker.
+### Windows
+
+- **PuTTY** (recommended): Download from <https://www.putty.org/>. Set connection type to _Raw_ or _Telnet_, host to `otgw.local` (or the IP address), port `23`.
+- **Built-in Telnet** (Windows 10/11): Enable via _Turn Windows features on or off_ > _Telnet Client_, then run `telnet otgw.local 23` in a Command Prompt.
+
+### Mac / Linux
+
+- **Ghostty**: Download from <https://ghostty.org/> and connect with `telnet otgw.local 23`.
+- **Built-in**: Open a terminal and run `telnet otgw.local 23` or `nc otgw.local 23`.
+
+### Saving the log
+
+In PuTTY: go to _Session_ > _Logging_, set log type to _All session output_, and choose a file before connecting. On Mac/Linux: `telnet otgw.local 23 | tee otgw-debug.log`.
+
+---
+
+## OpenTherm Monitor log (web UI)
+
+From v1.0.0 onward, the web interface includes an **OpenTherm Monitor** panel on the main dashboard. It shows live OpenTherm traffic in real time.
+
+To capture a log:
+
+1. Open the OTGW web UI in a browser on a laptop or desktop.
+2. On the main dashboard, find the **OpenTherm Monitor** panel and select the first tab (live log).
+3. Let it run while the issue occurs.
+4. Click the **Download** button to save the log to your browser's download folder.
+
+---
+
+## Checking MQTT with MQTT Explorer
+
+If your issue involves MQTT — missing values, wrong topics, or Home Assistant entities not updating — use [MQTT Explorer](http://mqtt-explorer.com/) to verify what the firmware is publishing.
+
+1. Install MQTT Explorer on your PC.
+2. Connect it to your MQTT broker using the same credentials as the OTGW firmware.
+3. You should see data arriving under your configured MQTT topic (default: `OTGW/`).
+
 ![MQTT explorer screenshot](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/MQTTexplorer1.png)
 
+If no data appears, check that the broker address, port, and credentials in the OTGW settings match your broker.
 
+---
+
+## Reporting a bug or asking for help
+
+If you cannot solve the problem yourself, or you believe you have found a bug:
+
+- **GitHub Issues**: [Open an issue](https://github.com/rvdbreemen/OTGW-firmware/issues) — attach your log files directly to the issue.
+- **Discord**: Join the community and post your logs in the appropriate channel.
+
+Always include: firmware version, a description of the problem, and the log files. The more context you provide, the faster the problem can be diagnosed.

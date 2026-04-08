@@ -1,29 +1,64 @@
+# Upgrade to a new release using Over The Air flashing
+
+## Understanding the two firmware files
+
+Each release contains two files. You need to flash **both** when upgrading:
+
+| File | What it contains | When to flash |
+| --- | --- | --- |
+| `ino.bin` | The firmware itself — all the logic, MQTT, REST API, OT processing | Every upgrade |
+| `littlefs.bin` | The web interface files — HTML, CSS, JavaScript, default config files | Every upgrade |
+
+**Always flash both.** Flashing only `ino.bin` leaves the old web interface in place, which can cause mismatches between the UI and the firmware behaviour. The safe rule is: new release = flash both files.
+
+**Order matters:** flash `ino.bin` first, then `littlefs.bin`. The firmware starts up with the new code first, then the filesystem is updated to match.
+
+---
+
+## Upgrading from v0.x to v1.x?
+
+If you are running v0.9.x or v0.10.x and want to upgrade to v1.x, read the [Upgrading from v0.x guide](https://github.com/rvdbreemen/OTGW-firmware/blob/dev/docs/upgrade-from-0.x.md) first. It explains what changed, what breaking changes to expect (REST API paths, MQTT topic renames, GPIO defaults), and what you gain from upgrading.
+
+You can upgrade directly from v0.9.x to the latest v1.x release — there is no need to flash intermediate versions one by one. Use the USB flashing method described in [[How to install firmware on your ESP]] for this jump, as OTA was not available in v0.x.
+
+---
+
+## Step-by-step OTA upgrade
+
 To upgrade the firmware once you are set up, you can perform an Over-The-Air (OTA) upgrade via the web interface.
 
-1. Download the latest release from the Github release page: https://github.com/rvdbreemen/OTGW-firmware/releases
-2. Now go to your OTGW WebUI, using: http://otgw.local or just goto the IP of your OTGW directly, for example: http://192.168.0.10
-3. In the webUI click on the file-explorer icon in the navigation bar.
+1. Download the latest release from the [GitHub release page](https://github.com/rvdbreemen/OTGW-firmware/releases).
 
-![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
+2. Go to your OTGW web interface at http://otgw.local or the IP address of your OTGW (e.g. http://192.168.0.10).
 
-4. To save your personal settings, download _settings.ini_ so you can upload it after you upgrade. In case you modified other files, like the _mqttha.cfg_, then download those too. 
+3. Click the file-explorer icon in the navigation bar.
 
-5. In the file explorer you need to click on the [Update Firmware] button.
+   ![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
 
-![Update Firmware button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-update-firmware.png)
+4. **Back up your settings.** Download `settings.ini` so you can restore it after the upgrade. If you have customised `mqttha.cfg` or other files, download those too.
 
-6. In the flash firmware utility UI you need to upload both binary files for each release. 
+5. Click the **[Update Firmware]** button in the file explorer.
 
-![Firmware flash utility webpage](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otwg-firmware-flashing-utility.png)
+   ![Update Firmware button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-update-firmware.png)
 
-7. Choose your firmware, make sure to select the correct _ino.bin_, then click the flash firmware button. 
-8. Be patient while flashing, this does take a little while. 
-9. Now repeat step 7 with _littlefs.bin_ and click the flash littlefs button.
+   ![Firmware flash utility webpage](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otwg-firmware-flashing-utility.png)
 
-From 1.0.0+ it will backup the settings.ini file to your local download folder, plus it will try to write back the settings.ini to the updated filesystem.
-10. If you saved (or a backed up version of ) the settings, upload _settings.ini_ using the file explorer, or use the settings page and set up your OTGW again.
-11. Always reboot after uploading the _settings.ini_ file to make sure the firmware reads the settings back to memory.
+6. **Flash the firmware (`ino.bin`) first:**
+   Select `ino.bin` and click the flash firmware button. Wait until the device confirms it is done.
 
-The wifi settings should not be overwritten by OTA flashing, if you need that, then it's best to flash your device as an initial setup and erase your ESP8266 before you flash the first time.
+7. **Flash the filesystem (`littlefs.bin`) second:**
+   Select `littlefs.bin` and click the flash littlefs button. Wait until complete.
 
+   > From v1.0.0 onward, the firmware automatically backs up `settings.ini` to your browser's download folder before flashing the filesystem. It also attempts to restore `settings.ini` automatically after the filesystem update.
 
+8. **Restore settings if needed.** If your settings were not restored automatically, upload `settings.ini` via the file explorer.
+
+9. **Reboot** after uploading `settings.ini` to make sure the firmware reads the new settings into memory.
+
+---
+
+## Notes
+
+- **WiFi credentials are not overwritten** by OTA flashing. You will not lose your WiFi connection during an upgrade.
+- If you need to reset WiFi settings, erase the ESP8266 fully and perform a fresh flash using the USB method described in [[How to install firmware on your ESP]].
+- Check the **Upgrade notes** section in each release on the releases page for any version-specific steps (e.g. re-applying Home Assistant entity cleanup after MQTT topic renames).

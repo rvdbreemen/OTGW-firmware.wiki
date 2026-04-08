@@ -11,6 +11,7 @@ Aan de slag met de binary release:
 * [[Flashen van de binary release op de ESP8266|NL-Flashen-van-de-binary-release-naar-de-ESP8266]]
 * [[Configueer de WiFi instellingen met de Web UI|NL-Configueer-de-WIFI-instellingen-met-de-Web-UI]]
 * [[Configureren van de OTGW firmware, zoals hostname en de MQTT instellingen|NL-Configureren van de OTGW firmware instellingen]]
+* [[Firmware bijwerken via Over The Air flashing|NL-Bijwerken-via-Over-The-Air-flashing]]
 
 Of stel zelf de code samen:
 * [[Hoe OTGW firmware te compileren|NL-Hoe OTGW firmware te compileren]]
