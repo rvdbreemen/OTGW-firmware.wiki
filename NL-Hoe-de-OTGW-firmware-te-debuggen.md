@@ -1,65 +1,119 @@
-# Hoe de OTGW-firmware te debuggen
+*English: [[How to debug and ask for help|How-to-debug-the-OTGW-firmware]]*
 
-Bij het melden van een probleem zijn logs essentieel. Een beschrijving alleen is zelden genoeg om een probleem te diagnosticeren. Leg in de meeste gevallen **10 tot 30 minuten** aan logging vast terwijl het probleem optreedt.
+# Debuggen en hulp vragen
 
-Er zijn twee aanvullende logbronnen:
+🟡 **Knutselaar** (de snelle controle hieronder is ook prima voor 🟢 nieuwe gebruikers)
 
-1. **Telnet-log** — realtime firmware-uitvoer, het meest nuttig voor diagnose
-2. **OpenTherm Monitor download** — browsergebaseerde log van OpenTherm-verkeer via de webinterface
+Een beschrijving alleen is zelden genoeg om een probleem te vinden. Een **log** wel. Deze pagina laat zien wat je vastlegt, hoe, en waar je het naartoe stuurt.
 
-Leg beide vast indien mogelijk en deel ze via [Discord](https://discord.gg/t7UjUGFEdP) of een [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues).
+## Wat leg je vast?
 
----
+- Leg minstens **30 minuten** vast, of tot het probleem optreedt.
+- Start met loggen *voordat* je het probleem uitlokt. Dan zie je wat eraan voorafging.
+- Zip de bestanden als ze groot zijn.
+- Noteer je **firmwareversie** (staat in de kop van de web UI), je **PIC-firmwareversie** en wat je verwachtte dat er zou gebeuren.
+
+Twee logs helpen het meest:
+
+1. De **firmware-log** op telnet-poort 23: wat de ESP doet (wifi, MQTT, commando's).
+2. De **OpenTherm-log**: de berichten tussen thermostaat en ketel.
+
+## Snelle controle
+
+Veel problemen vind je hier, nog voordat je een log nodig hebt.
+
+1. **Stroom.** Een zwakke of lange USB-kabel en een slechte adapter zijn een veelvoorkomende oorzaak van resets. Gebruik een goede 5 V-adapter van 2 A en een korte kabel. Herstart de PIC, dan toont de OpenTherm Monitor een regel als `OTGW PIC restarted [6.8]`. Stuur `PR=Q` om de reden van de laatste reset op te vragen. Het antwoord `B` (brown-out) betekent dat de voedingsspanning wegzakte.
+2. **Lees de letters in de OpenTherm-log.** `T` is een bericht van de thermostaat en `B` een bericht van de ketel. `R` is een verzoek dat de gateway naar de ketel stuurt. `A` is het antwoord dat de gateway naar de thermostaat stuurt. Zie je wel `T` maar nooit `B`, dan antwoordt de ketel niet. De volledige lijst staat op [de firmwarepagina van Schelte](https://otgw.tclcode.com/firmware.html).
+3. **Fouten.** Deze meldingen betekenen dat de gateway een bericht niet kon lezen: `Error 01` (signaal verandert te snel, standaard uit), `Error 02` (verkeerde stopbit), `Error 03` (een bit kwam niet aan wanneer dat verwacht werd) en `Error 04` (pariteitsfout). Af en toe één is onschuldig. Veel achter elkaar wijst op de referentiespanning (commando `VR`, zie de [firmwarepagina](https://otgw.tclcode.com/firmware.html)) of op een signaal van thermostaat of ketel dat niet schoon is.
+4. **Diagnose-firmware.** Blijven de fouten, flash dan de diagnose-firmware en draai test 5 (spanningen) en test 2 of 3 (bit timing). Zie [[PIC-firmware: wat het is en hoe je het bijwerkt|NL-PIC-firmware]] en [de diagnosepagina van Schelte](https://otgw.tclcode.com/diagnose.html). Flash daarna `gateway.hex` terug.
+5. **Gateway- of monitormodus.** `GW=1` is gatewaymodus (kan berichten aanpassen). `GW=0` is monitormodus (geeft berichten alleen door). Werkt alles in monitormodus maar niet in gatewaymodus, dan zegt dat iets. Noem dat detail als je hulp vraagt.
 
 ## Telnet-log (firmware-log)
 
-De firmware stuurt continu debug-informatie via **TCP-poort 23**. Verbind met een Telnet-client.
+De firmware stuurt debug-informatie via **TCP-poort 23**. Verbind met een telnet-client.
 
-### Windows
+**Windows:**
 
-- **PuTTY** (aanbevolen): Download via <https://www.putty.org/>. Stel verbindingstype in op _Raw_ of _Telnet_, host op `otgw.local` (of het IP-adres), poort `23`.
-- **Ingebouwde Telnet** (Windows 10/11): Activeer via _Windows-onderdelen in- of uitschakelen_ > _Telnet-client_, voer daarna `telnet otgw.local 23` uit in een opdrachtprompt.
+- **PuTTY** ([putty.org](https://www.putty.org/)): verbindingstype *Telnet* of *Raw*, host `otgw.local` (of het IP-adres), poort `23`. Log opslaan: *Session > Logging > All session output*, kies een bestand en verbind dan.
+- Telnet-client van Windows 10/11: zet *Telnet Client* aan onder *Windows-onderdelen in- of uitschakelen* en voer `telnet otgw.local 23` uit.
 
-### Mac / Linux
+**Mac / Linux:**
 
-- Open een terminal en voer `telnet otgw.local 23` of `nc otgw.local 23` uit.
+- `nc otgw.local 23 | tee otgw-debug.log` (of `telnet otgw.local 23`).
 
-### Log opslaan
+Bij het verbinden print de firmware een banner met versie, uptime, wifi, geheugen, PIC- en MQTT-status. Bewaar die in je log.
 
-In PuTTY: ga naar _Session_ > _Logging_, stel logtype in op _All session output_ en kies een bestand vóór het verbinden. Op Mac/Linux: `telnet otgw.local 23 | tee otgw-debug.log`.
+### Toetsen in de telnet-sessie
 
----
+Je typt losse toetsen. Hoofdletters en kleine letters zijn verschillend. Druk op `h` voor het helpmenu. Sommige toetsen zetten een debuguitvoer aan of uit. Druk je dezelfde toets nog eens, dan gaat hij weer uit.
 
-## OpenTherm Monitor-log (webinterface)
+| Toets | Wat doet het |
+|---|---|
+| `h` | Helpmenu |
+| `D` | Dump van build, runtime, instellingen en status. Wachtwoorden staan er als `***`, maar je wifi-naam, IP-adres, MQTT-broker en MQTT-gebruiker staan erin. |
+| `1` | Debug van het verwerken van OpenTherm-berichten aan/uit |
+| `2` | Debug van de REST API aan/uit |
+| `3` | Debug van MQTT aan/uit |
+| `5` | Debug van de sensoren aan/uit |
+| `a` | Stuur `PR=A` en ververs de PIC-versie |
+| `F` | Stuur de MQTT discovery voor alle waarden opnieuw |
+| `q` | Lees de instellingen opnieuw |
+| `r` | Verbind wifi en MQTT opnieuw als ze weg zijn |
+| `R` | Herstart de ESP |
 
-Vanaf v1.0.0 bevat de webinterface een **OpenTherm Monitor**-paneel op het hoofddashboard met realtime OpenTherm-verkeer.
+Een `z`-toets bestaat niet in firmware 1.x.
 
-Log vastleggen:
+## OpenTherm Monitor-paneel (web UI)
 
-1. Open de OTGW-webinterface in een browser op een laptop of desktop.
-2. Zoek op het hoofddashboard het paneel **OpenTherm Monitor** en selecteer het eerste tabblad (live log).
-3. Laat het draaien terwijl het probleem optreedt.
-4. Klik op de knop **Download** om de log op te slaan in de downloadmap van je browser.
+De hoofdpagina van de web UI heeft een paneel **OpenTherm Monitor** met de live OpenTherm-berichten.
 
----
+1. Open de web UI op een laptop of desktop.
+2. Zoek het paneel **OpenTherm Monitor** en kies het eerste tabblad (de live log).
+3. Laat het openstaan terwijl het probleem optreedt.
+4. Klik op **Download** om de log op te slaan.
 
-## MQTT controleren met MQTT Explorer
+## Capture-scripts (alles in één)
 
-Als je probleem met MQTT te maken heeft — ontbrekende waarden, verkeerde topics of Home Assistant-entiteiten die niet bijwerken — gebruik dan [MQTT Explorer](http://mqtt-explorer.com/) om te controleren wat de firmware publiceert.
+Bij de release horen drie hulpscripts. Je vindt ze tussen de bestanden van de [nieuwste release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest). Ze verzamelen de telnet-log, MQTT-berichten, een browserlog, de opgeslagen crashgegevens en een REST-momentopname in **één transcriptbestand**.
 
-1. Installeer MQTT Explorer op je pc.
-2. Verbind met je MQTT-broker met dezelfde inloggegevens als de OTGW-firmware.
-3. Je zou data moeten zien binnenkomen onder je ingestelde MQTT-topic (standaard: `OTGW/`).
+| Script | Voor | Gebruik |
+|---|---|---|
+| `capture-mqtt-debug.bat` | Windows | Dubbelklik voor interactieve vragen, of voer uit: `capture-mqtt-debug.bat -DeviceHost <ESP-ip> -BrokerHost <broker-ip>`. Met `--help` zie je alle opties (duur, topic, gebruiker, wachtwoord). |
+| `capture-otgw.sh` | Linux, macOS, WSL | `bash capture-otgw.sh --device-host <ESP-ip> --broker-host <broker-ip>` (vereist `bash` en `curl`; `mosquitto_sub` voor het MQTT-deel). |
+| `capture-usb-serial.bat` | Windows | Logt de seriële poort van de ESP via USB, om een complete crashmelding (stack trace) te pakken. Het zoekt zelf de COM-poort. Stoppen met `Q`. |
 
-Als er geen data verschijnt, controleer dan of het brokeradres, de poort en de inloggegevens in de OTGW-instellingen overeenkomen met je broker.
+Controleer het transcript voordat je het deelt. Het bevat je wifi-naam, MQTT-gebruikersnaam en brokeradres.
 
----
+## MQTT controleren
 
-## Bug melden of hulp vragen
+Mist er een waarde, of werkt een Home Assistant-entiteit niet bij? Kijk dan wat de firmware publiceert.
 
-Als je het probleem zelf niet kunt oplossen, of een bug vermoedt:
+- [MQTT Explorer](http://mqtt-explorer.com/): verbind met je broker met dezelfde inlog als de firmware. Kijk onder je top topic (standaard `OTGW/`).
+- Opdrachtregel: `mosquitto_sub -h <broker> -u <gebruiker> -P <wachtwoord> -t "OTGW/#" -v`
 
-- **GitHub Issues**: [Maak een issue aan](https://github.com/rvdbreemen/OTGW-firmware/issues) en voeg je logbestanden toe aan het issue.
-- **Discord**: Sluit je aan bij de community en deel je logs in het juiste kanaal.
+Geen data? Controleer brokeradres, poort en inlog in de OTGW-instellingen. Een verse installatie heeft MQTT uitgeschakeld: vink "MQTT Enabled" aan.
 
-Vermeld altijd: de firmwareversie, een beschrijving van het probleem en de logbestanden.
+## OTmonitor via poort 25238
+
+Je kunt de gateway ook bekijken met OTmonitor van Schelte. Zet eerst **Legacy: enable otmonitor TCP port 25238** aan in Settings (staat standaard uit). Kies in OTmonitor een TCP-verbinding naar het ESP-adres, poort 25238. Zie [[Gebruik met OTmonitor|NL-Hoe-te-gebruiken-met-OTmonitor]].
+
+## Pagina Debug Information en crashgegevens
+
+Open **Advanced > Debug Information**. Die toont onder meer de firmware- en PIC-versie, uptime, aantal reboots, vrij geheugen en wifi-kwaliteit. Is de ESP onverwacht herstart? Dan toont het paneel **Stored Crash / Reboot Diagnostics** verderop de laatste keer. Een schermafbeelding of kopie van deze pagina helpt als de ESP steeds herstart.
+
+## Hulp vragen
+
+Vraag het op een van deze plekken:
+
+- **GitHub issue:** [maak een issue aan](https://github.com/rvdbreemen/OTGW-firmware/issues). Voeg je logbestanden toe.
+- **Discord:** [word lid van de server](https://discord.gg/zjW3ju7vGQ) en post in het ondersteuningskanaal. Voeg je logs toe.
+
+Vermeld altijd:
+
+1. Firmwareversie en PIC-firmwareversie.
+2. Je hardware: bordversie, Wemos D1 mini of NodeMCU, type ketel en thermostaat.
+3. Wat je verwachtte en wat er in plaats daarvan gebeurde.
+4. Wanneer het gebeurt (altijd, na een reboot, op een vast tijdstip).
+5. De logs (minstens 30 minuten, of tot het probleem optreedt).
+
+Hoe meer details, hoe sneller iemand kan helpen.

@@ -1,142 +1,99 @@
-De REST API is gebouwd voor interactie met de ESP 8266-firmware en de OpenTherm Gateway.
+*English: [[Use the REST API|How-to-use-the-REST-API]]*
 
-# Systeem-API (v0)
-## `GET /api/v0/devtime`
-Geeft de apparaattijd, epoch en bericht door.
+# De REST API gebruiken
 
-```
-{"devtime":[
-  {"name": "dateTime", "value": "2021-02-28 20:22:07"},
-  {"name": "epoch", "value": 1614543727},
-  {"name": "message", "value": "No OTGW connected!"}
-]}
-```
+🔵 **Ontwikkelaar**
 
-## `GET /api/v0/devinfo`
-Retourneert de apparaatinformatie
+De firmware heeft een REST API. Je kunt die gebruiken vanuit scripts, Node-RED, Telegraf en andere tools. De API werkt met gewone HTTP en JSON.
+
+De huidige API is **`/api/v2`**. De oudere `/api/v0` en `/api/v1` zijn verwijderd in firmware 1.2.0. Ze geven HTTP-status 410 en de melding `API version removed; use /api/v2`.
+
+Vervang in de voorbeelden hieronder `otgw.local` door de hostnaam of het IP-adres van je gateway.
+
+## Controleer of het werkt
 
 ```
-{"devinfo":[
-  {"name": "author", "value": "Robert van den Breemen"},
-  {"name": "fwversion", "value": "0.7.8+718 (27-02-2021)"},
-  {"name": "picfwversion", "value": "No OTGW connected!"},
-  {"name": "compiled", "value": "Feb 27 2021 23:33:37"},
-  {"name": "hostname", "value": "OTGW"},
-  {"name": "ipaddress", "value": "192.168.178.24"},
-  {"name": "macaddress", "value": "8C:AA:B5:59:08:D6"},
-  {"name": "freeheap", "value": 18592},
-  {"name": "maxfreeblock", "value": 13224},
-  {"name": "chipid", "value": "5908d6"},
-  {"name": "coreversion", "value": "2_7_4"},
-  {"name": "sdkversion", "value": "2.2.2-dev(38a443e)"},
-  {"name": "cpufreq", "value": 160},
-  {"name": "sketchsize", "value": 495.625},
-  {"name": "freesketchspace", "value": 1552.000},
-  {"name": "flashchipid", "value": "001640D8"},
-  {"name": "flashchipsize", "value": 4.000},
-  {"name": "flashchiprealsize", "value": 4.000},
-  {"name": "LittleFSsize", "value": 2.000},
-  {"name": "flashchipspeed", "value": 40.000},
-  {"name": "flashchipmode", "value": "DIO"},
-  {"name": "boardtype", "value": "ESP8266_NODEMCU"},
-  {"name": "ssid", "value": "Koekie"},
-  {"name": "wifirssi", "value": -83},
-  {"name": "mqttconnected", "value": "false"},
-  {"name": "ntpenabled", "value": "true"},
-  {"name": "ntptimezone", "value": "Europe/Amsterdam"},
-  {"name": "uptime", "value": "0(d)-00:59(H:m)"},
-  {"name": "lastreset", "value": "External System"},
-  {"name": "bootcount", "value": 1}
-]}
-``` 
-
-
-# OTGW API (v0)
-## 'GET /api/v0/otgw/{msgid}'
-Retourneert de waarde van de aangevraagde {msgid}. De JSON bevat: Msg-beschrijving, Msg-waarde, Msg-eenheid (indien aanwezig).
-Het msgid tussen 0 en 127 wordt gebruikt, 128+ zijn gereserveerd volgens de specificatie.
-
-```
-{
-  "label": "Status",
-  "value": 0,
-  "unit": ""
-}
+curl http://otgw.local/api/v2/health
+curl http://otgw.local/api/v2/device/info
 ```
 
-# OTGW API (v1)
-De API v1 voegt iets meer toe dan dit:
+- `health` laat zien of de firmware gezond is.
+- `device/info` toont de firmwareversie, de uptime en andere gegevens van het apparaat.
 
-## `GET /api/v1/otgw/otmonitor/`
-Retourneert een array van een JSON-sleutelwaardepaar, met alle relevante OTGW-monitorwaarden.
+## OpenTherm-waarden lezen
 
-```
-{"otmonitor":[
-  {"name": "flamestatus", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "chmodus", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "chenable", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "ch2modus", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "ch2enable", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "dhwmode", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "dhwenable", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "diagnosticindicator", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "faultindicator", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "coolingmodus", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "coolingactive", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "otcactive", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "servicerequest", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "lockoutreset", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "lowwaterpressure", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "gasflamefault", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "airtemp", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "waterovertemperature", "value": "Off", "unit": "", "epoch": 0},
-  {"name": "outsidetemperature", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "roomtemperature", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "roomsetpoint", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "remoteroomsetpoint", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "controlsetpoint", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "relmodlvl", "value": 0.000, "unit": "%", "epoch": 0},
-  {"name": "maxrelmodlvl", "value": 0.000, "unit": "%", "epoch": 0},
-  {"name": "boilertemperature", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "returnwatertemperature", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "dhwtemperature", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "dhwsetpoint", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "maxchwatersetpoint", "value": 0.000, "unit": "°C", "epoch": 0},
-  {"name": "chwaterpressure", "value": 0.000, "unit": "bar", "epoch": 0},
-  {"name": "oemfaultcode", "value": 0, "unit": "", "epoch": 0}
-]}
-```
-
-## `GET /api/v1/otgw/id/{msgid}`
-Retourneert de waarde van de aangevraagde {msgid}.
-De JSON bevat: Msg-beschrijving, Msg-waarde, Msg-eenheid (indien aanwezig).
-Het msgid tussen 0 en 127 wordt gebruikt, 128+ zijn gereserveerd volgens de specificatie.
+Alle waarden, in hetzelfde formaat als otmonitor:
 
 ```
-{
-  "label": "TSet",
-  "value": 0,
-  "unit": "°C"
-}
+curl http://otgw.local/api/v2/otgw/otmonitor
 ```
 
-## `GET /api/v1/otgw/label/{msglabel}` 
-Retourneert de waarde van de aangevraagde {msgid by label}.
-De JSON bevat: Msg-beschrijving, Msg-waarde, Msg-eenheid (indien aanwezig).
-Het msgid tussen 0 en 127 wordt gebruikt, 128+ zijn gereserveerd volgens de specificatie.
+Dezelfde gegevens staan ook op `/api/v2/otgw/telegraf`. Gebruik die naam als je Telegraf voedt.
+
+Eén OpenTherm-bericht, op basis van het bericht-ID (hier ID 25, de aanvoertemperatuur van de ketel):
 
 ```
-{
-  "label": "Tr",
-  "value": 0,
-  "unit": "°C"
-}
+curl http://otgw.local/api/v2/otgw/messages/25
 ```
 
-## `POST /api/v1/otgw/command/{command text}`
-Post naar deze API en het zal de {command text} naar de OTGW sturen.
-Moet een simpele OK retourneren.
-Op dit moment controleert het niet of het commando correct is ontvangen door de OTGW.
-** waarschuwing: niet volledig getest, het zou moeten werken **
+`/api/v2/otgw/id/25` doet hetzelfde.
 
-Ik zou graag een Swagger API-document willen schrijven, maar dat kost meer tijd.
+## Een commando naar de gateway sturen
+
+Stuur een gateway-commando als JSON. Dit voorbeeld stelt de kamertemperatuur-override in op 21,5 graden:
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"command":"TT=21.5"}' http://otgw.local/api/v2/otgw/commands
+```
+
+- Een commando bestaat uit twee letters, een is-teken en een waarde, zoals `TT=21.5`.
+- De firmware zet het commando in een wachtrij. Je krijgt `202` met `{"status":"queued"}`. Dat betekent "geaccepteerd", niet "de ketel heeft het gedaan".
+- Je krijgt `400` als het formaat niet klopt, en `503` als de gateway geen PIC-chip heeft.
+- Alle commando's staan op de site van Schelte Bron: https://otgw.tclcode.com/firmware.html
+
+Meer manieren om commando's te sturen: [[Commando's sturen naar de OTGW|NL-Commandos-sturen-naar-de-OTGW]].
+
+## Andere handige endpoints
+
+| Endpoint | Wat het doet |
+|---|---|
+| `GET /api/v2/sensors` | Dallas-temperatuursensoren |
+| `GET /api/v2/settings` | De instellingen lezen |
+| `POST /api/v2/mqtt/republish` | Alle MQTT-waarden opnieuw publiceren (`503` als MQTT niet verbonden is) |
+| `POST /api/v2/otgw/discovery` | De Home Assistant discovery-berichten opnieuw sturen |
+| `GET /api/v2/pic/settings` | Instellingen van de PIC-chip |
+| `GET /api/v2/debug` | Debuginformatie |
+
+Voorbeeld:
+
+```
+curl -X POST http://otgw.local/api/v2/mqtt/republish
+```
+
+De volledige lijst met endpoints, met request-bodies en antwoorden, staat in de referentie (Engels): https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/api/README.md
+
+## Wachtwoord
+
+Je kunt de beheerfuncties beveiligen met een wachtwoord. Stel het in bij de instellingen als **Protected Endpoints Password**.
+
+- De gebruikersnaam is altijd `admin`.
+- Met een wachtwoord heb je het nodig voor elke `POST` en `PUT`, en ook voor `GET /api/v2/settings` en `GET /api/v2/debug`.
+- Zonder wachtwoord is geen login nodig.
+
+```
+curl -u admin:jouwwachtwoord http://otgw.local/api/v2/settings
+```
+
+De API laat de wachtwoorden in de instellingen nooit zien. Je ziet een tijdelijke aanduiding.
+
+## Limieten
+
+- Sommige leesaanroepen hebben een limiet. `otmonitor` en `telegraf` delen één budget van één verzoek per 1,5 seconde. Twee snel achter elkaar mag. `device/time` staat één verzoek per 4 seconden toe.
+- Een open tabblad met de web UI gebruikt hetzelfde `otmonitor`-budget. Met twee of meer tabbladen open krijg je weigeringen.
+- Zit je erboven, dan krijg je status `429` en een `Retry-After`-header. Wacht zo lang en probeer opnieuw.
+- De ESP8266 heeft weinig geheugen. Is het geheugen bijna op, dan antwoordt de API met `500` (sommige aanroepen met `503`). Vraag gegevens dus niet vaker op dan nodig.
+
+## Meer
+
+- [[De OTGW-firmware debuggen|NL-Hoe-de-OTGW-firmware-te-debuggen]]
+- MQTT-topics (Engels): https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/api/MQTT.md

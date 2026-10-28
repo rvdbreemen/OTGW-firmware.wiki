@@ -1,62 +1,61 @@
-# Firmware bijwerken via Over The Air flashing
+*English: [[Upgrade to a new release over WiFi|Upgrade-to-new-release-using-Over-The-Air-flashing]]*
 
-## De twee firmware-bestanden begrijpen
+# Bijwerken naar een nieuwe versie via wifi
 
-Elke release bevat twee bestanden. Flash **beide** bij een update:
+🟢 **Nieuwe gebruiker**
 
-| Bestand | Inhoud | Wanneer flashen |
-| --- | --- | --- |
-| `ino.bin` | De firmware zelf — alle logica, MQTT, REST API, OpenTherm verwerking | Bij elke update |
-| `littlefs.bin` | De webinterface — HTML, CSS, JavaScript, standaard configuratiebestanden | Bij elke update |
+Gebruik deze pagina als de firmware al draait en je een nieuwere versie wilt. Je uploadt de nieuwe bestanden via de webpagina van de OTGW. Je hebt geen USB-kabel nodig. Je wifi-login blijft staan en je instellingen blijven behouden.
 
-**Flash altijd beide bestanden.** Alleen `ino.bin` flashen laat de oude webinterface staan, wat kan leiden tot versieverschillen tussen de UI en de firmware. De veilige regel is: nieuwe release = beide bestanden flashen.
+> **Nieuw apparaat, of draait de firmware nog niet?** Gebruik [[De firmware voor het eerst installeren|NL-Flashen-van-de-binary-release-naar-de-ESP]].
 
-**Volgorde is belangrijk:** flash `ino.bin` eerst, dan `littlefs.bin`. De firmware start op met de nieuwe code, waarna het bestandssysteem wordt bijgewerkt.
+> **Let op:** dit werkt alleen de ESP bij. De PIC (de chip die met de ketel praat) wordt **niet** bijgewerkt. Zie daarvoor [[PIC-firmware|NL-PIC-firmware]].
 
----
+## De twee bestanden
 
-## Upgrade van v0.x naar v1.x?
+Download beide bij de [nieuwste release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest). Lees daar ook de releasenotes, vooral het deel "Upgrade".
 
-Als je v0.9.x of v0.10.x gebruikt en wil upgraden naar v1.x, lees dan eerst de [upgrade-handleiding](https://github.com/rvdbreemen/OTGW-firmware/blob/dev/docs/upgrade-from-0.x.md). Hierin staat wat er is veranderd, welke breaking changes er zijn (REST API-paden, MQTT-topic herbenamingen, GPIO-standaarden) en wat je wint door te upgraden.
+| Bestand | Wat het is |
+| --- | --- |
+| `OTGW-firmware-<versie>.ino.bin` | De firmware (het programma). |
+| `OTGW-firmware.<versie>.littlefs.bin` | Het bestandssysteem (de webpagina's). Let op de punt na `OTGW-firmware`. |
 
-Je kunt direct van v0.9.x naar de nieuwste v1.x gaan — je hoeft geen tussenliggende versies één voor één te flashen. Gebruik voor deze sprong de USB-flashmethode beschreven in [[Flashen van de binary release op de ESP8266|NL-Flashen-van-de-binary-release-naar-de-ESP8266]], omdat OTA niet beschikbaar was in v0.x.
+Flash altijd **allebei**. Kom je van 1.4 of nieuwer? Flash dan eerst de firmware (`*.ino.bin`) en daarna het bestandssysteem (`*.littlefs.bin`). Kom je van 1.3.x of ouder? Dan is het andersom, zie [Bijwerken vanaf een oudere versie](#bijwerken-vanaf-een-oudere-versie). Hernoem de bestanden niet.
 
----
+## Stappen
 
-## Stap-voor-stap OTA-update
+1. Open de webpagina van je OTGW (`http://otgw.local` of het IP-adres).
+2. Klik op **Advanced** > **File system contents**.
+3. Klik onder "System Actions" op de knop **Update Firmware**. De pagina "OTGW firmware Flash utility" opent.
+   - Op een telefoon is de knop verborgen. Typ daar (of altijd) `http://<ip-adres>/update` in de adresbalk.
+4. Kies in het vak voor de firmware het bestand `*.ino.bin` en klik op **Flash Firmware**.
+5. Wacht. De pagina meldt "Flash complete! Device rebooting..." en de OTGW start opnieuw op. Is hij weer online, dan meldt de pagina "Device is back online!" en opent de startpagina. Dat duurt een minuut of twee.
+6. Ga terug naar `http://<ip-adres>/update`.
+7. Laat het vinkje bij **Download backups (settings.ini + dallas_labels.ini if available)** aan staan. Je browser bewaart dan eerst een kopie van je instellingen.
+8. Kies in het vak voor het bestandssysteem het bestand `*.littlefs.bin` en klik op **Flash LittleFS**.
+9. Wacht opnieuw tot de OTGW is herstart en de webpagina laadt.
+10. Ververs de pagina in je browser (Ctrl+F5), zodat je de nieuwe versie ziet.
 
-1. Download de nieuwste release van de [GitHub releasepagina](https://github.com/rvdbreemen/OTGW-firmware/releases).
+## Na het bijwerken
 
-2. Ga naar je OTGW-webinterface via <http://otgw.local> of het IP-adres van je OTGW (bijv. <http://192.168.0.10>).
+- Na het flashen van het bestandssysteem worden je instellingen automatisch teruggezet. Open **Settings** en controleer of alles er nog staat.
+- Je wifi-login wordt niet aangeraakt.
+- Is een instelling kwijt? Hernoem de back-up uit stap 7 (de naam lijkt op `settings-<datum en tijd>.ini`) naar `settings.ini`. Open dan **Advanced** > **File system contents**, upload het bestand met de knop **Upload** en klik op **ReBoot**. Het uploadvak weigert namen van meer dan 30 tekens.
+- Heb je een **Protected Endpoints Password** ingesteld? Dan vraagt de browser op de updatepagina om een login (gebruiker `admin`).
+- Upload **geen** `.bin`-bestanden met het gewone uploadvak. Gebruik de twee Flash-knoppen.
 
-3. Klik op het bestandsverkenner-pictogram in de navigatiebalk.
+## Bijwerken vanaf een oudere versie
 
-   ![File Explorer Button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-button.png)
+- **Van 0.10.x tot en met 1.3.x:** in 1.4 is de indeling van het bestandssysteem veranderd (van 1 MB naar 2 MB). Flash in deze volgorde. Anders wist de nieuwe firmware het oude bestandssysteem en ben je je instellingen kwijt:
+  1. Download eerst `settings.ini` (Advanced > File system contents, of laat **Download backups** aangevinkt).
+  2. Flash eerst het bestandssysteem (`*.littlefs.bin`) met **Flash LittleFS**. Wacht op de herstart.
+  3. De webpagina ziet er nu misschien kapot uit. Dat is normaal. Typ zelf `http://<ip-adres>/update` en flash de firmware (`*.ino.bin`) met **Flash Firmware**.
+  4. Controleer je instellingen. Zijn ze weg? Hernoem je bewaarde bestand naar `settings.ini`, upload het via Advanced > File system contents en klik op **ReBoot**.
 
-4. **Maak een back-up van je instellingen.** Download `settings.ini` zodat je dit na de update kunt terugzetten. Als je `mqttha.cfg` of andere bestanden hebt aangepast, download deze dan ook.
+  Er is sinds 0.10.x veel aan de instellingen veranderd. Controleer ze dus na het bijwerken. Kijk extra goed naar de **MQTT**-login en de Dallas-sensorpin (**GPIO Sensor Pin**) en herstel wat niet klopt. Een korte lijst van wijzigingen staat in de [upgrade-handleiding voor 0.x](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/archive/upgrade-from-0.x.md) (Engels).
+- **Van ouder dan 0.10:** bijwerken via wifi is voor deze versies niet getest. Flash dan via USB. Zie [[De firmware voor het eerst installeren|NL-Flashen-van-de-binary-release-naar-de-ESP]]. Dit wist je instellingen. Schrijf de belangrijkste dus eerst op.
 
-5. Klik op de knop **[Update Firmware]** in de bestandsverkenner.
+## Problemen?
 
-   ![Update Firmware button](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otgw-fsexplorer-update-firmware.png)
-
-   ![Firmware flash utility webpage](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/otwg-firmware-flashing-utility.png)
-
-6. **Flash eerst de firmware (`ino.bin`):**
-   Selecteer `ino.bin` en klik op de flash-knop. Wacht totdat het apparaat bevestigt dat het klaar is.
-
-7. **Flash daarna het bestandssysteem (`littlefs.bin`):**
-   Selecteer `littlefs.bin` en klik op de flash littlefs-knop. Wacht totdat het klaar is.
-
-   > Vanaf v1.0.0 maakt de firmware automatisch een back-up van `settings.ini` naar de downloadmap van je browser voordat het bestandssysteem wordt geflasht. De firmware probeert `settings.ini` ook automatisch terug te zetten na de update.
-
-8. **Herstel instellingen indien nodig.** Als je instellingen niet automatisch zijn teruggezet, upload dan `settings.ini` via de bestandsverkenner.
-
-9. **Herstart** na het uploaden van `settings.ini` zodat de firmware de nieuwe instellingen inleest.
-
----
-
-## Aandachtspunten
-
-- **WiFi-instellingen worden niet overschreven** bij een OTA-update. Je verliest je WiFi-verbinding niet tijdens de update.
-- Als je WiFi-instellingen wil resetten, wis dan de ESP8266 volledig en voer een nieuwe installatie uit via de USB-methode beschreven in [[Flashen van de binary release op de ESP8266|NL-Flashen-van-de-binary-release-naar-de-ESP8266]].
-- Controleer de **upgrade notes** bij elke release op de releasepagina voor versie-specifieke stappen (bijv. het opruimen van Home Assistant-entiteiten na MQTT-topic herbenamingen).
+- De pagina reageert niet na het flashen: wacht twee minuten en laad opnieuw.
+- Het flashen stopt halverwege: probeer opnieuw. Zorg voor een goed wifi-signaal.
+- Kom je er niet uit? Vraag het op [Discord](https://discord.gg/zjW3ju7vGQ) en lees de [[Veelgestelde vragen|NL-Veelgestelde-vragen]].

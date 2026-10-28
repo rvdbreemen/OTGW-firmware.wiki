@@ -1,45 +1,86 @@
-# How to install firmware on your ESP for the first time
+*Nederlands: [[De firmware voor het eerst installeren|NL-Flashen-van-de-binary-release-naar-de-ESP]]*
 
-Each release contains two files that both need to be flashed:
+# Install the firmware for the first time
 
-| File | What it contains |
+🟢 **New user**
+
+Use this page for a new ESP, or when you want to start clean. You flash the firmware over USB, from your PC or Mac.
+
+> **Already running the firmware?** Do not use this page. Use [[Upgrade to a new release over WiFi|Upgrade-to-new-release-using-Over-The-Air-flashing]]. It keeps your WiFi and settings.
+
+> **Warning:** the USB method below erases the whole chip. Your WiFi login and all settings are gone afterwards. That is fine for a first install. If you have settings you want to keep, download `settings.ini` first (see the upgrade page).
+
+## What you need
+
+- The ESP8266 board (Wemos D1 mini or NodeMCU) that sits on your OTGW.
+- A USB cable that **carries data**. Many cheap cables only charge. If your PC does not see the board, try another cable first.
+- A PC or Mac.
+- The two files of the [latest release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest):
+
+| File | What it is |
 | --- | --- |
-| `ino.bin` | The firmware — all logic, MQTT, REST API, OpenTherm processing |
-| `littlefs.bin` | The web interface — HTML, CSS, JavaScript, default config files |
+| `OTGW-firmware-<version>.ino.bin` | The firmware: the program itself. |
+| `OTGW-firmware.<version>.littlefs.bin` | The file system: the web pages. Note the dot after `OTGW-firmware`. |
 
----
+`<version>` is the full version with its code, for example `1.7.7+4a15d9e`. You always need **both** files. Do not rename them.
 
 ## Prepare
 
-1. If your ESP is attached to the OTGW, disconnect the gateway and unplug the ESP from the OTGW.
-2. Connect the ESP to a PC or Mac using a Micro USB cable (make sure the cable supports data transfer, not just power).
-3. Download the [latest release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest) and rename the files:
-   - The firmware file to `ino.bin`
-   - The filesystem file to `littlefs.bin`
+1. Unplug the OTGW from its power supply.
+2. Take the Wemos / NodeMCU **off** the OTGW board. Do not flash it while it sits on the board. The board and the USB port share the same serial line, and this can make the flash fail.
+3. Connect the ESP to your computer with the USB cable.
+4. Check that the computer sees a serial port. If not, install a driver:
+   - Wemos D1 mini (CH340 chip): [CH340 driver](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP)
+   - NodeMCU (CP210x chip): [SiLabs CP210x driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers)
 
-## For Windows
+## Option A: the flash script (easiest)
 
-1. If no driver is found, try: [WeMos CH340](https://github.com/wemos/ch340_driver/raw/master/CH341SER_WIN_3.5.ZIP) or [NodeMCU / SiLabs](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers).
-2. Download [esptool](https://github.com/espressif/esptool/releases/download/v4.5.1/esptool-v4.5.1-win64.zip) and unzip it.
-3. Make sure `esptool` is on your path.
-4. Run: `esptool write_flash 0x0 ino.bin 0x200000 littlefs.bin`
+The release contains two scripts. They need no Python. The first time you use them, they download the flash tool (esptool) for you and check it.
 
-## For Mac / Linux
+1. Download `flash_otgw.bat` (Windows) or `flash_otgw.sh` (Mac / Linux) from the [latest release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest).
+2. Put the script in a folder. Put the two `.bin` files in the same folder. If you leave them out, the script downloads the latest release itself.
+3. Start the script:
+   - Windows: double-click `flash_otgw.bat`.
+   - Mac / Linux: open a terminal in the folder and run `bash flash_otgw.sh`.
+4. The script finds the USB port by itself. It shows what it will do and asks `Continue? [y/N]`. Type `y`. On Windows the question cancels itself after 30 seconds.
+5. Wait until it says `Flash complete.`
 
-1. Open a terminal and navigate to the folder with the bin files.
-2. Install esptool: `pip install esptool` (or follow the [official instructions](https://docs.espressif.com/projects/esptool/en/latest/esp32/installation.html)).
-3. Run: `esptool.py -p /dev/tty.usbserial-120 write_flash 0x0 ino.bin 0x200000 littlefs.bin`
-   - Replace `/dev/tty.usbserial-120` with your actual serial port. Use `ls /dev/tty*` to find it.
+Useful options: `--list-ports` shows the ports it sees. `--port <port>` picks a port yourself. `--baud <number>` sets the speed (default 460800). `--yes` skips the question.
 
-## Once flashing completes
+## Option B: esptool by hand
 
-1. Several lines of information will appear as the ESP is written. The blue LED should blink rapidly then slow down.
-2. Unplug the ESP and install it into your OTGW (make sure it is the right way round!), then power on the OTGW.
+1. Install esptool. Windows: download it from the [esptool releases](https://github.com/espressif/esptool/releases). Mac / Linux: `pip install esptool`.
+2. Open a terminal in the folder with the two `.bin` files.
+3. Run this command. Replace the port and the file names with your own:
 
-Now move on to [configure the WiFi settings](https://github.com/rvdbreemen/OTGW-firmware/wiki/Configure-WiFi-settings-using-the-Web-UI).
+```
+esptool --chip esp8266 --port <port> --baud 460800 write_flash --flash_mode dio -z --erase-all 0x0 OTGW-firmware-<version>.ino.bin 0x200000 OTGW-firmware.<version>.littlefs.bin
+```
 
----
+- `<port>` is `COM3` or similar on Windows, and `/dev/tty.usbserial-xxxx` or `/dev/ttyUSB0` on Mac / Linux.
+- `0x0` is where the firmware goes. `0x200000` is where the file system goes.
+- Without `--erase-all` the old WiFi login stays on the chip. The old settings file is still replaced by the new file system.
 
-> **Already running v1.x and want to upgrade?** Use the faster OTA method instead: [[Upgrade to new release using Over The Air flashing]]
->
-> **Upgrading from v0.9.x or v0.10.x to v1.x?** Read the [upgrade guide](https://github.com/rvdbreemen/OTGW-firmware/blob/dev/docs/upgrade-from-0.x.md) first — you can jump directly to the latest version without flashing each intermediate release.
+## When flashing fails
+
+Try these in order:
+
+1. **Use another USB cable or port.** A charge-only cable is a common cause.
+2. **Check that the board sits alone on the cable.** The Wemos must not be on the OTGW board.
+3. **Lower the speed.** Use `--baud 115200` instead of 460800.
+4. **Erase first.** Run `esptool --port <port> erase_flash`, then flash again.
+5. **Turn off compression.** Replace `-z` with `--no-compress` (short: `-u`). Just removing `-z` is not enough, because esptool compresses by default. This is slower, but it has helped some users.
+6. **Use `--flash_mode dio`.** Never use `qio`. Some boards (with a Boya flash chip) only work with `dio`. The script already does this.
+
+Still stuck? Ask on [Discord](https://discord.gg/zjW3ju7vGQ) or read the [[Frequently Asked Questions|Frequently-Asked-Questions]].
+
+## After flashing
+
+1. Unplug the USB cable.
+2. Put the ESP back on the OTGW board. Check the direction: it must face the same way as before.
+3. Power the OTGW with its own power supply. Do not use the USB port of the ESP while it sits on the board.
+4. Next step: [[Connect the OTGW to your WiFi|Configure-WiFi-settings-using-the-Web-UI]].
+
+## Coming from a very old version?
+
+Are you running 0.9.x or 0.10.x? Read the [upgrade guide for 0.x](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/archive/upgrade-from-0.x.md) first. This USB method erases everything, so you can go straight to the latest version.

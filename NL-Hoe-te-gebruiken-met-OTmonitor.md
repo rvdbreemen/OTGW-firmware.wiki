@@ -1,16 +1,43 @@
-Om de firmware te gebruiken met de originele OTmonitor-software (link: https://otgw.tclcode.com/otmonitor.html)
+*English: [[Use with OTmonitor|How-to-use-with-OTmonitor]]*
 
-Om de OTmonitor-software te gebruiken met deze firmware:
-1. Download en installeer de OTmonitor-app 
-1. Start de applicatie en druk op F5 (menu: Options-> Settings)
-1. Klik op de [Connection] in de linker navigatiebalk (-> Connection)
-![configuration otmonitor](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/2021-01-12-OTmonitor_configuration.png)
-4. Selecteer de TCP-verbinding, voer het **IP-nummer** of **otgw.local** in. De **otgw.local** kan problemen geven op Windows, dit in verband met matige ondersteuning van Bonjour. In dat geval achterhaal het IP adres via de micro-usb middels een seriële verbinding met je ESP8266.
-5. Voer de externe poort **25238** in (dit was poort 1023 op versies voor 0.7.1)
-6. En klik op de knop [CONNECT]. 
+# Gebruik met OTmonitor
 
-En als alles goed werkt, zie je nu de OTmonitor-software aan het werk.
+🟡 **Knutselaar**
 
+OTmonitor is het computerprogramma van Schelte Bron (de maker van de OTGW PIC-firmware). Het laat het OpenTherm-verkeer zien en je kunt er commando's mee sturen. Je kunt het via je netwerk met de OTGW verbinden. Programma en handleiding: https://otgw.tclcode.com/otmonitor.html
 
-**Waarschuwing: UPGRADE NOOIT DE PIC FIRMWARE VIA DE OTMONITOR SOFTWARE.**
-Hoewel het wel mogelijk is om via de OTmonitor de PIC firmware van de OTGW te upgraden, wordt dit ten zeerste afgeraden. De firmware heeft sinds versie 0.7.5 ingebouwde PIC firmware upgrade dankzij Schelte Bron.
+## Eerst: zet de poort aan
+
+De netwerkpoort voor OTmonitor staat **standaard uit**.
+
+1. Open de web UI van de OTGW en ga naar **Settings**.
+2. Vink **Legacy: enable otmonitor TCP port 25238** aan.
+3. Klik onderaan op **Save** en wacht op "Saving changes... SUCCESS".
+
+## Verbinden
+
+1. Download en start OTmonitor.
+2. Druk op `F5` (menu: Options > Settings) en klik op **Connection**.
+3. Kies de **TCP**-verbinding.
+4. Vul `otgw.local` of het IP-adres van je OTGW in. Werkt `otgw.local` niet op Windows, gebruik dan het IP-adres.
+5. Vul als externe poort `25238` in.
+6. Klik op **Connect**.
+
+Als het werkt, zie je de OpenTherm-berichten in OTmonitor.
+
+## Goed om te weten
+
+- **Twee clients tegelijk.** De poort accepteert 2 verbindingen (sinds versie 1.7.6). Bijvoorbeeld OTmonitor en Domoticz samen. Beide krijgen alles binnen. Ze sturen om de beurt. Is de ene aan het sturen, dan wacht een commando van de andere soms tot 0,1 seconde. Daarna gaat het in zijn geheel door.
+- **Poort 23 is niet deze poort.** Poort 23 is telnet voor debug-uitvoer.
+- **Samenvattingsmodus (`PS=1`).** Sommige programma's sturen `PS=1`. De OTGW stuurt dan samenvattingsregels in plaats van ruwe berichten. De firmware begrijpt dit en publiceert de waarden nog steeds naar MQTT. Zie [[Gebruik met Home Assistant, Homey, Domoticz en anderen|NL-Hoe-het-te-gebruiken-met-Home-Assistant,-Homey-of-Domoticz-of-anderen]].
+- **Home Assistant.** De ingebouwde "OpenTherm Gateway"-integratie gebruikt dezelfde poort. Combineer die niet met MQTT.
+
+## De PIC-firmware updaten met OTmonitor
+
+Met OTmonitor kun je de PIC-firmware updaten, maar **via wifi raden we dat af**. Valt de wifi-verbinding halverwege weg, dan kan de update mislukken.
+
+De veilige weg is de web UI van de OTGW zelf: ga naar **Advanced > PIC firmware**. Zie [[PIC-firmware|NL-PIC-firmware]].
+
+Gebruik je OTmonitor toch?
+- Zorg voor een stabiele wifi-verbinding, of
+- verbind via USB, met de Wemos van het OTGW-bord af.

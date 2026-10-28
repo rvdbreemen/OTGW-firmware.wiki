@@ -1,32 +1,60 @@
-Om de OTGW-firmware te compileren, zijn er verschillende dingen die u nodig heeft. 
+*English: [[Compile the firmware yourself|How-to-compile-the-OTGW-firmware]]*
 
-1. Installeer [Arduino IDE](https://www.arduino.cc/). 
+# De firmware zelf compileren
 
-2. Haal de bron van Github op naar een lokale map op je computer. 
+🔵 **Ontwikkelaar**
 
-3. Open **OTGW-firmware.ino** in Arduino IDE 
+De meeste mensen hebben dit niet nodig. Download liever een kant-en-klare release: https://github.com/rvdbreemen/OTGW-firmware/releases/latest
 
-4. Gebruik **Extra -> Bibliotheken beheren** om deze aanvullende bibliotheken te verkrijgen: 
+Compileer zelf als je de code wilt aanpassen of een fix wilt testen.
 
-| TYPE| NAME| VERSION | REPO |COMMIT|
-|-|-|-|-|-|
-| package | ESP8266 board | v2.7.4 | | esp8266/Arduino@2843a5ac |
-| library | ArduinoJson | v6.17.2 | https://arduinojson.org/| bblanchon/ArduinoJson@1360b6a396e096365c917a5518cf29aeac6c9444 |
-| library | pubsubclient | v2.8 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
-| library | WiFiManager | v2.04-beta | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
-| library | TelnetStream | v1.2.1 | https://github.com/jandrassy/TelnetStream |jandrassy/TelnetStream@16c07e97ee83f2a094706044d1e24d7fdb1c6265 |
-| library | Acetime | v1.9.0 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
-| library | Timelib | v1.6.1 | https://github.com/PaulStoffregen/Time | PaulStoffregen/Time@a18e50dcea4ee17285d732d39e7bc559482d1d3d |
+## Wat heb je nodig
 
+- Python 3
+- Git
+- Een internetverbinding. Het buildscript downloadt de rest.
 
-6. Voeg ESP8266 board toe aan de Adruino IDE, lees hier hoe: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/ 
+Je hebt **geen** `make`, Arduino IDE of PlatformIO nodig. Het buildscript installeert `arduino-cli` zelf als die ontbreekt.
 
-7. Schakel de gateway uit, koppel de ESP8266 los en sluit hem vervolgens met een MicroUSB-kabel aan op uw computer. 
+## Stappen
 
-8. Complieer de firmware en uploaden het met **Sketch -> Upload**. 
+1. Clone de repository. Gebruik een release-tag zoals `v1.7.7` (de uitgebrachte code), of de branch `otgw-1.x.x` (het nieuwste 1.x-werk, dat een bèta kan zijn). Gebruik niet de `dev`-branch. Die krijg je bij een gewone clone, maar dat is niet de 1.x-firmware.
+   ```
+   git clone --branch v1.7.7 https://github.com/rvdbreemen/OTGW-firmware.git
+   cd OTGW-firmware
+   ```
+   Twee libraries (SimpleTelnet en OpenTherm) zijn git submodules. Het buildscript haalt ze zelf op. Met de hand gaat het zo: `git submodule update --init src/libraries/SimpleTelnet src/libraries/OpenTherm`. Gebruik geen `--recurse-submodules`: dat probeert ook een privé-submodule en mislukt.
+2. Start het buildscript.
+   - Windows: `build.bat`
+   - Linux of macOS: `./build.sh`
+3. Wacht. De eerste keer duurt lang, want het script downloadt de ESP8266-core en de libraries.
+4. Pak de resultaten uit de map `build`:
+   - `OTGW-firmware-<versie>.ino.bin`: de firmware
+   - `OTGW-firmware.<versie>.littlefs.bin`: het bestandssysteem (let op de punt na `OTGW-firmware`)
 
-9. Na het uploaden van de code moet u ook de bestanden uploaden vanuit de datadirectory. [[NL:Hoe bestanden uploaden naar LittleFS]] 
+   `<versie>` bevat de git-hash, bijvoorbeeld `1.7.7+4a15d9e`.
 
-10. Zodra je Arduino aan het werk hebt, wil je misschien <a href=https://code.visualstudio.com/download>Visual Studio Code</a> en de <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino-extensie</a> installeren.
+De wrappers maken een eigen Python-omgeving (`.build-venv`) en starten daarna `build.py`. Handige opties:
 
-_Als u de buildnummers automatisch wilt genereren (zoals ik doe in mijn IDE). Voeg vervolgens toe dat u kunt zien hoe ik mijn projecten automatisch vergroot met behulp van een aantal handige scripts. Bekijk gewoon mijn andere repo hierover: https://github.com/rvdbreemen/autoinc-semver_
+| Optie | Betekenis |
+|---|---|
+| `--firmware` | Bouw alleen de firmware |
+| `--filesystem` | Bouw alleen het bestandssysteem |
+| `--clean` | Verwijder de build-uitvoer en de gedownloade core en libraries |
+| `--distclean` | Doet hetzelfde als `--clean` |
+
+## Wat de build gebruikt
+
+- ESP8266 Arduino-core **2.7.4**. De 1.x-lijn is op deze core gebouwd.
+- Board: Wemos D1 mini met 4 MB flash, waarvan 2 MB bestandssysteem (flash-indeling `4M2M`).
+- Geen ArduinoJson. De firmware bouwt zijn JSON zelf op.
+
+## Het resultaat flashen
+
+- Al geïnstalleerd? Upload beide bestanden via wifi: [[Bijwerken via wifi|NL-Bijwerken-via-Over-The-Air-flashing]]. Flash eerst de firmware, daarna het bestandssysteem.
+- Eerste installatie via USB: [[De firmware voor het eerst installeren|NL-Flashen-van-de-binary-release-naar-de-ESP]].
+
+## Let op
+
+- Start geen twee builds tegelijk in één map. Ze gebruiken dezelfde werkmappen en verstoren elkaar.
+- In de repository staat ook een gids, `docs/guides/BUILD.md`. Die zegt dat je `make` nodig hebt. `build.bat` en `build.sh` gebruiken geen `make`, dus volg deze pagina.

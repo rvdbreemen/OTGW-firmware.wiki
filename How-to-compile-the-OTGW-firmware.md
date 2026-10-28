@@ -1,69 +1,60 @@
-# Using Arduino-CLI
-Thanks to @DaveDavenport and @hvxl for making it work on Linux.
+*Nederlands: [[De firmware zelf compileren|NL-Hoe-OTGW-firmware-te-compileren]]*
 
-## Windows
-1. At an administrator command prompt type 
-`wsl --install -d ubuntu`
-2. Create a username and password when prompted to do so
-3. Type Win-R then `ubuntu` to open a shell window
+# Compile the firmware yourself
 
-Then follow the Linux instructions below.
+🔵 **Developer**
 
-## Linux
-If this is the first time of building, set up the build tools:
-```
-sudo apt update
-sudo apt install build-essential make git
-curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sh
-arduino-cli version
-```
-If `arduino-cli` cannot be found try logging in again to add your local `bin` directory to your path.
+Most people do not need this. Download a ready-made release instead: https://github.com/rvdbreemen/OTGW-firmware/releases/latest
 
-Fetch the source code: 
-```
-git clone https://github.com/rvdbreemen/OTGW-firmware
-```
+Compile it yourself if you want to change the code or test a fix.
 
-Now compile it:
-```
-cd OTGW-firmware
-make
-make filesystem
-```
+## What you need
 
-You should find `littlefs.bin` and `OTGW-firmware.ino.bin` under the `build` directory. 
+- Python 3
+- Git
+- An internet connection. The build script downloads the rest.
 
-# Manually compiling the firmware and filesystem
-To compile the OTGW firmware there are several things you will need.
+You do **not** need `make`, the Arduino IDE or PlatformIO. The build script installs `arduino-cli` for you if it is missing.
 
-1. Install <a href=https://www.arduino.cc/>Arduino IDE</a>
+## Steps
 
-2. Unzip the <a href=https://github.com/rvdbreemen/OTGW-firmware/archive/main.zip>source</a> into a local folder on your PC called `OTGW-firmware`
+1. Clone the repository. Use a release tag such as `v1.7.7` (the released code). Or use the branch `otgw-1.x.x` (the newest 1.x work, which can be a beta). Do not use the `dev` branch. A plain clone gives you that branch, and it is not the 1.x firmware.
+   ```
+   git clone --branch v1.7.7 https://github.com/rvdbreemen/OTGW-firmware.git
+   cd OTGW-firmware
+   ```
+   Two libraries (SimpleTelnet and OpenTherm) are git submodules. The build script downloads them itself. To do it by hand: `git submodule update --init src/libraries/SimpleTelnet src/libraries/OpenTherm`. Do not use `--recurse-submodules`: it also tries a private submodule and fails.
+2. Run the build script.
+   - Windows: `build.bat`
+   - Linux or macOS: `./build.sh`
+3. Wait. The first run is slow, because it downloads the ESP8266 core and the libraries.
+4. Take the results from the `build` folder:
+   - `OTGW-firmware-<version>.ino.bin`: the firmware
+   - `OTGW-firmware.<version>.littlefs.bin`: the file system (note the dot after `OTGW-firmware`)
 
-3. Open Arduino IDE then use **File -> Open** to load **OTGW-firmware.ino**
+   `<version>` includes the git hash, for example `1.7.7+4a15d9e`.
 
-4. Use **Tools -> Manage Libraries** to obtain these additional libraries:
+The wrappers create their own Python environment (`.build-venv`) and then run `build.py`. Useful options:
 
-| TYPE| NAME| VERSION | REPO |COMMIT|
-|-|-|-|-|-|
-| package | ESP8266 board | v3.0.2 | | esp8266/Arduino@2843a5ac |
-| library | ArduinoJson | v6.17.2 | https://arduinojson.org/| bblanchon/ArduinoJson@1360b6a396e096365c917a5518cf29aeac6c9444 |
-| library | pubsubclient | v2.8.0 |https://github.com/knolleary/pubsubclient | knolleary/pubsubclient@2d228f2f862a95846c65a8518c79f48dfc8f188c |
-| library | WiFiManager | 2.0.15-rc.1 | https://github.com/tzapu/WiFiManager | tzapu/WiFiManager@16bd0f4f3cf63f495b6e4fc14a7a5867eab328a1 |
-| library | TelnetStream | v1.2.2 | https://github.com/jandrassy/TelnetStream |jandrassy/TelnetStream@16c07e97ee83f2a094706044d1e24d7fdb1c6265 |
-| library | Acetime | v2.0.1 | https://github.com/bxparks/AceTime | bxparks/AceTime@5ad947f3df2af87508772a2157a5d8c52ab3ebf6 |
-| library | OneWire | v2.3.6 | https://github.com/PaulStoffregen/OneWire | PaulStoffregen/OneWire@c61ed2389f7b748cda056053da8accbbc580218a |
-| library | DallasTemperature | v3.9.0 | https://github.com/milesburton/Arduino-Temperature-Control-Library | milesburton/Arduino-Temperature-Control-Library@d66fec48c33f58af816abe5299863bc444078d6a |
+| Option | Meaning |
+|---|---|
+| `--firmware` | Build only the firmware |
+| `--filesystem` | Build only the file system |
+| `--clean` | Remove the build output and the downloaded core and libraries |
+| `--distclean` | Does the same as `--clean` |
 
-5. Add ESP8266 to Arduino IDE: https://randomnerdtutorials.com/how-to-install-esp8266-board-arduino-ide/
+## What the build uses
 
-6. Compile the project using **Sketch -> Verify**
+- ESP8266 Arduino core **2.7.4**. The 1.x line is built on this core.
+- Board: Wemos D1 mini with a 4 MB flash chip, of which 2 MB is the file system (flash layout `4M2M`).
+- No ArduinoJson. The firmware builds its JSON by hand.
 
-7. If the ESP8266 isn't already running, connect it to your computer with a MicroUSB lead then upload using **Sketch -> Upload**. 
-   Subsequent software updates can be performed by entering **FSexplorer** and selecting **Update Firmware**.
+## Flash the result
 
-8. After uploading the code you need to upload the files in the data directory. [[How to upload files to LittleFS]]
+- Already installed? Upload both files over WiFi: [[Upgrade over the air|Upgrade-to-new-release-using-Over-The-Air-flashing]]. Flash the firmware first, then the file system.
+- First install over USB: [[Install the firmware on your ESP|How-to-install-firmware-on-your-ESP]].
 
-9. Once you have Arduino working you might wish to install <a href=https://code.visualstudio.com/download>Visual Studio Code</a> and the <a href="https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.vscode-arduino">Arduino extension</a>.
+## Notes
 
-_If you want to autogenerate the build numbers (like I do in my IDE). Then add you can find out how I auto increment my projects using some handy scripting. Just check out my other repo on that: https://github.com/rvdbreemen/autoinc-semver_
+- Do not run two builds at the same time in one folder. They use the same work folders and break each other's build.
+- There is also a repository guide, `docs/guides/BUILD.md`. It says you need `make`. `build.bat` and `build.sh` do not use `make`, so follow this page.

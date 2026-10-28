@@ -1,60 +1,125 @@
-# Integration with the OTGW-firmware 
-The OTGW-firmware can be integrated using the following interfaces:
-* Serial over the network connection
-* MQTT Integration
-* [[Rest API Integration|How to use the REST API]]
+*Nederlands: [[Gebruik met Home Assistant, Homey, Domoticz en anderen|NL-Hoe-het-te-gebruiken-met-Home-Assistant,-Homey-of-Domoticz-of-anderen]]*
 
-# Serial 2 network 
-This is the traditional integration you should able to use with any Home Automation that has a serial-based integration for OTGW. In the setup of the OTGW in the documentation, you should enter **port 25238** (before 0.7.1 it was port 1023) to make the connection. Yes, this is the same as with _the OTmonitor application_
+# Use with Home Assistant, Homey, Domoticz and others
 
-Warning: Do not use the serial over network option with the native HA integration at the same time as the MQTT integration. The behavior will most likely become unpredictable.
+🟡 **Tinkerer**
 
+This page shows how to connect the OTGW firmware to your home automation system. Home Assistant is explained step by step. Short sections cover Homey, Domoticz, openHAB and Node-RED.
 
-# MQTT integration
-However, I build an MQTT interface for the purpose of integrating OTGW with your Home Assistant or any other home automation solution for that matter.
+## Pick a way to connect
 
-## MQTT Discovery - for Home Assistant
-Just go to the settings page, and setup your MQTT broker (can be part of Home Assistant). Once you have setup the MQTT broker, and it connects. The OTGW-firmware will send the [Home Assistant MQTT Discovery messages](https://www.home-assistant.io/docs/mqtt/discovery/). That way Home Assistant can automagically configure the topics, you will the information as sensors in your device list.
+| Way | Use it for | Notes |
+|---|---|---|
+| **MQTT** (recommended) | Home Assistant, Homey, openHAB, Node-RED, Domoticz | Needs an MQTT broker. Values, discovery and set commands all work. |
+| **Port 25238** (serial over the network) | The Home Assistant "OpenTherm Gateway" integration, OTmonitor, the classic Domoticz plugin | **Off by default.** See below. |
+| **REST API** | Your own scripts | See [[Use the REST API|How-to-use-the-REST-API]]. |
 
-The MQTT Discovery topic is (setting in the plugin): **homeassistant**
+*MQTT broker: the server that passes messages between devices. Mosquitto is a common one.*
 
-## Integration with Homey 
-For Homey there is a Homey App for integration using the MQTT interface of OTGW of this firmware available:
-https://homey.app/en-us/app/com.gruijter.otgw/OpenTherm-Gateway-MQTT/
+**Never use both in Home Assistant.** Choose either the built-in "OpenTherm Gateway" integration (port 25238) or MQTT. If you use both, you get double entities with the same name, and it is unclear which one is right.
 
-This app was created by the user @gruijter. Read his post on the Homey Forum on his motivation: https://community.homey.app/t/77190
+### Port 25238 is off by default
 
-## MQTT - for Domoticz
-Thanks to the user @prodiaki we now have a working Domoticz integration going, it's a work in progress, but it works:
-https://github.com/proditaki/OTGW-Domoticz-MQTT-Client
+1. Open the web UI and go to **Settings**.
+2. Tick **Legacy: enable otmonitor TCP port 25238**.
+3. Click **Save** at the bottom and wait for "Saving changes... SUCCESS".
 
-Install Python plugin for OTGW via MQTT in Domoticz
-Communication between OTGW and Domoticz via MQTT client is also possible through a Python plugin. Installation can be done through the following steps:
+The port accepts 2 clients at the same time (since version 1.7.6). For OTmonitor see [[Use with OTmonitor|How-to-use-with-OTmonitor]].
 
-* Download the Zip file from https://github.com/proditaki/OTGW-Domoticz-MQTT-Client on the Code tab via the Code button and extract it.
-* In the directory structure of Domoticz, in the folder domoticz/plugins, create a new folder called OTGW
-* Place the extracted files (mqtt.py and plugin.py) in the OTGW folder
-* Restart Domoticz
-* Open Setup, Hardware and request a list of available hardware types via the pull-down menu. Select OTGW MqttClient
-* Enter appropriate data in the required fields: Name, MQTT Server address, port (1883), OTGW Server address, Discovery topic (homeassistant) and OTGW topic (OTGW) and enable the hardware. Note that topic names are case sensitive. Finish with Add
-* Choose Setup, Settings, System and click the Allow for 5 minutes button under Hardware/Devices.
-* Check via Setup, Devices whether new devices appear there. If necessary, press the filter settings for Not Used and, if desired, give a Refresh.
-* Add any new devices you want and give them an appropriate name.
+For the Home Assistant "OpenTherm Gateway" integration, enter `socket://<ip-of-your-OTGW>:25238` as the device. Port 23 is the debug port, not this one.
 
-### Hints on solving any problems with MQTT & Domoticz integration
+## Home Assistant with MQTT, step by step
 
-* If no new hardware appears yet, a reboot of the OTGW can also help.
-* Have a look at the Domoticz log file…
+### 1. Set up the broker
 
+1. Install an MQTT broker. In Home Assistant you can use the **Mosquitto broker** add-on.
+2. Create a user with a password for the OTGW. Use a broker that requires a user name and password.
+3. Add the **MQTT** integration in Home Assistant (Settings > Devices & services) and enter the address of the broker.
 
-### Classic Domoticz integration (using port 25238)
-When used with the classic OTGW Domoticz plugin the command "PS=1" (Print State) is used. This causes the RAW openTherm messages to stop flowing from OTGW, so parsing on the NodeMCU stops too. This causes the WebUI to stop updating. With release 0.8.4, this is detected and noted in the WebUI.
+### 2. Set up the OTGW
 
+1. Open the OTGW web UI (`http://otgw.local` or its IP address) and go to **Settings**.
+2. Tick **MQTT Enabled**. A fresh install has MQTT switched off.
+3. Fill in these fields:
 
-## MQTT Discovery configuration file
-On the ESP filesystem, you can find this file: **mqttha.cfg**
-The format is simple enough, the first is the topic of the home assistant configuration topic. The second part is the "template" for home assistant that it will use to configure.
+| Field | What to enter |
+|---|---|
+| MQTT Broker Host/IP | The address of your broker |
+| MQTT Broker Port | `1883` (default) |
+| MQTT User | The user you made for the OTGW |
+| MQTT Password | Its password |
+| MQTT Base Topic | Leave as `OTGW` (the default) |
+| MQTT Auto-Discovery Prefix | `homeassistant` (must be the same as in Home Assistant) |
 
-You can use the list of topics below to build your own MQTT integration based on these topics. If you connect [a MQTT Explorer](http://mqtt-explorer.com/) to your broker, you can see ALL messages, there are more than you think.
+4. Do not change **MQTT Unique ID**, unless you know why you need to. The default is `otgw-` followed by the MAC address.
+5. Click **Save** at the bottom and wait for "Saving changes... SUCCESS".
 
-List of configured MQTT topics can best be seen in MQTT Explorer (http://mqtt-explorer.com/) on the MQTT Hub.
+### 3. Check that it works
+
+After a short time the OTGW appears in Home Assistant as a device. It has sensors, binary sensors, climate entities and some controls. You do not have to restart anything.
+
+To look at the raw topics, connect [MQTT Explorer](http://mqtt-explorer.com) to your broker. You see every message there, and it is the quickest way to find out what is wrong.
+
+## Why is an entity missing, unavailable or double?
+
+### Missing
+
+The firmware makes an entity only when it has seen that value on the OpenTherm bus (just-in-time discovery). Common values (temperatures, setpoints) appear within seconds. Rare values can take minutes. If your boiler never sends a value, the entity never appears. This is normal.
+
+To announce everything again:
+- Telnet to port 23 and press `F`, or
+- run `curl -X POST http://otgw.local/api/v2/discovery/republish` (once per minute at most). If you set a **Protected Endpoints Password**, add `-u admin:<password>`.
+
+### Unavailable
+
+Availability follows the MQTT connection of the OTGW, not the boiler. The firmware sets a "last will" message (`offline`) on the topic `<base topic>/value/<node-id>`. The broker sends it when the OTGW loses its connection. Check WiFi, broker address, user and password.
+
+### Stale or double entities
+
+This happens after an upgrade from an old version, or after you change the Unique ID. Clean up like this:
+
+1. In Home Assistant, delete the old OTGW device and its entities.
+2. Remove the old retained `homeassistant/.../config` topics from the broker (MQTT Explorer can do this).
+3. Restart Home Assistant.
+4. Reboot the OTGW.
+
+More detail: [stale topics cleanup guide](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/guides/MQTT_STALE_TOPICS_CLEANUP.md) (Dutch: [NL](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/guides/MQTT_STALE_TOPICS_CLEANUP_NL.md)).
+
+### Do I need "MQTT Raw OpenTherm Messages"?
+
+No. Leave **MQTT Raw OpenTherm Messages** off. It floods the broker and Home Assistant does not use it.
+
+## Topic structure
+
+The default base topic is `OTGW`. The node id is `otgw-<MAC>`: the MAC address as 12 capital hex characters, for example `otgw-AABBCCDDEEFF`.
+
+| Topic | Meaning |
+|---|---|
+| `OTGW/value/otgw-AABBCCDDEEFF/<name>` | A value from the gateway. Values are published without the "retain" flag. |
+| `OTGW/value/otgw-AABBCCDDEEFF` | `online` / `offline` (the availability topic) |
+| `OTGW/set/otgw-AABBCCDDEEFF/<command>` | Send a command. See [[Use the MQTT set commands|Using-the-MQTT-set-commands]]. |
+| `OTGW/value/otgw-AABBCCDDEEFF/otmessage` | Raw OpenTherm frames, only when **MQTT Raw OpenTherm Messages** is on |
+
+Values are sent when they change, plus a heartbeat every 60 seconds (settings **MQTT Publish On-Change** and **MQTT Interval**). The full topic list is in the [MQTT reference](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/api/MQTT.md).
+
+## Other systems
+
+### Homey
+
+Use the app **OpenTherm Gateway MQTT** by gruijter: https://homey.app/en-us/app/com.gruijter.otgw/OpenTherm-Gateway-MQTT/ . It reads the MQTT topics of this firmware.
+
+### Domoticz
+
+Three ways:
+
+- **MQTT with the auto discovery built into Domoticz** (recommended). In Domoticz add the hardware **MQTT Auto Discovery Client Gateway with LAN interface**. Fill in your broker and set the **Auto Discovery Prefix** to `homeassistant`, the same as in the OTGW. Then enable the OTGW devices under **Setup > Devices**. Step by step: the [Domoticz guide](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/guides/DOMOTICZ.md) in the repository.
+- **MQTT plugin** by proditaki: https://github.com/proditaki/OTGW-Domoticz-MQTT-Client . This older plugin was last updated in January 2022. Its hardware type is **OTGW MqttClient**. It has fields for the broker, the OTGW Server address, the discovery topic (`homeassistant`) and the OTGW topic (`OTGW`).
+- **Classic plugin over port 25238.** Enable the port first (see above). This plugin sends `PS=1` (summary mode), which stops the raw OpenTherm messages. The firmware reads the summary lines and still publishes them to MQTT. When raw messages come back, the firmware notices that summary mode is off again.
+
+### openHAB
+
+openHAB reads the Home Assistant discovery messages, so the OTGW appears without extra firmware settings. See the [openHAB guide](https://github.com/rvdbreemen/OTGW-firmware/blob/main/docs/guides/OPENHAB.md).
+
+### Node-RED and others
+
+Subscribe to `OTGW/value/#` and publish commands to `OTGW/set/<node-id>/...` with any MQTT node. Test a command by hand first (MQTT Explorer), then automate it.
