@@ -273,13 +273,16 @@ Dit werkt alleen als je thermostaat zelf om de override vraagt (OpenTherm-berich
 - Het kan even duren voordat de thermostaat de nieuwe waarde toont. Bij sommige thermostaten duurt dat 10 minuten of langer.
 - Stuur het commando één keer. Herhaal het niet elke paar seconden.
 
-**Remeha iSense: TC=0 zet het klokprogramma niet terug.** Dit is een bekende eigenaardigheid. De iSense neemt het override-setpoint één keer over en volgt latere wijzigingen op bericht 9 niet betrouwbaar. Daarom wist de PIC een oude override voordat hij een nieuwe zet. Gebeurt er niets na `TC=0`:
+**Remeha iSense: TC=0 zet het klokprogramma niet terug.** Dit is een bekende eigenaardigheid. De iSense neemt een extern setpoint één keer over en volgt latere wijzigingen op bericht 9 niet betrouwbaar; daarom wist de PIC-firmware een oude override voordat hij een nieuwe zet. Gebeurt er niets na `TC=0`:
 
-1. Controleer of externe bediening aan staat: Menu > Instellingen > Installateur > Remote Input.
-2. Wacht minstens een minuut. Een iSense v19 vraagt bericht 9 maar eens per ongeveer 40 seconden op, en bericht 100 (tijdelijk of vast) maar eens per 12 minuten.
-3. Blijft de override staan? Stuur `SR=99:0,1`. Een communitylid bevestigde dat de iSense daarmee teruggaat naar zijn klokprogramma. Stuur daarna `CR=99` om bericht 99 weer los te laten; anders komt de iSense misschien niet meer van zijn programma af.
+1. Controleer of de iSense externe invoer accepteert: Menu > Instellingen > Installateur > Externe ingang moet op *Toestaan* staan. Dat is de fabrieksinstelling, dus dit speelt alleen als iemand het heeft veranderd.
+2. Geef hem een paar minuten. De thermostaat vraagt bericht 9 en 100 in zijn eigen tempo op, niet elke seconde.
+3. Blijft de override staan? Stuur `SR=99:0,1`. Bericht 99 is de remote override operating mode, en een low byte van 1 betekent in de OpenTherm-specificatie "Auto (klokprogramma)". Een communitylid bevestigde dat de iSense daarmee teruggaat naar zijn klokprogramma.
+4. Een ingesteld antwoord blijft actief tot je het wist. Staat de iSense weer op zijn programma, stuur dan `CR=99`.
 
-Via MQTT gaan beide als payload naar `<toptopic>/set/<node-id>/command`. Werkt het dan nog niet, deel dan een paar minuten log rond het commando (zie vraag 12).
+Via MQTT stuur je deze als payload naar `<basistopic>/set/<node-id>/command`. Werkt het dan nog niet, deel dan een paar minuten log rond het commando (zie vraag 12).
+
+Bronnen: [OpenTherm-specificatie v4.2, MsgID 9 en 99](https://github.com/rvdbreemen/OTGW-firmware/blob/dev/docs/opentherm%20specification/OpenTherm-Protocol-Specification-v4.2.md), [PIC-commando's TC, SR, CR](https://otgw.tclcode.com/firmware.html#commands), [equipment matrix](https://otgw.tclcode.com/matrix.cgi) (elke vermelde iSense-versie leest bericht 9, 99 en 100), de installatiehandleiding van de Remeha iSense (tabel installateursinstellingen, *Externe ingang*) en de supportkanalen op de OTGW-Discord.
 
 Meer: [TT-commando](https://otgw.tclcode.com/firmware.html#cmdtt), [[Commando's sturen|NL-Commandos-sturen-naar-de-OTGW]]
 

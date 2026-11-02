@@ -273,13 +273,16 @@ This only works if your thermostat asks for the remote override (OpenTherm messa
 - It can take a while before the thermostat shows the new value. With some thermostats this takes 10 minutes or more.
 - Send the command once. Do not repeat it every few seconds.
 
-**Remeha iSense: TC=0 does not bring back the clock program.** This is a known quirk. The iSense takes over the override setpoint once and does not follow later changes on message 9 reliably, so the PIC clears an old override before it sets a new one. If `TC=0` does nothing:
+**Remeha iSense: TC=0 does not bring back the clock program.** This is a known quirk. The iSense takes over a remote setpoint once and does not follow later changes on message 9 reliably; that is why the PIC firmware clears an old override before it sets a new one. If `TC=0` does nothing:
 
-1. Check that remote input is on: Menu > Settings > Installer > Remote Input.
-2. Wait at least a minute. An iSense v19 asks for message 9 only about every 40 seconds, and for message 100 (temporary or constant) only every 12 minutes.
-3. Still on the override? Send `SR=99:0,1`. A community member confirmed that this sends the iSense back to its clock program. Send `CR=99` afterwards to release message 99 again; without it the iSense may not leave its program any more.
+1. Check that the iSense accepts external input: Menu > Settings > Installer > Remote input (Dutch menu: *Externe ingang*) must be set to allow. Allow is the factory setting, so this only matters if someone changed it.
+2. Give it a few minutes. The thermostat asks for messages 9 and 100 at its own pace, not every second.
+3. Still on the override? Send `SR=99:0,1`. Message 99 is the remote override operating mode, and a low byte of 1 means "Auto (time switch program)" in the OpenTherm specification. A community member confirmed that this sends the iSense back to its clock program.
+4. A configured response stays active until you clear it. Once the iSense is back on its program, send `CR=99`.
 
-Over MQTT both go as the payload of `<top topic>/set/<node id>/command`. Does it still not work, share a few minutes of log around the command (see question 12).
+Over MQTT, send these as the payload of `<base topic>/set/<node-id>/command`. Does it still not work, share a few minutes of log around the command (see question 12).
+
+Sources: [OpenTherm specification v4.2, MsgID 9 and 99](https://github.com/rvdbreemen/OTGW-firmware/blob/dev/docs/opentherm%20specification/OpenTherm-Protocol-Specification-v4.2.md), [PIC commands TC, SR, CR](https://otgw.tclcode.com/firmware.html#commands), [equipment matrix](https://otgw.tclcode.com/matrix.cgi) (every listed iSense version reads messages 9, 99 and 100), the Remeha iSense installation manual (installer settings table, *Externe ingang*), and the OTGW Discord support channels.
 
 More: [TT command](https://otgw.tclcode.com/firmware.html#cmdtt), [[Send commands|How-to-send-commands-to-the-OTGW-with-MQTT-or-REST-or-Net2Ser]]
 
