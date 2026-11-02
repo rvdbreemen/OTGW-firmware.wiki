@@ -273,6 +273,14 @@ Dit werkt alleen als je thermostaat zelf om de override vraagt (OpenTherm-berich
 - Het kan even duren voordat de thermostaat de nieuwe waarde toont. Bij sommige thermostaten duurt dat 10 minuten of langer.
 - Stuur het commando één keer. Herhaal het niet elke paar seconden.
 
+**Remeha iSense: TC=0 zet het klokprogramma niet terug.** Dit is een bekende eigenaardigheid. De iSense neemt het override-setpoint één keer over en volgt latere wijzigingen op bericht 9 niet betrouwbaar. Daarom wist de PIC een oude override voordat hij een nieuwe zet. Gebeurt er niets na `TC=0`:
+
+1. Controleer of externe bediening aan staat: Menu > Instellingen > Installateur > Remote Input.
+2. Wacht minstens een minuut. Een iSense v19 vraagt bericht 9 maar eens per ongeveer 40 seconden op, en bericht 100 (tijdelijk of vast) maar eens per 12 minuten.
+3. Blijft de override staan? Stuur `SR=99:0,1`. Een communitylid bevestigde dat de iSense daarmee teruggaat naar zijn klokprogramma. Stuur daarna `CR=99` om bericht 99 weer los te laten; anders komt de iSense misschien niet meer van zijn programma af.
+
+Via MQTT gaan beide als payload naar `<toptopic>/set/<node-id>/command`. Werkt het dan nog niet, deel dan een paar minuten log rond het commando (zie vraag 12).
+
 Meer: [TT-commando](https://otgw.tclcode.com/firmware.html#cmdtt), [[Commando's sturen|NL-Commandos-sturen-naar-de-OTGW]]
 
 ### 20. Hoe stuur ik zelf de aanvoertemperatuur?
