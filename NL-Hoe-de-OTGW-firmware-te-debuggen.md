@@ -6,6 +6,10 @@
 
 Een beschrijving alleen is zelden genoeg om een probleem te vinden. Een **log** wel. Deze pagina laat zien wat je vastlegt, hoe, en waar je het naartoe stuurt.
 
+> **Geen capture, geen analyse.** Een gemeld probleem nemen we alleen in analyse als er een capture bij zit waarin het probleem echt is opgetreden: het OpenTherm-verkeer en de firmware-log. Een schermafbeelding of een korte beschrijving is niet genoeg. De [capture-scripts](#capture-scripts-alles-in-één) hieronder maken die capture in één keer.
+
+Deze pagina geldt voor beide firmwarelijnen. Waar ze verschillen staat erbij **1.x** (ESP8266, Wemos D1 mini of NodeMCU) of **2.x** (ESP32-S3, bijvoorbeeld de LOLIN S3 Mini).
+
 ## Wat leg je vast?
 
 - Leg minstens **30 minuten** vast, of tot het probleem optreedt.
@@ -61,7 +65,7 @@ Je typt losse toetsen. Hoofdletters en kleine letters zijn verschillend. Druk op
 | `r` | Verbind wifi en MQTT opnieuw als ze weg zijn |
 | `R` | Herstart de ESP |
 
-Een `z`-toets bestaat niet in firmware 1.x.
+Een `z`-toets bestaat niet in firmware 1.x. De tabel toont de toetsen van 1.x; druk op 2.x op `h` voor de actuele lijst.
 
 ## OpenTherm Monitor-paneel (web UI)
 
@@ -74,7 +78,25 @@ De hoofdpagina van de web UI heeft een paneel **OpenTherm Monitor** met de live 
 
 ## Capture-scripts (alles in één)
 
-Bij de release horen drie hulpscripts. Je vindt ze tussen de bestanden van de [nieuwste release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest). Ze verzamelen de telnet-log, MQTT-berichten, een browserlog, de opgeslagen crashgegevens en een REST-momentopname in **één transcriptbestand**.
+De capture-scripts verzamelen in één keer de telnet-log, de OpenTherm-berichten, MQTT-berichten, een browserlog, de opgeslagen crashgegevens en een REST-momentopname. Start het script *voordat* het probleem optreedt en laat het lopen tot het is gebeurd. Welke scripts je gebruikt, hangt af van je firmwarelijn.
+
+### Firmware 2.x (ESP32-S3)
+
+De scripts zitten **in de flash-zip** van elke 2.x-release (`OTGW-firmware-esp32-combo-...-flash.zip`, zie de [releasepagina](https://github.com/rvdbreemen/OTGW-firmware/releases)). Pak de hele zip uit; de scripts hebben `otgw_capture.py` en de map `vendor` ernaast nodig. Python zoeken of halen ze zelf.
+
+| Script | Voor | Gebruik |
+|---|---|---|
+| `capture-mqtt-debug.bat` | Windows | Dubbelklik voor interactieve vragen, of voer uit: `capture-mqtt-debug.bat --device <gateway-ip> --broker <broker-ip>`. |
+| `capture-mqtt-debug.sh` | Linux, macOS | `bash capture-mqtt-debug.sh --device <gateway-ip> --broker <broker-ip>` (`capture-mqtt-debug-macos.sh` doet hetzelfde). |
+
+- Zonder `--device` toont het script de gateways die het op je netwerk vindt, en kies je er een.
+- Stoppen met `Q` (of Ctrl+C). Met `--duration <seconden>` stopt het vanzelf; `--long-run` is voor captures van vele uren.
+- Na het stoppen schrijft het een **upload-zip** (`...-upload.zip`) naast de run-map. Die zip post je.
+- `--help` toont alle opties. De PowerShell-namen van 1.x (`-DeviceHost`, `-BrokerHost`) werken ook.
+
+### Firmware 1.x (ESP8266)
+
+De scripts zijn losse bestanden bij elke 1.x-release (zie de [nieuwste release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)). Ze schrijven **één transcriptbestand**.
 
 | Script | Voor | Gebruik |
 |---|---|---|
@@ -82,7 +104,7 @@ Bij de release horen drie hulpscripts. Je vindt ze tussen de bestanden van de [n
 | `capture-otgw.sh` | Linux, macOS, WSL | `bash capture-otgw.sh --device-host <ESP-ip> --broker-host <broker-ip>` (vereist `bash` en `curl`; `mosquitto_sub` voor het MQTT-deel). |
 | `capture-usb-serial.bat` | Windows | Logt de seriële poort van de ESP via USB, om een complete crashmelding (stack trace) te pakken. Het zoekt zelf de COM-poort. Stoppen met `Q`. |
 
-Controleer het transcript voordat je het deelt. Het bevat je wifi-naam, MQTT-gebruikersnaam en brokeradres.
+Controleer de capture voordat je hem deelt. Hij bevat je wifi-naam, MQTT-gebruikersnaam en brokeradres.
 
 ## MQTT controleren
 
@@ -95,7 +117,7 @@ Geen data? Controleer brokeradres, poort en inlog in de OTGW-instellingen. Een v
 
 ## OTmonitor via poort 25238
 
-Je kunt de gateway ook bekijken met OTmonitor van Schelte. Zet eerst **Legacy: enable otmonitor TCP port 25238** aan in Settings (staat standaard uit). Kies in OTmonitor een TCP-verbinding naar het ESP-adres, poort 25238. Zie [[Gebruik met OTmonitor|NL-Hoe-te-gebruiken-met-OTmonitor]].
+Je kunt de gateway ook bekijken met OTmonitor van Schelte. Zet eerst de poort aan in Settings (staat standaard uit): op 1.x **Legacy: enable otmonitor TCP port 25238**, op 2.x **Settings > OpenTherm Gateway > Legacy TCP port 25238**. Kies in OTmonitor een TCP-verbinding naar het ESP-adres, poort 25238. Zie [[Gebruik met OTmonitor|NL-Hoe-te-gebruiken-met-OTmonitor]].
 
 ## Pagina Debug Information en crashgegevens
 
@@ -111,9 +133,9 @@ Vraag het op een van deze plekken:
 Vermeld altijd:
 
 1. Firmwareversie en PIC-firmwareversie.
-2. Je hardware: bordversie, Wemos D1 mini of NodeMCU, type ketel en thermostaat.
+2. Je hardware: bordversie, de ESP-module (Wemos D1 mini of NodeMCU op 1.x, een ESP32-S3-module zoals de LOLIN S3 Mini op 2.x), type ketel en thermostaat.
 3. Wat je verwachtte en wat er in plaats daarvan gebeurde.
 4. Wanneer het gebeurt (altijd, na een reboot, op een vast tijdstip).
-5. De logs (minstens 30 minuten, of tot het probleem optreedt).
+5. De capture (minstens 30 minuten, of tot het probleem optreedt). Zonder capture kunnen we het probleem niet analyseren.
 
 Hoe meer details, hoe sneller iemand kan helpen.

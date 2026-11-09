@@ -6,6 +6,10 @@
 
 A description alone is rarely enough to find a problem. A **log** is. This page shows what to capture, how, and where to send it.
 
+> **No capture, no analysis.** A reported problem is only taken into analysis when it comes with a capture in which the problem actually happened: the OpenTherm traffic and the firmware log. A screenshot or a short description is not enough. The [capture scripts](#capture-scripts-all-in-one) below make that capture in one go.
+
+This page covers both firmware lines. Where they differ, it says **1.x** (ESP8266, Wemos D1 mini or NodeMCU) or **2.x** (ESP32-S3, for example the LOLIN S3 Mini).
+
 ## What to capture
 
 - Capture at least **30 minutes**, or until the problem happens.
@@ -73,7 +77,7 @@ You type single keys. They are case sensitive. Press `h` for the help menu. Some
 | `r` | Reconnect WiFi and MQTT if they are down |
 | `R` | Reboot the ESP |
 
-There is no `z` key in firmware 1.x.
+There is no `z` key in firmware 1.x. The table shows the 1.x keys; on 2.x press `h` for the current list.
 
 ## OpenTherm Monitor panel (web UI)
 
@@ -86,7 +90,25 @@ The main page of the web UI has an **OpenTherm Monitor** panel with the live Ope
 
 ## Capture scripts (all in one)
 
-The release has three helper scripts as release files (see the [latest release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)). They collect the telnet log, MQTT messages, a browser log, the stored crash information and a REST snapshot into **one transcript file**.
+The capture scripts collect the telnet log, the OpenTherm messages, MQTT messages, a browser log, the stored crash information and a REST snapshot in one go. Start the script *before* the problem happens and let it run until it has happened. Which scripts you use depends on your firmware line.
+
+### Firmware 2.x (ESP32-S3)
+
+The scripts are **inside the flash zip** of every 2.x release (`OTGW-firmware-esp32-combo-...-flash.zip`, see the [releases page](https://github.com/rvdbreemen/OTGW-firmware/releases)). Unzip the whole zip; the scripts need `otgw_capture.py` and the `vendor` folder next to them. They find or fetch Python themselves.
+
+| Script | For | Use |
+|---|---|---|
+| `capture-mqtt-debug.bat` | Windows | Double-click for interactive questions, or run `capture-mqtt-debug.bat --device <gateway-ip> --broker <broker-ip>`. |
+| `capture-mqtt-debug.sh` | Linux, macOS | `bash capture-mqtt-debug.sh --device <gateway-ip> --broker <broker-ip>` (`capture-mqtt-debug-macos.sh` does the same). |
+
+- Without `--device` the script lists the gateways it finds on your network to pick from.
+- Press `Q` (or Ctrl+C) to stop. `--duration <seconds>` stops by itself; `--long-run` is for captures of many hours.
+- When it stops, it writes an **upload zip** (`...-upload.zip`) next to the run folder. Post that zip.
+- `--help` shows all options. The PowerShell-style names of 1.x (`-DeviceHost`, `-BrokerHost`) work too.
+
+### Firmware 1.x (ESP8266)
+
+The scripts are separate files of every 1.x release (see the [latest release](https://github.com/rvdbreemen/OTGW-firmware/releases/latest)). They write **one transcript file**.
 
 | Script | For | Use |
 |---|---|---|
@@ -94,7 +116,7 @@ The release has three helper scripts as release files (see the [latest release](
 | `capture-otgw.sh` | Linux, macOS, WSL | `bash capture-otgw.sh --device-host <ESP-ip> --broker-host <broker-ip>` (needs `bash` and `curl`; `mosquitto_sub` for the MQTT part). |
 | `capture-usb-serial.bat` | Windows | Logs the ESP serial port over USB, to catch a full crash message (stack trace). It finds the COM port itself. Stop with `Q`. |
 
-Check the transcript before you share it. It contains your WiFi name, MQTT user name and broker address.
+Check the capture before you share it. It contains your WiFi name, MQTT user name and broker address.
 
 ## Check MQTT
 
@@ -107,7 +129,7 @@ No data? Check broker address, port and login in the OTGW settings. A fresh inst
 
 ## OTmonitor via port 25238
 
-You can also watch the gateway with Schelte's OTmonitor. First turn on **Legacy: enable otmonitor TCP port 25238** in Settings (it is off by default). In OTmonitor choose a TCP connection to the ESP address, port 25238. See [[How to use with OTmonitor]].
+You can also watch the gateway with Schelte's OTmonitor. First turn on the port in Settings (it is off by default): on 1.x **Legacy: enable otmonitor TCP port 25238**, on 2.x **Settings > OpenTherm Gateway > Legacy TCP port 25238**. In OTmonitor choose a TCP connection to the ESP address, port 25238. See [[How to use with OTmonitor]].
 
 ## Debug Information page and crash info
 
@@ -123,9 +145,9 @@ Ask in one of these places:
 Please include:
 
 1. Firmware version and PIC firmware version.
-2. Your hardware: board version, Wemos D1 mini or NodeMCU, boiler and thermostat type.
+2. Your hardware: board version, the ESP module (Wemos D1 mini or NodeMCU on 1.x, an ESP32-S3 module such as the LOLIN S3 Mini on 2.x), boiler and thermostat type.
 3. What you expected and what happened instead.
 4. When it happens (always, after a reboot, at a certain time).
-5. The logs (at least 30 minutes, or until the problem happens).
+5. The capture (at least 30 minutes, or until the problem happens). Without it the problem cannot be analysed.
 
 The more detail, the faster someone can help.

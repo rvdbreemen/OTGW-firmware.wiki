@@ -180,11 +180,10 @@ More: [[How to debug|How-to-debug-the-OTGW-firmware]], [Power supply checks](htt
 
 ### 12. How do I ask for help and which logs do you need?
 
-Ask on [Discord](https://discord.gg/zjW3ju7vGQ) or open a [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues). Without a log we can only guess. Send:
+Ask on [Discord](https://discord.gg/zjW3ju7vGQ) or open a [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues). A problem is only taken into analysis with a **capture** in which it actually happened: the OpenTherm traffic and the firmware log. A screenshot or a short description is not enough. Send:
 
-- The OpenTherm log: the "Download" button on the Log tab of the web page.
-- Or a capture made with `capture-mqtt-debug.bat` (Windows) or `capture-otgw.sh` (Linux, macOS). You find them with each release.
-- Let it run until the problem has happened.
+- A capture made with the capture script. On **2.x** it is in the flash zip: `capture-mqtt-debug.bat` (Windows) or `capture-mqtt-debug.sh` (Linux, macOS); post the upload zip it makes. On **1.x** use `capture-mqtt-debug.bat` (Windows) or `capture-otgw.sh` (Linux, macOS) from the release files. See [[How to debug and ask for help|How-to-debug-the-OTGW-firmware]].
+- Start it before the problem happens and let it run until it has happened.
 - Say which firmware version and PIC version you run.
 
 Note: a capture contains your WiFi name, MQTT user name and broker address. Check it before you share it in public.

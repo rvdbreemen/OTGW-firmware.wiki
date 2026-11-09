@@ -180,11 +180,10 @@ Meer: [[Debuggen|NL-Hoe-de-OTGW-firmware-te-debuggen]], [De voeding controleren]
 
 ### 12. Hoe vraag ik om hulp en welke logs hebben jullie nodig?
 
-Vraag het op [Discord](https://discord.gg/zjW3ju7vGQ) of maak een [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues) aan. Zonder log kunnen we alleen gokken. Stuur mee:
+Vraag het op [Discord](https://discord.gg/zjW3ju7vGQ) of maak een [GitHub issue](https://github.com/rvdbreemen/OTGW-firmware/issues) aan. Een probleem nemen we alleen in analyse met een **capture** waarin het echt is opgetreden: het OpenTherm-verkeer en de firmware-log. Een schermafbeelding of een korte beschrijving is niet genoeg. Stuur mee:
 
-- De OpenTherm-log: de knop "Download" op het Log-tabblad van de webpagina.
-- Of een opname met `capture-mqtt-debug.bat` (Windows) of `capture-otgw.sh` (Linux, macOS). Die vind je bij elke release.
-- Laat het lopen tot het probleem is opgetreden.
+- Een capture, gemaakt met het capture-script. Op **2.x** zit het in de flash-zip: `capture-mqtt-debug.bat` (Windows) of `capture-mqtt-debug.sh` (Linux, macOS); post de upload-zip die het maakt. Op **1.x** gebruik je `capture-mqtt-debug.bat` (Windows) of `capture-otgw.sh` (Linux, macOS) uit de releasebestanden. Zie [[Debuggen en hulp vragen|NL-Hoe-de-OTGW-firmware-te-debuggen]].
+- Start het voordat het probleem optreedt en laat het lopen tot het is gebeurd.
 - Vermeld welke firmwareversie en PIC-versie je hebt.
 
 Let op: een opname bevat je wifi-naam, je MQTT-gebruikersnaam en het adres van je broker. Kijk hem na voordat je hem openbaar deelt.
